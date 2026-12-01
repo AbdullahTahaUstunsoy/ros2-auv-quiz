@@ -11,7 +11,9 @@ export const QuestionTypeSchema = z.enum(QUESTION_TYPES);
 
 export const QuestionSchema = z
   .object({
-    id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*-\d{3}$/, 'id "<kategori>-<3 haneli no>" olmalı'),
+    id: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*-\d{3}$/, 'id "<kategori>-<3 haneli no>" olmalı'),
     category: nonEmptyText,
     difficulty: DifficultySchema,
     type: QuestionTypeSchema,

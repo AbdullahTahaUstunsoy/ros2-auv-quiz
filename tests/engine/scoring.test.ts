@@ -6,7 +6,11 @@ describe('puanlama stratejileri', () => {
   const single = makeQuestion({ answer: [2] });
   const multiple = makeQuestion({ type: 'multiple', answer: [0, 3] });
   const tf = makeQuestion({ type: 'true_false', options: ['Doğru', 'Yanlış'], answer: [1] });
-  const ordering = makeQuestion({ type: 'ordering', options: ['a', 'b', 'c', 'd'], answer: [0, 1, 2, 3] });
+  const ordering = makeQuestion({
+    type: 'ordering',
+    options: ['a', 'b', 'c', 'd'],
+    answer: [0, 1, 2, 3],
+  });
 
   it('single: yalnızca doğru tek seçenek', () => {
     expect(STRATEGIES.single.isCorrect(single, [2])).toBe(true);
@@ -44,7 +48,13 @@ describe('scoreQuiz', () => {
   const qs = [
     makeQuestion({ id: 'a-001', category: 'a', difficulty: 'easy', answer: [0] }), // 1 puan
     makeQuestion({ id: 'a-002', category: 'a', difficulty: 'medium', answer: [1] }), // 2 puan
-    makeQuestion({ id: 'b-001', category: 'b', difficulty: 'hard', type: 'multiple', answer: [0, 1] }), // 3 puan
+    makeQuestion({
+      id: 'b-001',
+      category: 'b',
+      difficulty: 'hard',
+      type: 'multiple',
+      answer: [0, 1],
+    }), // 3 puan
     makeQuestion({ id: 'c-001', category: 'c', difficulty: 'medium', answer: [4] }), // 2 puan
   ];
 

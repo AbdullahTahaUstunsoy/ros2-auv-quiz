@@ -27,7 +27,10 @@ export interface HistoryEntry {
   wrong: number;
   blank: number;
   durationSec: number;
-  byCategory: Pick<CategoryResult, 'category' | 'correct' | 'total' | 'points' | 'maxPoints' | 'percent'>[];
+  byCategory: Pick<
+    CategoryResult,
+    'category' | 'correct' | 'total' | 'points' | 'maxPoints' | 'percent'
+  >[];
   /** Testteki tüm soruların id'leri. */
   questionIds: string[];
   /** Yanlış veya boş bırakılan soruların id'leri. */
@@ -88,7 +91,9 @@ export interface HistoryStore {
   clear(): void;
 }
 
-export function createHistoryStore(storage: KeyValueStorage | null = getBrowserStorage()): HistoryStore {
+export function createHistoryStore(
+  storage: KeyValueStorage | null = getBrowserStorage(),
+): HistoryStore {
   const load = (): HistoryEntry[] => {
     const raw = readRaw(storage, STORAGE_KEYS.history);
     if (!raw) return [];
@@ -135,10 +140,19 @@ export function collectWrongIds(entries: readonly HistoryEntry[]): string[] {
 export function aggregateByCategory(
   entries: readonly HistoryEntry[],
 ): { category: string; correct: number; total: number; percent: number; attempts: number }[] {
-  const map = new Map<string, { correct: number; total: number; points: number; maxPoints: number; attempts: number }>();
+  const map = new Map<
+    string,
+    { correct: number; total: number; points: number; maxPoints: number; attempts: number }
+  >();
   for (const e of entries) {
     for (const c of e.byCategory) {
-      const m = map.get(c.category) ?? { correct: 0, total: 0, points: 0, maxPoints: 0, attempts: 0 };
+      const m = map.get(c.category) ?? {
+        correct: 0,
+        total: 0,
+        points: 0,
+        maxPoints: 0,
+        attempts: 0,
+      };
       m.correct += c.correct;
       m.total += c.total;
       m.points += c.points;
@@ -157,7 +171,10 @@ export function aggregateByCategory(
 }
 
 /** Basit tercih okuma/yazma (tema, kullanıcı adı). */
-export function readPreference(key: string, storage: KeyValueStorage | null = getBrowserStorage()): string | null {
+export function readPreference(
+  key: string,
+  storage: KeyValueStorage | null = getBrowserStorage(),
+): string | null {
   return readRaw(storage, key);
 }
 

@@ -47,7 +47,9 @@ describe('filterQuestions', () => {
   it('kategori ve zorluğa göre süzer', () => {
     const out = filterQuestions(pool, ['c1', 'c2'], 'hard');
     expect(out).toHaveLength(12);
-    expect(out.every((q) => ['c1', 'c2'].includes(q.category) && q.difficulty === 'hard')).toBe(true);
+    expect(out.every((q) => ['c1', 'c2'].includes(q.category) && q.difficulty === 'hard')).toBe(
+      true,
+    );
   });
   it('boş kategori listesi tümü demektir', () => {
     expect(filterQuestions(pool, [], 'mixed')).toHaveLength(pool.length);
@@ -85,20 +87,33 @@ describe('pickExam', () => {
 
 describe('buildQuiz', () => {
   it('hızlı test 10 soru ve her soru farklı kategoriden', () => {
-    const quiz = buildQuiz(pool, { mode: 'quick', categories: [], count: 10, difficulty: 'mixed' }, 1);
+    const quiz = buildQuiz(
+      pool,
+      { mode: 'quick', categories: [], count: 10, difficulty: 'mixed' },
+      1,
+    );
     expect(quiz).toHaveLength(QUICK_COUNT);
     const cats = quiz.map((i) => pool.find((q) => q.id === i.questionId)!.category);
     expect(new Set(cats).size).toBe(10);
   });
 
   it('aynı seed ile aynı test (sorular ve seçenek sıraları) üretilir', () => {
-    const cfg = { mode: 'category' as const, categories: ['c1', 'c2'], count: 20, difficulty: 'mixed' as const };
+    const cfg = {
+      mode: 'category' as const,
+      categories: ['c1', 'c2'],
+      count: 20,
+      difficulty: 'mixed' as const,
+    };
     expect(buildQuiz(pool, cfg, 77)).toEqual(buildQuiz(pool, cfg, 77));
     expect(buildQuiz(pool, cfg, 77)).not.toEqual(buildQuiz(pool, cfg, 78));
   });
 
   it('kategori testi yalnızca seçilen kategorilerden ve zorluktan seçer; "tümü" tüm havuzu alır', () => {
-    const quiz = buildQuiz(pool, { mode: 'category', categories: ['c3'], count: 'all', difficulty: 'medium' }, 4);
+    const quiz = buildQuiz(
+      pool,
+      { mode: 'category', categories: ['c3'], count: 'all', difficulty: 'medium' },
+      4,
+    );
     expect(quiz).toHaveLength(6);
     for (const item of quiz) {
       const q = pool.find((x) => x.id === item.questionId)!;
@@ -108,21 +123,39 @@ describe('buildQuiz', () => {
   });
 
   it('seçenek sırası geçerli bir permütasyondur', () => {
-    const quiz = buildQuiz(pool, { mode: 'exam', categories: [], count: 40, difficulty: 'mixed' }, 8);
+    const quiz = buildQuiz(
+      pool,
+      { mode: 'exam', categories: [], count: 40, difficulty: 'mixed' },
+      8,
+    );
     for (const item of quiz) expect([...item.optionOrder].sort()).toEqual([0, 1, 2, 3, 4]);
   });
 
   it('true_false seçenekleri karıştırılmaz', () => {
-    const tf = makeQuestion({ id: 'tf-001', category: 'tf', type: 'true_false', options: ['Doğru', 'Yanlış'], optionExplanations: undefined });
+    const tf = makeQuestion({
+      id: 'tf-001',
+      category: 'tf',
+      type: 'true_false',
+      options: ['Doğru', 'Yanlış'],
+      optionExplanations: undefined,
+    });
     for (let seed = 0; seed < 20; seed++) {
-      const [item] = buildQuiz([tf], { mode: 'quick', categories: [], count: 10, difficulty: 'mixed' }, seed);
+      const [item] = buildQuiz(
+        [tf],
+        { mode: 'quick', categories: [], count: 10, difficulty: 'mixed' },
+        seed,
+      );
       expect(item!.optionOrder).toEqual([0, 1]);
     }
   });
 
-  it('review modu yalnızca verilen id\'leri içerir', () => {
+  it("review modu yalnızca verilen id'leri içerir", () => {
     const ids = [pool[0]!.id, pool[10]!.id, pool[20]!.id];
-    const quiz = buildQuiz(pool, { mode: 'review', categories: [], count: 'all', difficulty: 'mixed', questionIds: ids }, 2);
+    const quiz = buildQuiz(
+      pool,
+      { mode: 'review', categories: [], count: 'all', difficulty: 'mixed', questionIds: ids },
+      2,
+    );
     expect(quiz.map((i) => i.questionId).sort()).toEqual([...ids].sort());
   });
 });

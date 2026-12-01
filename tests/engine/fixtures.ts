@@ -29,7 +29,9 @@ export function makePool(categories: string[], perCell: number): Question[] {
     for (const difficulty of ['easy', 'medium', 'hard'] as const) {
       for (let i = 0; i < perCell; i++) {
         n += 1;
-        out.push(makeQuestion({ id: `${category}-${String(n).padStart(3, '0')}`, category, difficulty }));
+        out.push(
+          makeQuestion({ id: `${category}-${String(n).padStart(3, '0')}`, category, difficulty }),
+        );
       }
     }
   }

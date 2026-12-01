@@ -108,12 +108,26 @@ export function pickExam(pool: readonly Question[], count: number, rng: Rng): Qu
   const taken = new Map<string, number>();
   const picked: Question[] = [];
   for (const d of ['hard', 'medium', 'easy'] as const) {
-    picked.push(...pickBalanced(pool.filter((q) => q.difficulty === d), targets[d], rng, taken));
+    picked.push(
+      ...pickBalanced(
+        pool.filter((q) => q.difficulty === d),
+        targets[d],
+        rng,
+        taken,
+      ),
+    );
   }
   // Bir zorlukta yeterli soru yoksa kalan yeri herhangi bir zorluktan doldur.
   if (picked.length < count) {
     const used = new Set(picked.map((q) => q.id));
-    picked.push(...pickBalanced(pool.filter((q) => !used.has(q.id)), count - picked.length, rng, taken));
+    picked.push(
+      ...pickBalanced(
+        pool.filter((q) => !used.has(q.id)),
+        count - picked.length,
+        rng,
+        taken,
+      ),
+    );
   }
   return shuffle(picked, rng);
 }
@@ -125,7 +139,11 @@ export function optionOrderFor(question: Question, rng: Rng): number[] {
 }
 
 /** Test için soruları seçer ve her soru için seçenek sırasını belirler. Aynı seed → aynı test. */
-export function buildQuiz(questions: readonly Question[], config: QuizConfig, seed: number): QuizItem[] {
+export function buildQuiz(
+  questions: readonly Question[],
+  config: QuizConfig,
+  seed: number,
+): QuizItem[] {
   const rng = createRng(seed);
   let selected: Question[];
 

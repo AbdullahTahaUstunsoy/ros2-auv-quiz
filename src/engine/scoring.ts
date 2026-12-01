@@ -78,7 +78,8 @@ export interface QuizResult {
 
 export const PASS_PERCENT = 70;
 
-const pct = (part: number, whole: number) => (whole === 0 ? 0 : Math.round((part / whole) * 1000) / 10);
+const pct = (part: number, whole: number) =>
+  whole === 0 ? 0 : Math.round((part / whole) * 1000) / 10;
 
 /** Test sonucunu hesaplar. Boş = 0 puan; yanlış cevap eksi puan getirmez. */
 export function scoreQuiz(
@@ -94,9 +95,16 @@ export function scoreQuiz(
   const cats = new Map<string, CategoryResult>();
   questions.forEach((q, i) => {
     const r = perQuestion[i]!;
-    const c =
-      cats.get(q.category) ??
-      { category: q.category, correct: 0, wrong: 0, blank: 0, total: 0, points: 0, maxPoints: 0, percent: 0 };
+    const c = cats.get(q.category) ?? {
+      category: q.category,
+      correct: 0,
+      wrong: 0,
+      blank: 0,
+      total: 0,
+      points: 0,
+      maxPoints: 0,
+      percent: 0,
+    };
     c[r.status] += 1;
     c.total += 1;
     c.points += r.points;

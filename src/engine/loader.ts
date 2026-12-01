@@ -55,7 +55,8 @@ export function validateQuestionRules(q: Question): string[] {
     const key = normalize(opt);
     if (seen.has(key)) errors.push(`Tekrar eden seçenek: "${opt}"`);
     seen.add(key);
-    if (BANNED_OPTION.test(opt)) errors.push(`"Hepsi/Hiçbiri" tarzı seçenek kullanılamaz: "${opt}"`);
+    if (BANNED_OPTION.test(opt))
+      errors.push(`"Hepsi/Hiçbiri" tarzı seçenek kullanılamaz: "${opt}"`);
   }
 
   if (DEPENDENT_PROMPT.test(q.prompt)) {
@@ -72,14 +73,19 @@ export function validateQuestionRules(q: Question): string[] {
     case 'single':
     case 'multiple': {
       if (n !== BANK_RULES.choiceOptionCount) {
-        errors.push(`${q.type} sorularda tam ${BANK_RULES.choiceOptionCount} seçenek olmalı (şu an ${n})`);
+        errors.push(
+          `${q.type} sorularda tam ${BANK_RULES.choiceOptionCount} seçenek olmalı (şu an ${n})`,
+        );
       }
       if (!q.optionExplanations) {
         errors.push('optionExplanations zorunlu (her seçenek için kısa açıklama)');
       } else if (q.optionExplanations.length !== n) {
-        errors.push(`optionExplanations sayısı (${q.optionExplanations.length}) seçenek sayısına (${n}) eşit olmalı`);
+        errors.push(
+          `optionExplanations sayısı (${q.optionExplanations.length}) seçenek sayısına (${n}) eşit olmalı`,
+        );
       }
-      if (q.type === 'single' && q.answer.length !== 1) errors.push('single soruda tam 1 doğru olmalı');
+      if (q.type === 'single' && q.answer.length !== 1)
+        errors.push('single soruda tam 1 doğru olmalı');
       if (q.type === 'multiple') {
         if (q.answer.length < 2) errors.push('multiple soruda en az 2 doğru olmalı');
         if (q.answer.length >= n) errors.push('multiple soruda en az 1 yanlış seçenek olmalı');
@@ -87,7 +93,11 @@ export function validateQuestionRules(q: Question): string[] {
       break;
     }
     case 'true_false': {
-      if (n !== 2 || q.options[0] !== TRUE_FALSE_OPTIONS[0] || q.options[1] !== TRUE_FALSE_OPTIONS[1]) {
+      if (
+        n !== 2 ||
+        q.options[0] !== TRUE_FALSE_OPTIONS[0] ||
+        q.options[1] !== TRUE_FALSE_OPTIONS[1]
+      ) {
         errors.push('true_false seçenekleri ["Doğru", "Yanlış"] olmalı');
       }
       if (q.answer.length !== 1) errors.push('true_false soruda tam 1 doğru olmalı');
@@ -135,7 +145,10 @@ export function validateBank(bank: QuestionBank): ValidationIssue[] {
 
   const total = bank.questions.length;
   if (total < BANK_RULES.minTotal) {
-    issues.push({ id: 'banka', message: `Toplam en az ${BANK_RULES.minTotal} soru olmalı (şu an ${total})` });
+    issues.push({
+      id: 'banka',
+      message: `Toplam en az ${BANK_RULES.minTotal} soru olmalı (şu an ${total})`,
+    });
   }
 
   if (total > 0) {
@@ -166,11 +179,20 @@ export function loadQuestionBank(
   const catParse = CategoriesSchema.safeParse(rawCategories);
   const categories = catParse.success ? [...catParse.data].sort((a, b) => a.order - b.order) : [];
   if (!catParse.success) {
-    issues.push({ id: 'categories.json', message: catParse.error.issues.map((i) => i.message).join('; ') });
+    issues.push({
+      id: 'categories.json',
+      message: catParse.error.issues.map((i) => i.message).join('; '),
+    });
   }
 
-  for (const [file, content] of Object.entries(rawQuestionFiles).sort(([a], [b]) => a.localeCompare(b))) {
-    const fileCategory = file.split('/').pop()?.replace(/\.json$/, '') ?? file;
+  for (const [file, content] of Object.entries(rawQuestionFiles).sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    const fileCategory =
+      file
+        .split('/')
+        .pop()
+        ?.replace(/\.json$/, '') ?? file;
     if (!Array.isArray(content)) {
       issues.push({ id: file, message: 'Dosya bir soru dizisi (JSON array) olmalı' });
       continue;
@@ -178,15 +200,23 @@ export function loadQuestionBank(
     content.forEach((raw: unknown, index) => {
       const parsed = QuestionSchema.safeParse(raw);
       const rawId =
-        raw && typeof raw === 'object' && 'id' in raw && typeof raw.id === 'string' ? raw.id : `${file}#${index}`;
+        raw && typeof raw === 'object' && 'id' in raw && typeof raw.id === 'string'
+          ? raw.id
+          : `${file}#${index}`;
       if (!parsed.success) {
         for (const issue of parsed.error.issues) {
-          issues.push({ id: rawId, message: `${issue.path.join('.') || '(kök)'}: ${issue.message}` });
+          issues.push({
+            id: rawId,
+            message: `${issue.path.join('.') || '(kök)'}: ${issue.message}`,
+          });
         }
         return;
       }
       if (parsed.data.category !== fileCategory) {
-        issues.push({ id: rawId, message: `Soru "${fileCategory}.json" dosyasında ama kategorisi "${parsed.data.category}"` });
+        issues.push({
+          id: rawId,
+          message: `Soru "${fileCategory}.json" dosyasında ama kategorisi "${parsed.data.category}"`,
+        });
       }
       questions.push(parsed.data);
     });

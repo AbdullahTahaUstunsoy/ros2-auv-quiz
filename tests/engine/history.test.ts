@@ -91,7 +91,11 @@ describe('createHistoryStore', () => {
     s.setItem(STORAGE_KEYS.history, '{bozuk');
     expect(createHistoryStore(s).load()).toEqual([]);
     s.setItem(STORAGE_KEYS.history, JSON.stringify([entry('ok'), { foo: 1 }, null]));
-    expect(createHistoryStore(s).load().map((e) => e.id)).toEqual(['ok']);
+    expect(
+      createHistoryStore(s)
+        .load()
+        .map((e) => e.id),
+    ).toEqual(['ok']);
   });
 });
 

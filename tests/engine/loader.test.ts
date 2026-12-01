@@ -10,7 +10,10 @@ describe('validateQuestionRules', () => {
   });
 
   it.each([
-    ['5 seçenekten az', { options: ['A', 'B', 'C', 'D'], optionExplanations: ['a', 'b', 'c', 'd'] }],
+    [
+      '5 seçenekten az',
+      { options: ['A', 'B', 'C', 'D'], optionExplanations: ['a', 'b', 'c', 'd'] },
+    ],
     ['tekrar eden seçenek', { options: ['A', 'B', 'C', 'D', 'a'] }],
     ['Hepsi seçeneği', { options: ['A', 'B', 'C', 'D', 'Hepsi'] }],
     ['Hiçbiri seçeneği', { options: ['A', 'B', 'C', 'D', 'Hiçbiri'] }],
@@ -27,10 +30,22 @@ describe('validateQuestionRules', () => {
   });
 
   it('true_false ve ordering kuralları', () => {
-    const tf = makeQuestion({ id: 'cat-a-002', type: 'true_false', options: ['Doğru', 'Yanlış'], optionExplanations: undefined, answer: [1] });
+    const tf = makeQuestion({
+      id: 'cat-a-002',
+      type: 'true_false',
+      options: ['Doğru', 'Yanlış'],
+      optionExplanations: undefined,
+      answer: [1],
+    });
     expect(validateQuestionRules(tf)).toEqual([]);
     expect(validateQuestionRules({ ...tf, options: ['Evet', 'Hayır'] })).not.toEqual([]);
-    const ord = makeQuestion({ id: 'cat-a-003', type: 'ordering', options: ['a', 'b', 'c'], optionExplanations: undefined, answer: [0, 1, 2] });
+    const ord = makeQuestion({
+      id: 'cat-a-003',
+      type: 'ordering',
+      options: ['a', 'b', 'c'],
+      optionExplanations: undefined,
+      answer: [0, 1, 2],
+    });
     expect(validateQuestionRules(ord)).toEqual([]);
     expect(validateQuestionRules({ ...ord, answer: [1, 0, 2] })).not.toEqual([]);
   });
@@ -40,7 +55,9 @@ describe('loadQuestionBank', () => {
   it('şemaya uymayan soruyu id ile raporlar', () => {
     const bad = { ...makeQuestion({ id: 'cat-a-001' }), difficulty: 'çok zor' };
     const r = loadQuestionBank({ 'cat-a.json': [bad] }, cats);
-    expect(r.issues.some((i) => i.id === 'cat-a-001' && i.message.includes('difficulty'))).toBe(true);
+    expect(r.issues.some((i) => i.id === 'cat-a-001' && i.message.includes('difficulty'))).toBe(
+      true,
+    );
   });
 
   it('tekrar eden id, bilinmeyen kategori, yanlış dosya ve az soru sayısını yakalar', () => {
