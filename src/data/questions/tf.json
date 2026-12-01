@@ -232,7 +232,7 @@
       "Doğru: sağ el kuralına uyan ROS gövde frame'i standardıdır.",
       "ROS gövde frame'inde ileri yön x eksenidir.",
       "Bu, kamera optik frame düzenidir.",
-      "Bu havacılıkta kullanılan bir gövde (NED) düzenidir; ROS'ta y sol, z yukarıdır."
+      "Bu, havacılıkta yaygın olan FRD (ileri-sağ-aşağı) gövde düzenidir; ROS'ta y sol, z yukarıdır."
     ],
     "answer": [
       1

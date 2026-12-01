@@ -442,7 +442,7 @@
     ],
     "optionExplanations": [
       "İki ölçüm dört bilinmeyeni çözmeye yetmez.",
-      "Üç uydu, saat hatası bilinmeseydi yeterli olurdu; alıcı saati de bilinmediği için dördüncüsü gerekir.",
+      "Alıcı saati kusursuz olsaydı üç uydu yeterdi; saat hatası da bilinmediği için dördüncüsü gerekir.",
       "Tek uydu yalnızca bir mesafe ölçümü verir.",
       "Doğru: dört bilinmeyen (x, y, z ve alıcı saat hatası) için en az dört ölçüm gerekir.",
       "Daha fazla uydu doğruluğu artırır ama alt sınır dörttür."
