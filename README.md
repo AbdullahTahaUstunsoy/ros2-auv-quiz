@@ -46,8 +46,8 @@ npm -v
 - **Git ile** (Git kuruluysa):
 
   ```bash
-  git clone https://github.com/AbdullahTahaUstunsoy/ros2-otonomi-quiz.git
-  cd ros2-otonomi-quiz
+  git clone https://github.com/AbdullahTahaUstunsoy/ros2-auv-quiz.git
+  cd ros2-auv-quiz
   ```
 
 - **ZIP olarak:** GitHub sayfasında yeşil **Code** düğmesi → **Download ZIP**. ZIP'i bir klasöre çıkar, sonra terminali o klasörde aç
