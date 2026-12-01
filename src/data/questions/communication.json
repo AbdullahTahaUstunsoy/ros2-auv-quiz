@@ -1,0 +1,641 @@
+[
+  {
+    "id": "communication-001",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir yayıncı /scan topic'ine Best Effort QoS ile yayın yapıyor; abone ise Reliable QoS ile abone olmuş. Sonuç ne olur?",
+    "options": [
+      "Mesajlar sorunsuz gelir",
+      "QoS uyumsuz olduğu için abone mesaj almaz",
+      "Mesajlar gelir ama sırası karışır",
+      "Yayıncı otomatik olarak Reliable'a geçer",
+      "Abone otomatik olarak Best Effort'a düşer"
+    ],
+    "optionExplanations": [
+      "Reliable abone, yayıncının sunmadığı bir garanti istediği için eşleşme kurulmaz.",
+      "Doğru: istenen garanti sunulandan güçlü olduğunda bağlantı kurulmaz; ROS 2 uyumsuz QoS uyarısı verir.",
+      "Sorun sıralama değil; bağlantı hiç kurulmaz.",
+      "QoS ayarları otomatik yükseltilmez; yayıncının profili sabittir.",
+      "Abonenin profili de otomatik değişmez; QoS'i bilerek uyumlu seçmek gerekir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Reliable abone, yayıncıdan Best Effort'tan daha güçlü bir garanti ister; bu istek karşılanamadığı için bağlantı kurulmaz ve mesaj gelmez. Tersi (Reliable yayıncı + Best Effort abone) çalışır. `ros2 topic info -v` ile kontrol edilebilir.",
+    "tags": [
+      "qos",
+      "reliability",
+      "qos uyumsuzluğu"
+    ]
+  },
+  {
+    "id": "communication-002",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Aynı bilgisayardaki ve farklı bilgisayarlardaki ROS 2 node'ları arasında verinin nasıl taşındığına dair hangisi doğrudur?",
+    "options": [
+      "Aynı bilgisayarda DDS uygulamasına ve ayarlarına bağlı olarak paylaşımlı bellek (shared memory) kullanılabilir; farklı bilgisayarlar arasında ağ (genellikle UDP) kullanılır",
+      "Her durumda veriler TCP ile merkezi bir sunucuya gönderilir ve oradan dağıtılır",
+      "Aynı bilgisayardaki node'lar her zaman diske yazılan geçici dosyalarla haberleşir",
+      "Farklı bilgisayarlar arasında da paylaşımlı bellek kullanılır",
+      "Aynı bilgisayardaki node'lar birbirleriyle haberleşemez; her node ayrı makinede olmalıdır"
+    ],
+    "optionExplanations": [
+      "Doğru: paylaşımlı bellek ağ yığınını atlayarak gecikmeyi azaltır; makineler arası ise UDP tabanlı ağ iletişimi kullanılır.",
+      "ROS 2'de merkezi sunucu yoktur; DDS eşler arası (peer-to-peer) çalışır.",
+      "Dosya tabanlı iletişim kullanılmaz; bu çok yavaş olurdu.",
+      "Paylaşımlı bellek yalnızca aynı makinedeki süreçler arasında mümkündür.",
+      "Aynı makinedeki node'lar elbette haberleşir; en yaygın kullanım budur."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Paylaşımlı bellek, aynı makinedeki süreçlerin veriyi ağ yığınından geçirmeden paylaşmasını sağlar ve gecikmeyi azaltır. Makineler arasında ise DDS, keşif ve veri için UDP tabanlı ağ iletişimi kullanır.",
+    "tags": [
+      "shared memory",
+      "udp",
+      "dds"
+    ]
+  },
+  {
+    "id": "communication-003",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2'deki RMW (ROS MiddleWare interface) katmanının görevi nedir?",
+    "options": [
+      "Mesajları sıkıştırıp bant genişliğini azaltmak",
+      "Node'ların GPU üzerinde çalışmasını sağlamak",
+      "Robotun motor sürücülerini kontrol etmek",
+      "rclcpp/rclpy ile alttaki ara katman uygulaması (DDS veya Zenoh) arasında soyutlama sağlamak",
+      "Paketleri derlemek"
+    ],
+    "optionExplanations": [
+      "RMW'nin görevi sıkıştırma değildir.",
+      "GPU kullanımı RMW ile ilgili değildir.",
+      "Donanım sürücüleri ayrı node'lardır.",
+      "Doğru: RMW sayesinde node kodu değişmeden farklı ara katman uygulamaları kullanılabilir.",
+      "Derleme colcon'un işidir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Katmanlar yukarıdan aşağıya: kullanıcı kodu → rclcpp/rclpy → rcl → RMW → ara katman uygulaması (Fast DDS, Cyclone DDS, Zenoh...). RMW, bu uygulamaların değiştirilebilir olmasını sağlar.",
+    "tags": [
+      "rmw",
+      "middleware",
+      "dds"
+    ]
+  },
+  {
+    "id": "communication-004",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2'de Fast DDS yerine Cyclone DDS kullanmak istiyorsun. Bu genellikle nasıl seçilir?",
+    "options": [
+      "ROS_DOMAIN_ID değerini değiştirerek",
+      "Tüm node'ların kaynak kodunu Cyclone API'sine göre yeniden yazarak",
+      "package.xml'e `<depend>cyclone</depend>` ekleyerek",
+      "RMW_IMPLEMENTATION ortam değişkeniyle (örn. rmw_cyclonedds_cpp)",
+      "Launch dosyasında QoS'i Reliable yaparak"
+    ],
+    "optionExplanations": [
+      "Domain ID ağ izolasyonu içindir; DDS uygulamasını seçmez.",
+      "RMW soyutlaması sayesinde node kodunu değiştirmek gerekmez.",
+      "package.xml bir paketin bağımlılıklarını bildirir; çalışma anındaki ara katmanı seçmez.",
+      "Doğru: ilgili RMW paketi kuruluysa ortam değişkeniyle çalışma anında seçilir.",
+      "QoS ayarı ara katman uygulamasını değiştirmez."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Fast DDS ve Cyclone DDS, DDS standardının farklı uygulamalarıdır. Aynı sistemdeki node'ların aynı RMW'yi kullanması önerilir; farklı DDS uygulamaları arası birlikte çalışma her zaman garanti değildir.",
+    "tags": [
+      "dds",
+      "rmw",
+      "fast dds",
+      "cyclone dds"
+    ]
+  },
+  {
+    "id": "communication-005",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Zenoh tabanlı RMW (rmw_zenoh) hakkında hangisi doğrudur?",
+    "options": [
+      "Fast DDS'in yeni sürümünün adıdır",
+      "DDS yerine Zenoh protokolünü kullanan alternatif bir RMW uygulamasıdır; node kodu değiştirilmeden seçilebilir",
+      "QoS kavramını tamamen kaldırır",
+      "Yalnızca Gazebo simülasyonu ile kullanılabilir",
+      "ROS 1 master'ının ROS 2'deki yeni adıdır"
+    ],
+    "optionExplanations": [
+      "Zenoh, DDS'ten bağımsız ayrı bir protokoldür.",
+      "Doğru: RMW soyutlaması sayesinde ara katman DDS'ten Zenoh'a değiştirilebilir.",
+      "ROS 2 QoS ayarları RMW üzerinden yine kullanılır.",
+      "Herhangi bir ROS 2 sistemiyle kullanılabilir.",
+      "rmw_zenoh bir ara katman uygulamasıdır; ROS 1 master'ı ile ilgisi yoktur."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Zenoh; WiFi gibi kısıtlı ağlarda ve multicast'in sorunlu olduğu ortamlarda kolaylık sağlamayı hedefleyen bir protokoldür. rmw_zenoh'un varsayılan yapılandırmasında keşif için bir Zenoh router çalıştırılır.",
+    "tags": [
+      "zenoh",
+      "rmw",
+      "middleware"
+    ]
+  },
+  {
+    "id": "communication-006",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2'deki DDS keşfi (discovery) hakkında hangisi doğrudur?",
+    "options": [
+      "Tüm node'lar merkezi bir kayıt sunucusuna bağlanmak zorundadır",
+      "Keşif yalnızca bilgisayar açılırken bir kez yapılır",
+      "Keşif yalnızca TCP bağlantılarıyla yapılabilir",
+      "Katılımcılar kendilerini ağa duyurur ve merkezi bir sunucu olmadan birbirlerini bulur",
+      "Her node'un IP adresi elle bir listeye yazılmadan keşif yapılamaz"
+    ],
+    "optionExplanations": [
+      "Bu ROS 1'deki master modeline benzer; ROS 2'de zorunlu değildir.",
+      "Keşif süreklidir; yeni katılımcılar her an bulunabilir.",
+      "Varsayılan DDS keşfi UDP tabanlıdır.",
+      "Doğru: varsayılan olarak multicast duyurularıyla dağıtık keşif yapılır.",
+      "Varsayılan keşif otomatiktir; elle liste yalnızca multicast'in engellendiği ağlarda gerekebilir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "DDS'te her katılımcı (participant) periyodik duyurular yaparak varlığını bildirir. Eşleşen yayıncı ve aboneler daha sonra doğrudan haberleşir. İsteğe bağlı olarak discovery server gibi merkezi yapılandırmalar da kullanılabilir.",
+    "tags": [
+      "dds",
+      "discovery",
+      "keşif",
+      "multicast"
+    ]
+  },
+  {
+    "id": "communication-007",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Yüksek frekanslı kamera veya LiDAR verisi için genellikle hangi reliability QoS ayarı tercih edilir?",
+    "options": [
+      "Volatile",
+      "Best Effort",
+      "Reliable",
+      "Transient Local",
+      "Keep All"
+    ],
+    "optionExplanations": [
+      "Volatile bir durability ayarıdır; reliability değil.",
+      "Doğru: kaybolan eski mesajı yeniden göndermek yerine yeni mesajı iletmek gecikmeyi düşük tutar.",
+      "Yeniden gönderimler gecikme ve trafik ekler; sensör verisinde eski mesaj genellikle değersizdir.",
+      "Transient Local bir durability ayarıdır; reliability değil.",
+      "Keep All bir history ayarıdır; ayrıca yüksek hızlı veride kuyrukların büyümesine yol açar."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Sensör verisinde önemli olan en güncel ölçümdür. ROS 2'nin sensör verisi QoS profili (SensorDataQoS) bu yüzden Best Effort ve küçük bir kuyruk derinliği kullanır.",
+    "tags": [
+      "qos",
+      "reliability",
+      "best effort",
+      "sensör verisi"
+    ]
+  },
+  {
+    "id": "communication-008",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "map_server haritayı yalnızca bir kez yayınlıyor. RViz harita yayınlandıktan sonra açılsa bile haritayı alabilmesi için hangi durability QoS ayarı gerekir?",
+    "options": [
+      "Best Effort",
+      "Deadline",
+      "Volatile",
+      "Transient Local",
+      "Keep Last 1 tek başına yeterlidir"
+    ],
+    "optionExplanations": [
+      "Best Effort bir reliability ayarıdır; geç gelen aboneye eski mesaj göndermez.",
+      "Deadline, mesajlar arası azami süreyi izler; geçmiş mesajı saklamaz.",
+      "Volatile'da sonradan bağlanan abone eski mesajları almaz.",
+      "Doğru: yayıncı son mesaj(lar)ı saklar ve sonradan bağlanan Transient Local abonelere iletir.",
+      "History derinliği tek başına yetmez; durability Transient Local olmalıdır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Harita ve robot_description gibi seyrek yayınlanan ama sonradan bağlananların da ihtiyaç duyduğu veriler için Transient Local kullanılır. Hem yayıncı hem abone Transient Local olmalıdır.",
+    "tags": [
+      "qos",
+      "durability",
+      "transient local",
+      "map"
+    ]
+  },
+  {
+    "id": "communication-009",
+    "category": "communication",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Yayıncı Volatile, abone ise Transient Local durability ile yapılandırılmış. Sonuç ne olur?",
+    "options": [
+      "Abone, yayıncının gönderdiği son mesajı her durumda alır",
+      "Yalnızca aynı bilgisayarda çalışırlarsa bağlantı kurulur",
+      "QoS uyumsuzdur; bağlantı kurulmaz ve abone mesaj almaz",
+      "Yayıncı otomatik olarak Transient Local'a geçer",
+      "Bağlantı kurulur; abone yalnızca bağlandıktan sonraki mesajları alır"
+    ],
+    "optionExplanations": [
+      "Volatile yayıncı geçmiş mesaj saklamaz.",
+      "QoS uyumluluğu makine konumundan bağımsızdır.",
+      "Doğru: abone, yayıncının sunmadığı bir garanti (geçmiş mesajları saklama) istediği için eşleşme olmaz.",
+      "QoS profilleri otomatik değişmez.",
+      "Tersi durumda (Transient Local yayıncı + Volatile abone) bu olur; burada uyumsuzluk var."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "QoS uyumluluğunun genel kuralı: abonenin istediği garanti, yayıncının sunduğundan daha güçlü olamaz. Reliability'de Reliable > Best Effort, durability'de Transient Local > Volatile'dır.",
+    "tags": [
+      "qos",
+      "durability",
+      "qos uyumsuzluğu"
+    ]
+  },
+  {
+    "id": "communication-010",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "QoS ayarlarında History = Keep Last, Depth = 10 ne anlama gelir?",
+    "options": [
+      "Mesajlar 10 saniye saklanır",
+      "Topic 10 Hz'de yayınlanır",
+      "Kuyrukta en son 10 mesaj tutulur; kuyruk doluyken gelen yeni mesaj en eskisinin yerini alır",
+      "Topic'e en fazla 10 abone bağlanabilir",
+      "Kaybolan mesajlar 10 kez yeniden gönderilir"
+    ],
+    "optionExplanations": [
+      "Süreye bağlı saklama Lifespan ayarıyla ilgilidir; depth sayıdır.",
+      "Yayın hızı uygulama kodu (timer vb.) tarafından belirlenir.",
+      "Doğru: depth, saklanan mesaj sayısını sınırlar.",
+      "Abone sayısı QoS ile sınırlanmaz.",
+      "Depth, yeniden deneme sayısı değildir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "History politikası Keep Last (son N mesaj) veya Keep All (kaynak sınırına kadar hepsi) olabilir. Depth, abone yavaş kaldığında kaç mesajın tamponda bekleyebileceğini belirler.",
+    "tags": [
+      "qos",
+      "history",
+      "depth"
+    ]
+  },
+  {
+    "id": "communication-011",
+    "category": "communication",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Transient Local durability ile yayınlanan bir topic'e sonradan bağlanan Transient Local abone kaç adet geçmiş mesaj alabilir?",
+    "options": [
+      "ROS_DOMAIN_ID değerine eşit sayıda mesaj",
+      "Hiç almaz; yalnızca yeni mesajları alır",
+      "Yayıncının başladığından beri gönderdiği tüm mesajları",
+      "Yayıncının history/depth ayarının sakladığı kadar (örn. Keep Last 1 ise yalnızca son mesaj)",
+      "Her zaman tam 10 mesaj"
+    ],
+    "optionExplanations": [
+      "Domain ID'nin mesaj sayısıyla ilgisi yoktur.",
+      "Transient Local'ın amacı tam olarak geç gelene geçmiş mesajı vermektir.",
+      "Sınırsız saklama yoktur; history ve kaynak limitleri belirler.",
+      "Doğru: yayıncı geçmiş olarak yalnızca kendi history ayarının tuttuğu mesajları saklar.",
+      "Sabit bir sayı yoktur; depth ayarına bağlıdır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Örneğin robot_state_publisher /robot_description'ı Transient Local ve Keep Last 1 ile yayınlar; sonradan açılan RViz son URDF'yi alır. Saklanacak mesaj sayısı yayıncının depth değeriyle sınırlıdır.",
+    "tags": [
+      "qos",
+      "durability",
+      "transient local",
+      "history"
+    ]
+  },
+  {
+    "id": "communication-012",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Aynı Wi‑Fi ağını kullanan iki takımın robotlarının birbirinin topic'lerini görmemesi için en basit yöntem hangisidir?",
+    "options": [
+      "Tüm topic'leri Best Effort yapmak",
+      "Her takımın farklı namespace kullanması",
+      "Her takımın farklı bir ROS_DOMAIN_ID kullanması",
+      "Ağdaki tüm UDP trafiğini engellemek",
+      "Her takımın farklı mesaj paketleri kullanması"
+    ],
+    "optionExplanations": [
+      "Reliability ayarı izolasyon sağlamaz.",
+      "Namespace ad çakışmasını önler ama node'lar birbirini yine görür.",
+      "Doğru: farklı domain ID'deki katılımcılar birbirini keşfetmez.",
+      "Bu, takımların kendi node'ları arasındaki iletişimi de bozar.",
+      "Topic'ler yine görünür; sadece tip uyuşmazlığı oluşur."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ROS_DOMAIN_ID, DDS katılımcılarının hangi mantıksal ağda olduğunu belirler ve kullanılan UDP portlarını etkiler. Varsayılan değer 0'dır.",
+    "tags": [
+      "ROS_DOMAIN_ID",
+      "dds",
+      "ağ"
+    ]
+  },
+  {
+    "id": "communication-013",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Aynı bilgisayarda bir terminalde `ROS_DOMAIN_ID=5` ile talker, diğer terminalde değişken ayarlanmadan listener başlatıldı. Ne olur?",
+    "options": [
+      "Listener çöker",
+      "Yalnızca ilk mesaj iletilir",
+      "Aynı bilgisayarda oldukları için domain ID önemsizdir; mesajlar gelir",
+      "Listener mesaj almaz; çünkü değişken ayarlanmadığında domain 0'dır",
+      "Listener otomatik olarak domain 5'e geçer"
+    ],
+    "optionExplanations": [
+      "Listener çalışmaya devam eder; sadece yayıncı bulamaz.",
+      "Hiçbir mesaj iletilmez.",
+      "Domain izolasyonu aynı makinede de geçerlidir.",
+      "Doğru: farklı domain'lerdeki node'lar birbirini keşfetmez.",
+      "Domain otomatik eşleştirilmez."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Bir node'un topic'leri göremediği durumlarda ilk kontrol edilecek şeylerden biri tüm terminallerde aynı ROS_DOMAIN_ID'nin ayarlı olup olmadığıdır (`echo $ROS_DOMAIN_ID`).",
+    "tags": [
+      "ROS_DOMAIN_ID",
+      "dds"
+    ]
+  },
+  {
+    "id": "communication-014",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Aynı bilgisayardaki node'lar arasında paylaşımlı bellek (shared memory) taşımasının, ağ yığını (UDP loopback) üzerinden taşımaya göre başlıca avantajı nedir?",
+    "options": [
+      "Veri kopyalama ve ağ yığını işlem yükü azalır; özellikle büyük mesajlarda gecikme ve CPU kullanımı düşer",
+      "Mesajlar otomatik olarak şifrelenir",
+      "Keşif (discovery) adımına gerek kalmaz",
+      "Farklı bilgisayarlar arasında da çalışır",
+      "QoS ayarlarına gerek kalmaz"
+    ],
+    "optionExplanations": [
+      "Doğru: görüntü ve nokta bulutu gibi büyük verilerde fark belirgindir.",
+      "Paylaşımlı bellek bir güvenlik/şifreleme mekanizması değildir.",
+      "Katılımcıların yine keşfedilmesi gerekir.",
+      "Paylaşımlı bellek yalnızca aynı makinede çalışır.",
+      "QoS politikaları yine geçerlidir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "UDP üzerinden gönderimde veri serileştirilir, ağ yığınından geçer ve kopyalanır. Paylaşımlı bellekte süreçler aynı bellek bölgesini kullanır; bu, kopya ve sistem çağrısı yükünü azaltır.",
+    "tags": [
+      "shared memory",
+      "udp",
+      "performans"
+    ]
+  },
+  {
+    "id": "communication-015",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "İki bilgisayardaki node'lar aynı ROS_DOMAIN_ID'yi kullanmasına rağmen birbirini bulamıyor; ağ yöneticisi multicast trafiğinin engellendiğini söylüyor. En olası açıklama ve çözüm nedir?",
+    "options": [
+      "Önce roscore başlatılmalıdır",
+      "DDS keşfi varsayılan olarak multicast kullanır; multicast'e izin vermek veya unicast eş listesi / discovery server yapılandırmak gerekir",
+      "Paketler colcon ile yeniden derlenmelidir",
+      "Node'lar farklı namespace'lerde başlatılmalıdır",
+      "Tüm topic'lerin QoS'i Reliable yapılmalıdır"
+    ],
+    "optionExplanations": [
+      "ROS 2'de roscore yoktur.",
+      "Doğru: multicast engellenince otomatik keşif çalışmaz; eşleri elle tanımlamak veya keşif sunucusu kullanmak gerekir.",
+      "Derleme ağ keşfini etkilemez.",
+      "Namespace keşfi sağlamaz.",
+      "QoS, keşif gerçekleşmeden bir işe yaramaz."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "DDS katılımcıları kendilerini varsayılan olarak multicast ile duyurur. Kurumsal ağlar ve bazı Wi‑Fi'lar multicast'i engeller; bu durumda DDS uygulamasının unicast eş listesi veya discovery server özelliği kullanılır.",
+    "tags": [
+      "multicast",
+      "discovery",
+      "dds",
+      "ağ"
+    ]
+  },
+  {
+    "id": "communication-016",
+    "category": "communication",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Aynı süreçte (process) component olarak çalışan C++ node'ları arasında intra-process communication etkinleştirildiğinde ne kazanılır?",
+    "options": [
+      "QoS ayarları tamamen devre dışı kalır",
+      "Keşif için ROS master kullanılmaya başlanır",
+      "Node'lar farklı bilgisayarlarda olsa bile kopyasız aktarım yapılır",
+      "Python node'ları otomatik olarak C++ hızına ulaşır",
+      "Mesajlar serileştirilmeden ve ara katmana gitmeden süreç içinde aktarılır; unique_ptr ile yayınlandığında kopyasız (zero-copy) aktarım mümkün olur"
+    ],
+    "optionExplanations": [
+      "QoS'in bir kısmı intra-process'te de dikkate alınır; ayarlar kaybolmaz.",
+      "ROS 2'de master yoktur.",
+      "Intra-process yalnızca aynı süreç içinde geçerlidir.",
+      "Bu özellik rclcpp'ye özgüdür; Python'u hızlandırmaz.",
+      "Doğru: aynı adres alanındaki node'lar işaretçi (pointer) devrederek veri paylaşabilir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Node'ları component olarak tek bir container sürecinde çalıştırmak (composition) ve intra-process communication'ı açmak, görüntü gibi büyük mesajlarda kopya ve serileştirme maliyetini ortadan kaldırabilir.",
+    "tags": [
+      "intra-process",
+      "zero-copy",
+      "composition"
+    ]
+  },
+  {
+    "id": "communication-017",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Otomobillerde CAN bus'ın temel kullanım amacı nedir?",
+    "options": [
+      "Yolcuların telefonlarını Wi‑Fi'a bağlamak",
+      "GNSS uydularından konum almak",
+      "Aracı internete bağlamak",
+      "Kamera görüntülerini yüksek çözünürlükte taşımak",
+      "Motor, fren, direksiyon gibi kontrol üniteleri (ECU) arasında güvenilir seri haberleşme sağlamak"
+    ],
+    "optionExplanations": [
+      "Bu, araç içi bilgi-eğlence sisteminin işidir.",
+      "Konum GNSS alıcısından gelir; CAN yalnızca bu bilgiyi taşıyabilir.",
+      "İnternet bağlantısı telematik/hücresel modem ile sağlanır.",
+      "Klasik CAN'in bant genişliği (≈1 Mbit/s) görüntü için yetersizdir; kamera verisi için otomotiv Ethernet gibi bağlantılar kullanılır.",
+      "Doğru: CAN, ECU'lar arasında gürültüye dayanıklı, öncelikli mesajlaşma sağlar."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "CAN (Controller Area Network), araçtaki elektronik kontrol üniteleri (ECU) arasında kısa ve kritik mesajları güvenilir biçimde taşıyan bir veri yoludur. Otonom yazılım genellikle araçla CAN üzerinden konuşur.",
+    "tags": [
+      "can bus",
+      "ecu",
+      "araç"
+    ]
+  },
+  {
+    "id": "communication-018",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "CAN bus'ta iki ECU aynı anda mesaj göndermeye başlarsa hangisinin mesajı iletilir?",
+    "options": [
+      "Daha uzun veri alanına sahip mesaj",
+      "Sayısal olarak daha yüksek ID'ye sahip mesaj",
+      "Rastgele biri",
+      "İki mesaj da çarpışıp kaybolur ve rastgele bir süre sonra tekrar denenir",
+      "Sayısal olarak daha düşük ID'ye sahip mesaj (daha yüksek öncelik); bit düzeyinde arbitrasyonla diğerinin iletimi bozulmadan geri çekilir"
+    ],
+    "optionExplanations": [
+      "Öncelik veri uzunluğuna göre değil, ID'ye göre belirlenir.",
+      "Yüksek ID düşük önceliklidir.",
+      "Arbitrasyon deterministiktir.",
+      "Bu klasik Ethernet'in çarpışma davranışına benzer; CAN'de kazanan mesaj bozulmadan iletilir.",
+      "Doğru: dominant (0) bit resesif (1) biti ezer; düşük ID arbitrasyonu kazanır ve iletim kayıpsız sürer."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "CAN'de mesaj ID'si aynı zamanda önceliği belirler. Bu yüzden fren gibi kritik mesajlara düşük ID atanır; arbitrasyonu kaybeden ECU yol boşalınca tekrar dener.",
+    "tags": [
+      "can bus",
+      "arbitrasyon",
+      "mesaj id"
+    ]
+  },
+  {
+    "id": "communication-019",
+    "category": "communication",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "ROS 2 üzerinde çalışan otonom yazılımın ürettiği hız ve direksiyon komutları, CAN bus kullanan bir araca genellikle nasıl iletilir?",
+    "options": [
+      "ROS 2 topic'leri işletim sistemi tarafından otomatik olarak CAN mesajlarına eşlenir",
+      "CAN yalnızca kameraları bağlamak için kullanılır; komutlar Wi‑Fi ile gider",
+      "Bir köprü/sürücü node'u ROS 2 mesajlarını aracın beklediği CAN çerçevelerine çevirir; araçtan gelen geri bildirimi de ROS 2 topic'lerine yayınlar",
+      "Komutlar rosbag dosyasına yazılır ve araç bu dosyayı okur",
+      "CAN bus doğrudan DDS konuştuğu için ek yazılım gerekmez"
+    ],
+    "optionExplanations": [
+      "Otomatik eşleme yoktur; mesaj tanımlarına göre çeviri yazılmalıdır.",
+      "Araç kontrol komutları güvenilirlik için kablolu veri yolundan iletilir.",
+      "Doğru: köprü node'u, aracın CAN mesaj tanımlarına (örn. DBC) göre kodlama ve çözme yapar.",
+      "rosbag kayıt/oynatma aracıdır; gerçek zamanlı kontrol için değildir.",
+      "CAN, DDS'ten tamamen farklı, düşük seviyeli bir veri yoludur."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Otonom yazılım ile araç arasındaki köprü; ROS 2 tarafında örn. AckermannDriveStamped komutlarını alır, CAN'e yazar ve hız/direksiyon açısı gibi geri bildirimleri CAN'den okuyup yayınlar.",
+    "tags": [
+      "can bus",
+      "köprü",
+      "drive-by-wire"
+    ]
+  },
+  {
+    "id": "communication-020",
+    "category": "communication",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2 node'ları arasında keşif, serileştirme ve mesaj taşıma işlerini üstlenen ara katman (middleware) varsayılan olarak hangi standarda dayanır?",
+    "options": [
+      "HTTP/REST",
+      "ROS master (roscore)",
+      "Merkezi bir MQTT broker'ı",
+      "CAN bus",
+      "DDS (Data Distribution Service)"
+    ],
+    "optionExplanations": [
+      "HTTP istek-cevap tabanlı web protokolüdür; ROS 2 iletişimi bunun üzerine kurulu değildir.",
+      "roscore ROS 1'e aittir.",
+      "MQTT merkezi broker gerektirir; ROS 2 varsayılan olarak bunu kullanmaz.",
+      "CAN araç içi bir veri yoludur; ROS 2 ara katmanı değildir.",
+      "Doğru: ROS 2'nin varsayılan ara katmanı DDS tabanlıdır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "DDS, yayın/abone modelini, dağıtık keşfi ve QoS politikalarını tanımlayan bir OMG standardıdır. ROS 2 bu yetenekleri RMW katmanı üzerinden kullanır.",
+    "tags": [
+      "dds",
+      "middleware",
+      "publish/subscribe"
+    ]
+  },
+  {
+    "id": "communication-021",
+    "category": "communication",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "Bir yayıncı ile bir abonenin eşleşip mesaj alışverişi yapabilmesi için hangileri gereklidir? (Birden fazla doğru var)",
+    "options": [
+      "Aynı topic adını kullanmaları",
+      "Aynı mesaj tipini kullanmaları",
+      "Aynı ROS_DOMAIN_ID'de olmaları",
+      "QoS profillerinin uyumlu olması",
+      "Aynı programlama diliyle yazılmış olmaları"
+    ],
+    "optionExplanations": [
+      "Doğru: eşleşme topic adı üzerinden yapılır.",
+      "Doğru: tip farklıysa eşleşme kurulmaz.",
+      "Doğru: farklı domain'ler birbirini keşfetmez.",
+      "Doğru: abonenin istediği garanti yayıncının sunduğunu aşmamalıdır.",
+      "Yanlış: C++ ve Python node'ları sorunsuz haberleşir."
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Yayıncı ve abone birbirini tanımaz; ara katman, aynı domain'deki uyumlu QoS'e sahip, aynı ad ve tipteki uç noktaları eşleştirir. Programlama dili, mesajlar ortak arayüz tanımlarından üretildiği için önemsizdir.",
+    "tags": [
+      "topic",
+      "qos",
+      "ROS_DOMAIN_ID",
+      "publish/subscribe"
+    ]
+  }
+]

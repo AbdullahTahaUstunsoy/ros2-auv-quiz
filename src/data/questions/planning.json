@@ -1,0 +1,569 @@
+[
+  {
+    "id": "planning-001",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "A* algoritmasında f(n) = g(n) + h(n) ifadesindeki h(n) neyi temsil eder?",
+    "options": [
+      "Başlangıçtan n düğümüne kadar olan gerçek maliyeti",
+      "n düğümünden hedefe olan tahmini maliyeti (sezgisel fonksiyon)",
+      "n düğümünün komşu sayısını",
+      "Toplam yol uzunluğunu",
+      "n düğümünün haritadaki yüksekliğini"
+    ],
+    "optionExplanations": [
+      "Bu g(n)'dir.",
+      "Doğru: h(n), hedefe kalan maliyetin tahminidir (örn. düz çizgi mesafesi).",
+      "Komşu sayısı A*'ın maliyet formülünde yer almaz.",
+      "f(n), n üzerinden geçen yolun tahmini toplam maliyetidir; h(n) bunun yalnızca kalan kısmıdır.",
+      "Yükseklik ancak maliyete dahil edilirse dolaylı etkili olur; h(n)'in tanımı değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "g(n) başlangıçtan n'ye gerçek maliyet, h(n) ise n'den hedefe tahmini maliyettir. h gerçek maliyeti hiç aşmıyorsa (admissible) A* en kısa yolu bulur; h = 0 olursa Dijkstra'ya dönüşür.",
+    "tags": [
+      "a*",
+      "global planlama",
+      "sezgisel"
+    ]
+  },
+  {
+    "id": "planning-002",
+    "category": "planning",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Otonom bir araçta global planlamanın (rota planlama) görevi nedir?",
+    "options": [
+      "Başlangıçtan hedefe, harita üzerinde izlenecek rotayı belirlemek",
+      "Motor sürücüsüne akım komutu göndermek",
+      "IMU verisini filtrelemek",
+      "Önündeki aracı kamerayla tespit etmek",
+      "Direksiyon açısını anlık olarak ayarlamak"
+    ],
+    "optionExplanations": [
+      "Doğru: hangi yollardan/şeritlerden geçileceği burada belirlenir.",
+      "Akım komutu aktüatör/sürücü seviyesindedir.",
+      "Filtreleme lokalizasyon tarafına aittir.",
+      "Tespit algılama katmanının işidir.",
+      "Anlık direksiyon kontrolü kontrol katmanının işidir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Global planlama genellikle harita (yol ağı, Lanelet2 veya occupancy grid) üzerinde Dijkstra veya A* gibi graf arama algoritmalarıyla yapılır ve sonucu bir rota ya da waypoint dizisidir.",
+    "tags": [
+      "global planlama",
+      "rota"
+    ]
+  },
+  {
+    "id": "planning-003",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Dijkstra ile A* arasındaki temel fark nedir?",
+    "options": [
+      "Dijkstra rastgele örnekleme kullanır",
+      "A* yalnızca 3B haritalarda kullanılabilir",
+      "Dijkstra en kısa yolu bulamaz; A* bulur",
+      "A*, hedefe olan tahmini maliyeti (sezgisel) de kullanarak aramayı hedefe yönlendirir ve genellikle daha az düğüm açar; Dijkstra yalnızca başlangıçtan gelen maliyete bakar",
+      "A* yalnızca ağırlıksız graflarda çalışır"
+    ],
+    "optionExplanations": [
+      "Rastgele örnekleme RRT gibi yöntemlere aittir.",
+      "A* 2D ızgaralarda en yaygın kullanılan planlayıcılardandır.",
+      "Dijkstra negatif olmayan kenar ağırlıklarında en kısa yolu garanti eder.",
+      "Doğru: iyi bir sezgisel, aranan alanı küçültür.",
+      "A* ağırlıklı graflarda çalışır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Dijkstra her yöne eşit yayılarak arar; A* ise f = g + h değerine göre hedefe doğru öncelik verir. h = 0 seçilirse A*, Dijkstra ile aynı davranır.",
+    "tags": [
+      "dijkstra",
+      "a*",
+      "global planlama"
+    ]
+  },
+  {
+    "id": "planning-004",
+    "category": "planning",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "A*'da kullanılan sezgisel fonksiyon bazı düğümlerde hedefe olan gerçek maliyeti aşarsa (overestimate) ne olabilir?",
+    "options": [
+      "Hiçbir etkisi olmaz",
+      "A* hiçbir yol bulamaz",
+      "A* otomatik olarak Dijkstra'ya dönüşür",
+      "Arama daha hızlı bitebilir ama bulunan yolun en kısa yol olma garantisi kaybolur",
+      "A* her zaman daha kısa bir yol bulur"
+    ],
+    "optionExplanations": [
+      "Sezgiselin kalitesi hem hızı hem sonucu etkiler.",
+      "Yol varsa genellikle bulunur; sorun optimallik garantisidir.",
+      "Dijkstra'ya dönüşüm h = 0 olduğunda olur.",
+      "Doğru: admissible olmayan sezgisel optimalliği bozar; hız için bilerek kullanılabilir (ağırlıklı A*).",
+      "Fazla tahmin en kısa yolu kaçırmaya yol açabilir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Sezgisel hiçbir zaman gerçek maliyeti aşmıyorsa (admissible) A* en kısa yolu bulur. Izgarada Öklid mesafesi admissible bir sezgiseldir; onu büyük bir katsayıyla çarpmak aramayı hızlandırır ama optimalliği bozar.",
+    "tags": [
+      "a*",
+      "sezgisel",
+      "admissible"
+    ]
+  },
+  {
+    "id": "planning-005",
+    "category": "planning",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Rota planlamada waypoint nedir?",
+    "options": [
+      "LiDAR'ın tarama açısı",
+      "Kontrolcünün kazanç değerleri",
+      "Haritadaki engellerin listesi",
+      "Rotanın sırayla geçilmesi gereken ara noktaları",
+      "Aracın azami hızı"
+    ],
+    "optionExplanations": [
+      "Tarama açısı sensör özelliğidir.",
+      "Kazançlar kontrolcü parametreleridir.",
+      "Engeller costmap veya algılama çıktısıdır.",
+      "Doğru: global rota genellikle waypoint dizisi olarak ifade edilir.",
+      "Hız sınırı ayrı bir kısıttır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Waypoint'ler görev tanımının bir parçası (örn. yarışmada geçilmesi gereken noktalar) veya global planlayıcının çıktısı olabilir. Yerel planlama bu noktalar arasında sürülebilir yörünge üretir.",
+    "tags": [
+      "waypoint",
+      "global planlama"
+    ]
+  },
+  {
+    "id": "planning-006",
+    "category": "planning",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Davranış planlamanın (behavior planning) görevi nedir?",
+    "options": [
+      "O anki duruma göre ne yapılacağına karar vermek: şerit takibi, şerit değiştirme, durma, yol verme gibi",
+      "Paketleri derlemek",
+      "Direksiyon motoruna tork vermek",
+      "Haritadaki en kısa rotayı hesaplamak",
+      "Kameranın lens bozulmasını düzeltmek"
+    ],
+    "optionExplanations": [
+      "Doğru: davranış planlama \"ne yapmalı?\" sorusunu yanıtlar.",
+      "Derleme yazılım geliştirme adımıdır.",
+      "Tork komutu kontrol/aktüatör seviyesindedir.",
+      "En kısa rota global planlamanın işidir.",
+      "Lens düzeltme algılama ön işlemesidir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Davranış katmanı trafik kurallarını, algılanan nesneleri ve görevi dikkate alarak üst düzey kararlar verir. Bu kararlar hareket ve yörünge planlamaya hedef olarak iletilir.",
+    "tags": [
+      "davranış planlama"
+    ]
+  },
+  {
+    "id": "planning-007",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Davranış planlamada sonlu durum makinesi (FSM) nasıl kullanılır?",
+    "options": [
+      "Sensör verilerini sıkıştırır",
+      "Haritadaki tüm yolları rastgele örnekleyerek rota bulur",
+      "Araç belirli durumlardan birindedir (örn. şerit takibi, durakta bekleme, park) ve tanımlı koşullar sağlandığında durumlar arasında geçiş yapar",
+      "PID kazançlarını otomatik ayarlar",
+      "Kamera görüntüsünden nesne tespiti yapar"
+    ],
+    "optionExplanations": [
+      "Sıkıştırma FSM'in görevi değildir.",
+      "Rastgele örnekleme RRT gibi hareket planlayıcılara aittir.",
+      "Doğru: örn. \"kırmızı ışık algılandı\" koşuluyla \"şerit takibi\" durumundan \"durma\" durumuna geçilir.",
+      "Kazanç ayarı kontrol tarafına aittir.",
+      "Nesne tespiti algılama katmanının işidir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "FSM'ler basit ve anlaşılırdır; ancak durum sayısı arttıkça geçişler hızla karmaşıklaşır. Bu nedenle büyük sistemlerde hiyerarşik FSM'ler veya davranış ağaçları tercih edilebilir.",
+    "tags": [
+      "fsm",
+      "sonlu durum makinesi",
+      "davranış planlama"
+    ]
+  },
+  {
+    "id": "planning-008",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Nav2'de de kullanılan davranış ağacının (behavior tree) sonlu durum makinesine göre öne çıkan avantajı nedir?",
+    "options": [
+      "Hiyerarşik ve modüler yapısı sayesinde (sequence, fallback gibi düğümlerle) davranışlar yeniden kullanılabilir ve geçiş sayısı patlamadan büyütülebilir",
+      "Her zaman daha az işlem gücü harcar",
+      "Yalnızca tek bir davranışı temsil edebilir",
+      "Hiç koşul kontrolü yapmaz",
+      "Harita olmadan rota hesaplar"
+    ],
+    "optionExplanations": [
+      "Doğru: alt ağaçlar bağımsız geliştirilip birleştirilebilir; yeni davranış eklemek mevcut geçişleri yeniden yazmayı gerektirmez.",
+      "Performans uygulamaya bağlıdır; temel avantajı yapısaldır.",
+      "Çok sayıda davranışı hiyerarşik olarak birleştirir.",
+      "Koşul düğümleri davranış ağacının temel parçasıdır.",
+      "Rota hesaplama planlayıcıların işidir; davranış ağacı onları çağırır."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Davranış ağacında kök düğüm düzenli aralıklarla \"tick\" edilir ve düğümler başarılı/başarısız/çalışıyor durumu döndürür. Nav2'de \"hedefe git, başarısız olursa kurtarma davranışlarını dene\" mantığı bu yapıyla kurulur.",
+    "tags": [
+      "behavior tree",
+      "davranış ağacı",
+      "nav2",
+      "fsm"
+    ]
+  },
+  {
+    "id": "planning-009",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Planlamada birden çok aday manevra veya yörünge arasından maliyet fonksiyonu ile seçim nasıl yapılır?",
+    "options": [
+      "Her zaman en hızlı aday seçilir; güvenlik dikkate alınmaz",
+      "İlk üretilen aday seçilir",
+      "Her aday için engellere yakınlık, konfor (sarsıntı), hedefe ilerleme ve kural ihlali gibi terimlerin ağırlıklı toplamı hesaplanır; en düşük maliyetli güvenli aday seçilir",
+      "Adaylardan rastgele biri seçilir",
+      "En uzun aday seçilir"
+    ],
+    "optionExplanations": [
+      "Güvenlik terimi maliyet fonksiyonunun en önemli parçasıdır.",
+      "Üretim sırası kaliteyle ilgili değildir.",
+      "Doğru: ağırlıklar, güvenlik–konfor–verimlilik arasındaki dengeyi ayarlar.",
+      "Rastgele seçim güvenli ve tutarlı davranış sağlamaz.",
+      "Uzunluk tek başına iyi bir ölçüt değildir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Maliyet fonksiyonları davranış ve hareket planlamada yaygındır. Ağırlıkların ayarı aracın karakterini belirler: örneğin konfor ağırlığı yüksekse daha yumuşak ama daha yavaş manevralar seçilir.",
+    "tags": [
+      "maliyet fonksiyonu",
+      "davranış planlama",
+      "hareket planlama"
+    ]
+  },
+  {
+    "id": "planning-010",
+    "category": "planning",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Path (yol) ile trajectory (yörünge) arasındaki fark nedir?",
+    "options": [
+      "Path yalnızca global planlamada, trajectory yalnızca algılamada kullanılır",
+      "Trajectory yalnızca 2D, path yalnızca 3D olabilir",
+      "İkisi aynı şeydir",
+      "Path zamansız geometrik nokta dizisidir; trajectory ise her noktaya zaman, hız (ve ivme) bilgisini de ekler",
+      "Path zaman bilgisi içerir, trajectory içermez"
+    ],
+    "optionExplanations": [
+      "Trajectory planlama ve kontrol tarafında kullanılır; algılamaya özgü değildir.",
+      "Boyut farkı tanımın bir parçası değildir.",
+      "Zaman boyutu açısından farklıdırlar.",
+      "Doğru: \"nereden\" sorusunu path, \"nereden, ne zaman ve hangi hızla\" sorusunu trajectory yanıtlar.",
+      "Tanımlar ters verilmiştir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Hareket planlama genellikle geometrik bir path üretir; yörünge planlama bu path üzerine hız profili ekleyerek kontrolcünün takip edeceği trajectory'yi oluşturur. ROS'ta nav_msgs/Path zaman damgalı poz listesidir ama hız profili içermez.",
+    "tags": [
+      "path",
+      "trajectory",
+      "yörünge planlama"
+    ]
+  },
+  {
+    "id": "planning-011",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Hybrid A* algoritmasının klasik ızgara tabanlı A*'dan farkı nedir?",
+    "options": [
+      "Yalnızca 1 boyutlu problemlerde kullanılır",
+      "Rastgele örnekleme ile çalışan bir parçacık filtresidir",
+      "Aracın kinematik kısıtlarına (örn. asgari dönüş yarıçapı) uyan, sürekli konum ve yönelim içeren sürülebilir yollar üretir; park gibi manevralar için uygundur",
+      "Yalnızca hücre merkezlerinden geçen kırık çizgiler üretir",
+      "Sezgisel fonksiyon kullanmaz"
+    ],
+    "optionExplanations": [
+      "x, y ve yönelim (θ) uzayında çalışır.",
+      "Hybrid A* graf aramasıdır; parçacık filtresi değildir.",
+      "Doğru: düğümleri araç hareket modeliyle genişlettiği için çıkan yol araç tarafından izlenebilir.",
+      "Bu klasik ızgara A*'ın sonucudur; Ackermann araç böyle keskin köşeleri dönemez.",
+      "Hybrid A* de sezgisel kullanır."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Klasik A*'ın 8 komşulu ızgara yolları, Ackermann direksiyonlu bir aracın izleyemeyeceği ani yön değişimleri içerebilir. Hybrid A* bu yüzden otonom araçlarda park ve dar alan manevraları için tercih edilir.",
+    "tags": [
+      "hybrid a*",
+      "hareket planlama",
+      "kinematik kısıt"
+    ]
+  },
+  {
+    "id": "planning-012",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "RRT (Rapidly-exploring Random Tree) nasıl çalışır?",
+    "options": [
+      "Sensör verisini filtreleyen bir Kalman türevidir",
+      "Haritadaki engelleri otomatik olarak siler",
+      "Yalnızca düz çizgi üzerinde arama yapar",
+      "Uzaydan rastgele örnekler alıp ağacı bu örneklere doğru büyütür; hızlıca uygulanabilir bir yol bulur ama yol en iyisi olmayabilir (RRT* yeniden bağlamayla optimale yakınsar)",
+      "Tüm ızgara hücrelerini sırayla genişletip en kısa yolu garanti eder"
+    ],
+    "optionExplanations": [
+      "RRT bir planlama algoritmasıdır; filtre değildir.",
+      "Planlayıcılar engelleri değiştirmez, onlardan kaçınır.",
+      "RRT uzayı rastgele keşfeder.",
+      "Doğru: örnekleme tabanlı olduğu için yüksek boyutlu uzaylarda etkilidir.",
+      "Bu, Dijkstra/A* gibi graf arama yöntemlerinin davranışıdır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "RRT, robot kolları gibi çok boyutlu problemlerde ve karmaşık engel ortamlarında hızlı çözüm bulur. Üretilen yollar genellikle zikzaklıdır ve yumuşatma gerektirir.",
+    "tags": [
+      "rrt",
+      "rrt*",
+      "hareket planlama"
+    ]
+  },
+  {
+    "id": "planning-013",
+    "category": "planning",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Otonom sürüşte Frenet koordinat sisteminde planlama yapmanın temel avantajı nedir?",
+    "options": [
+      "Araç dinamiğini tamamen göz ardı etmeyi güvenli kılar",
+      "Konumu yol merkez çizgisi boyunca katedilen mesafe (s) ve ona dik yanal sapma (d) olarak ifade ettiği için şerit takibi ve şerit değiştirme manevralarını basitleştirir",
+      "Yalnızca park manevraları için kullanılabilir",
+      "Algılama katmanına gerek bırakmaz",
+      "GNSS'e gerek kalmadan mutlak konum verir"
+    ],
+    "optionExplanations": [
+      "Planlanan yörüngelerin araç sınırlarına uygunluğu yine kontrol edilmelidir.",
+      "Doğru: kıvrımlı bir yol, Frenet uzayında düz bir yol gibi ele alınabilir.",
+      "Özellikle yol üzerinde (on-road) sürüş için yaygındır.",
+      "Engel bilgisi yine algılamadan gelir.",
+      "Frenet bir koordinat dönüşümüdür; konum kaynağı değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Frenet planlamada boylamsal (s) ve yanal (d) hareket ayrı ayrı polinomlarla planlanıp birleştirilebilir; birçok aday yörünge üretilip maliyet fonksiyonuyla en iyisi seçilir.",
+    "tags": [
+      "frenet",
+      "hareket planlama",
+      "yörünge planlama"
+    ]
+  },
+  {
+    "id": "planning-014",
+    "category": "planning",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Yanal ivme a = v²/R ilişkisine göre, yarıçapı 25 m olan bir virajda yanal ivmeyi 4 m/s² ile sınırlamak isteyen yörünge planlayıcının izin vereceği azami hız yaklaşık kaçtır?",
+    "options": [
+      "100 m/s",
+      "6,25 m/s",
+      "4 m/s",
+      "25 m/s",
+      "10 m/s (36 km/sa)"
+    ],
+    "optionExplanations": [
+      "Bu a·R çarpımıdır; karekök alınmamıştır.",
+      "Bu R/a oranıdır; formüle uymaz.",
+      "Bu yalnızca ivme sınırıdır; hız değildir.",
+      "Bu yarıçap değeridir; hız değildir.",
+      "Doğru: v = √(a·R) = √(4 × 25) = √100 = 10 m/s."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Viraj keskinleştikçe (R küçüldükçe) aynı yanal ivme için hız düşmelidir. Yörünge planlayıcılar yol eğriliğine göre bir hız profili çıkarır ve ayrıca boylamsal ivme ile sarsıntı (jerk) sınırlarını uygular.",
+    "tags": [
+      "yörünge planlama",
+      "virajda hız sınırı",
+      "yanal ivme"
+    ]
+  },
+  {
+    "id": "planning-015",
+    "category": "planning",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Yörünge planlamada hız ve ivme sınırları neden uygulanır?",
+    "options": [
+      "Aracın fiziksel kabiliyetlerine uymak, yolcu konforunu ve güvenliği sağlamak için",
+      "ROS 2 bu sınırlar olmadan derlenemediği için",
+      "Haritanın boyutunu küçültmek için",
+      "Yalnızca enerji tasarrufu için",
+      "Algılama modelinin doğruluğunu artırmak için"
+    ],
+    "optionExplanations": [
+      "Doğru: izlenemeyecek veya tehlikeli yörüngeler üretilmesini önler.",
+      "Bu sınırlar derleme ile ilgili değildir.",
+      "Harita boyutu ile ilgisi yoktur.",
+      "Enerji bir yan faydadır; temel neden güvenlik ve uygulanabilirliktir.",
+      "Algılama doğruluğu yörünge sınırlarına bağlı değildir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Motor gücü, fren kapasitesi, lastik tutuşu ve yolcu konforu yörüngeye kısıt olarak eklenir. Kontrolcü, sınırları aşan bir yörüngeyi takip edemez ve büyük hatalar oluşur.",
+    "tags": [
+      "yörünge planlama",
+      "hız sınırı",
+      "ivme sınırı"
+    ]
+  },
+  {
+    "id": "planning-016",
+    "category": "planning",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Nav2'de global planlayıcı ile yerel planlayıcı (controller) arasındaki görev farkı nedir?",
+    "options": [
+      "Yerel planlayıcı yalnızca simülasyonda çalışır",
+      "Global planlayıcı harita üzerinde hedefe kadar tüm yolu çıkarır; yerel planlayıcı anlık sensör verisiyle engellerden kaçınarak bu yolu takip eden hız komutlarını üretir",
+      "İkisi de aynı işi yapar",
+      "Yerel planlayıcı haritayı oluşturur, global planlayıcı motorları sürer",
+      "Global planlayıcı yalnızca kamera, yerel planlayıcı yalnızca GNSS kullanır"
+    ],
+    "optionExplanations": [
+      "Yerel planlayıcı gerçek robotta da çalışır.",
+      "Doğru: global plan seyrek, yerel kontrol yüksek frekansta güncellenir.",
+      "Ölçekleri ve frekansları farklıdır.",
+      "Haritalama SLAM'in, motor sürme ise sürücülerin işidir.",
+      "Her iki planlayıcı da costmap'leri kullanır; sensör ayrımı böyle değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Global costmap statik haritayı, yerel costmap ise robotun çevresindeki anlık engelleri içerir. Yerel planlayıcı (örn. DWB, MPPI, Regulated Pure Pursuit) /cmd_vel komutlarını üretir.",
+    "tags": [
+      "global planlayıcı",
+      "local planlayıcı",
+      "nav2",
+      "costmap"
+    ]
+  },
+  {
+    "id": "planning-017",
+    "category": "planning",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Nav2 costmap'indeki inflation (şişirme) katmanının amacı nedir?",
+    "options": [
+      "Haritadaki engelleri silmek",
+      "Engellerin çevresinde maliyeti kademeli olarak artıran bir tampon oluşturarak robotun engellere gereğinden fazla yaklaşmamasını sağlamak",
+      "Haritayı diske kaydetmek",
+      "Robotun hızını artırmak",
+      "LiDAR verisinin çözünürlüğünü artırmak"
+    ],
+    "optionExplanations": [
+      "Inflation engel eklemez veya silmez; çevrelerine maliyet ekler.",
+      "Doğru: robotun boyutu ve güvenlik payı bu katmanla hesaba katılır.",
+      "Kaydetme map_server'ın işidir.",
+      "Hız komutları yerel planlayıcıdan gelir.",
+      "Sensör çözünürlüğünü değiştirmez."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Costmap katmanları üst üste birleşir: statik harita, engel/voxel katmanı ve inflation. Planlayıcılar düşük maliyetli hücrelerden geçmeyi tercih ettiği için yollar engellerden uzak, ortalanmış olur.",
+    "tags": [
+      "costmap",
+      "inflation",
+      "nav2"
+    ]
+  },
+  {
+    "id": "planning-018",
+    "category": "planning",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Dar koridorlu bir ortamda costmap inflation yarıçapı çok büyük seçilirse ne olabilir?",
+    "options": [
+      "Haritadaki engeller kaybolur",
+      "Koridor baştan sona yüksek maliyetli veya geçilmez görünebilir; planlayıcı yol bulamaz ya da robot gereksiz uzun yollar seçer",
+      "Robot duvarlara sürtünerek geçer",
+      "Planlayıcı daha kısa yollar bulur",
+      "Hiçbir etkisi olmaz"
+    ],
+    "optionExplanations": [
+      "Engeller yerinde kalır; çevreleri genişler.",
+      "Doğru: iki duvarın şişirilmiş alanları birleşince serbest geçiş kalmaz.",
+      "Büyük yarıçap robotu engellerden uzak tutar; sürtünme küçük yarıçapın riskidir.",
+      "Maliyet arttıkça yollar uzar veya bulunamaz.",
+      "Bu parametre planlamayı doğrudan etkiler."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Inflation yarıçapı robotun boyutuna ve ortama göre ayarlanmalıdır: çok küçükse robot engellere tehlikeli biçimde yaklaşır, çok büyükse dar geçitler kapanır.",
+    "tags": [
+      "costmap",
+      "inflation",
+      "nav2"
+    ]
+  },
+  {
+    "id": "planning-019",
+    "category": "planning",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Nav2 nedir?",
+    "options": [
+      "Bir nesne tespit modelidir",
+      "Bir DDS uygulamasıdır",
+      "Bir LiDAR sürücüsüdür",
+      "Bir derleme aracıdır",
+      "ROS 2 için navigasyon yığını: lokalizasyon entegrasyonu, costmap'ler, global/yerel planlama ve davranış ağaçlarıyla robotu hedefe güvenle götürür"
+    ],
+    "optionExplanations": [
+      "Algılama modeli değildir.",
+      "DDS ara katmandır; Nav2 bunun üzerinde çalışan bir uygulamadır.",
+      "Sensör sürücüsü değildir; sensör verisini kullanır.",
+      "Derleme colcon'un işidir.",
+      "Doğru: Nav2, ROS 1'deki navigation stack'in ROS 2 karşılığıdır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Nav2'de hedef bir action (NavigateToPose) ile verilir; davranış ağacı planlayıcı, kontrolcü ve kurtarma davranışlarını koordine eder.",
+    "tags": [
+      "nav2",
+      "navigasyon"
+    ]
+  }
+]

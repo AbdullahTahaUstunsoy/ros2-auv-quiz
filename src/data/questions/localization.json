@@ -1,0 +1,634 @@
+[
+  {
+    "id": "localization-001",
+    "category": "localization",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "robot_localization paketindeki EKF ile ilgili hangileri doğrudur? (Birden fazla doğru var)",
+    "options": [
+      "Tekerlek odometrisi ile IMU verisini birleştirebilir",
+      "Her döngüde tahmin (predict) ve güncelleme (update) adımlarını uygular",
+      "GNSS veya harita gibi mutlak bir kaynak olmadan da kaymayı (drift) tamamen ortadan kaldırır",
+      "Doğrusal olmayan hareket modelini her adımda doğrusala yaklaştırarak çalışır",
+      "Yalnızca tek bir sensörün verisiyle çalışabilir; birden çok kaynağı birleştiremez"
+    ],
+    "optionExplanations": [
+      "Doğru: farklı kaynakları kovaryanslarına göre ağırlıklandırarak birleştirir.",
+      "Doğru: hareket modeliyle tahmin eder, her ölçüm geldiğinde günceller.",
+      "Yanlış: göreli kaynaklar kaymayı yavaşlatır ama mutlak referans olmadan yok edemez.",
+      "Doğru: EKF, Jacobian ile yerel doğrusallaştırma yapar.",
+      "Yanlış: paketin temel amacı çok sayıda sensörü birleştirmektir."
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "EKF, göreli kaynakları birleştirerek kaymayı yavaşlatır ama mutlak bir referans (GNSS, harita eşleştirme) olmadan tamamen yok edemez. Doğrusal olmayan modeller için Jacobian ile doğrusallaştırma yapar.",
+    "tags": [
+      "ekf",
+      "kalman",
+      "robot_localization",
+      "drift"
+    ]
+  },
+  {
+    "id": "localization-002",
+    "category": "localization",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Aşağıdakilerden hangisi göreli (relative) değil, mutlak (absolute) bir konum kaynağıdır?",
+    "options": [
+      "Görsel odometri",
+      "RTK-GNSS",
+      "Tekerlek odometrisi",
+      "IMU verisinin integrali",
+      "LiDAR odometrisi"
+    ],
+    "optionExplanations": [
+      "Görsel odometri ardışık görüntülerden göreli hareket tahmin eder.",
+      "Doğru: GNSS konumu sabit bir küresel referansa göre verir; hata zamanla birikmez.",
+      "Tekerlek odometrisi bir önceki konuma göre hareketi ölçer; göreli kaynaktır.",
+      "IMU integrali göreli hareket verir ve hızla kayar.",
+      "LiDAR odometrisi ardışık taramalardan göreli hareket tahmin eder."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Göreli kaynaklar (odometri, IMU) kısa vadede düzgün ama zamanla kayan; mutlak kaynaklar (GNSS, harita eşleştirme) ise gürültülü olabilen ama kaymayan konum verir. İyi bir lokalizasyon ikisini birleştirir.",
+    "tags": [
+      "odometri",
+      "göreli konum",
+      "mutlak konum",
+      "gnss"
+    ]
+  },
+  {
+    "id": "localization-003",
+    "category": "localization",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Dead reckoning (parakete hesabı) nedir?",
+    "options": [
+      "Bilinen bir başlangıç konumundan, hız/yön bilgisini ve geçen süreyi kullanarak konumu adım adım hesaplamak",
+      "Yalnızca kamerayla nesne tespiti yapmak",
+      "Aracı durdurup yeniden başlatmak",
+      "Uydulardan gelen sinyallerle mutlak konumu bulmak",
+      "Haritadaki işaretlere bakarak konumu düzeltmek"
+    ],
+    "optionExplanations": [
+      "Doğru: her adımda önceki konuma hareket eklenir; hata da bu yüzden birikir.",
+      "Nesne tespiti algılama görevidir.",
+      "Bu bir konum tahmin yöntemi değildir.",
+      "Bu GNSS konumlandırmadır; mutlak bir yöntemdir.",
+      "Harita eşleştirme mutlak düzeltme sağlar; dead reckoning değildir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Tekerlek odometrisi ve IMU entegrasyonu dead reckoning örnekleridir. Dış referans olmadığından küçük hatalar toplanır ve konum zamanla kayar (drift).",
+    "tags": [
+      "dead reckoning",
+      "odometri",
+      "drift"
+    ]
+  },
+  {
+    "id": "localization-004",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Tekerlek odometrisinde, gidilen mesafe arttıkça konum hatası neden giderek büyür?",
+    "options": [
+      "Her adımdaki küçük hatalar (patinaj, tekerlek çapı hatası, yön hatası) toplanarak birikir; düzeltilmediği için kayma (drift) büyür",
+      "Enkoderler belirli bir mesafeden sonra ölçüm yapmayı bırakır",
+      "GNSS sinyali tekerlek odometrisini bozar",
+      "Hata yalnızca aracın ilk birkaç metresinde oluşur, sonra sabit kalır",
+      "Odometri her saniye kendini otomatik olarak sıfırlar"
+    ],
+    "optionExplanations": [
+      "Doğru: özellikle küçük bir yön hatası, uzun mesafede büyük yanal sapmaya dönüşür.",
+      "Enkoderler çalışmaya devam eder; sorun hatanın birikmesidir.",
+      "Tekerlek odometrisi GNSS'ten bağımsızdır.",
+      "Hata zamanla birikir; sabit kalmaz.",
+      "Odometri kendini sıfırlamaz; sıfırlasaydı konum bilgisi kaybolurdu."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Odometri entegrasyona dayalı olduğundan hata sınırsız biçimde büyüyebilir. Bu yüzden GNSS veya harita eşleştirme gibi mutlak kaynaklarla periyodik düzeltme gerekir.",
+    "tags": [
+      "odometri",
+      "drift",
+      "tekerlek odometrisi"
+    ]
+  },
+  {
+    "id": "localization-005",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "LiDAR odometrisi aracın hareketini nasıl tahmin eder?",
+    "options": [
+      "GNSS uydu sinyallerinden",
+      "Yansıyan dalganın Doppler kaymasından yalnızca hızı ölçerek",
+      "Tekerlek enkoderlerinin tick sayısından",
+      "Ardışık LiDAR taramalarını birbirine hizalayarak (scan matching, örn. ICP/NDT) aradaki dönüşümü bulur",
+      "Önceden kaydedilmiş bir haritaya göre mutlak konumu bularak"
+    ],
+    "optionExplanations": [
+      "GNSS ayrı bir mutlak konum kaynağıdır.",
+      "LiDAR odometrisi geometrik hizalamaya dayanır.",
+      "Bu tekerlek odometrisidir.",
+      "Doğru: iki tarama arasındaki en iyi hizalama dönüşümü, aracın o aralıktaki hareketidir.",
+      "Haritaya göre konum bulmak harita tabanlı lokalizasyondur; odometri göreli harekettir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Görsel odometri ardışık kamera görüntülerindeki özellikleri, LiDAR odometrisi ardışık taramaları eşleştirerek göreli hareketi bulur. İkisi de tekerlek patinajından etkilenmez ama yine de zamanla kayar.",
+    "tags": [
+      "lidar odometrisi",
+      "görsel odometri",
+      "odometri",
+      "icp"
+    ]
+  },
+  {
+    "id": "localization-006",
+    "category": "localization",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Göreli (relative) ve mutlak (absolute) konum kaynakları arasındaki fark için hangisi doğrudur?",
+    "options": [
+      "Göreli kaynak bir önceki konuma göre değişimi ölçer ve hatası birikir; mutlak kaynak konumu sabit bir referansa göre verir ve hatası birikmez",
+      "Mutlak kaynaklar yalnızca iç mekânda çalışır",
+      "Göreli kaynaklar yalnızca GNSS'ten oluşur",
+      "İkisi arasında fark yoktur",
+      "Göreli kaynaklar her zaman mutlak kaynaklardan daha doğrudur"
+    ],
+    "optionExplanations": [
+      "Doğru: bu yüzden ikisi birbirini tamamlar.",
+      "GNSS dış mekânda çalışan bir mutlak kaynaktır.",
+      "GNSS mutlak bir kaynaktır.",
+      "Hata davranışları temelden farklıdır.",
+      "Göreli kaynaklar kısa vadede düzgün olsa da uzun vadede kayar."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Göreli kaynaklar (odometri, IMU) yüksek frekanslı ve süreklidir; mutlak kaynaklar (GNSS, harita eşleştirme) daha seyrek ve gürültülü olabilir ama kaymaz. Füzyon ikisinin üstün yanlarını birleştirir.",
+    "tags": [
+      "göreli konum",
+      "mutlak konum"
+    ]
+  },
+  {
+    "id": "localization-007",
+    "category": "localization",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Kalman filtresinin her döngüde uyguladığı iki temel adım hangileridir?",
+    "options": [
+      "Yayınlama ve abone olma",
+      "Kayıt ve oynatma",
+      "Kümeleme ve sınıflandırma",
+      "Derleme ve çalıştırma",
+      "Tahmin (predict) ve güncelleme (update)"
+    ],
+    "optionExplanations": [
+      "Bunlar ROS iletişim kavramlarıdır.",
+      "Bunlar rosbag işlemleridir.",
+      "Bunlar algılama adımlarıdır.",
+      "Bunlar yazılım geliştirme adımlarıdır.",
+      "Doğru: hareket modeliyle tahmin edilir, ölçüm geldiğinde güncellenir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Tahmin adımı durumu ve belirsizliği hareket modeline göre ileri taşır. Güncelleme adımı ölçümü kullanarak tahmini düzeltir; ne kadar düzelteceğini Kalman kazancı belirler.",
+    "tags": [
+      "kalman",
+      "predict",
+      "update"
+    ]
+  },
+  {
+    "id": "localization-008",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Kalman filtresinde ölçüm çok güvenilir, hareket modeli ise belirsizse Kalman kazancı büyük olur. Bu durumda güncelleme adımında ne olur?",
+    "options": [
+      "Yeni tahmin ölçüme daha çok yaklaşır; filtre ölçüme daha fazla güvenir",
+      "Filtre yalnızca hareket modeline güvenir",
+      "Filtre sıfırlanır",
+      "Ölçüm tamamen yok sayılır",
+      "Tahmin değişmez; yalnızca kovaryans büyür"
+    ],
+    "optionExplanations": [
+      "Doğru: kazanç, tahmin ile ölçüm arasındaki farkın ne kadarının uygulanacağını belirler.",
+      "Bu küçük kazanç durumudur.",
+      "Kazanç filtreyi sıfırlamaz.",
+      "Küçük kazançta ölçümün etkisi azalır; büyük kazançta artar.",
+      "Güncelleme tahmini ölçüme doğru kaydırır ve belirsizliği azaltır."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Sezgisel olarak Kalman kazancı, \"modele mi ölçüme mi daha çok güveneyim?\" sorusunun cevabıdır. Ölçüm gürültüsü küçük, tahmin belirsizliği büyükse kazanç büyür.",
+    "tags": [
+      "kalman",
+      "kalman kazancı",
+      "update"
+    ]
+  },
+  {
+    "id": "localization-009",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Kalman filtresinde tahmin (predict) adımında durum belirsizliği (kovaryans) genellikle nasıl değişir?",
+    "options": [
+      "Hiç değişmez",
+      "Artar (süreç gürültüsü eklenir); güncelleme adımında ölçümle azalır",
+      "Azalır; güncelleme adımında artar",
+      "Yalnızca ölçüm sayısına bağlı olarak tam sayı değerler alır",
+      "Her zaman sıfırlanır"
+    ],
+    "optionExplanations": [
+      "Model belirsizliği her tahminde eklenir.",
+      "Doğru: ölçüm olmadan ileriye tahmin yapmak belirsizliği büyütür.",
+      "Tersi doğrudur.",
+      "Kovaryans sürekli değerli bir matristir.",
+      "Kovaryans sıfırlanmaz; sürekli taşınır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Ölçüm gelmediği sürece belirsizlik tahmin adımlarıyla büyür; bu, odometrinin kaymasının olasılıksal karşılığıdır. Her ölçüm belirsizliği yeniden küçültür.",
+    "tags": [
+      "kalman",
+      "kovaryans",
+      "predict"
+    ]
+  },
+  {
+    "id": "localization-010",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Genişletilmiş Kalman filtresini (EKF) standart Kalman filtresinden ayıran özellik nedir?",
+    "options": [
+      "Parçacık (particle) kümeleriyle çalışması",
+      "Doğrusal olmayan hareket ve ölçüm modellerini her adımda Jacobian ile doğrusallaştırarak kullanabilmesi",
+      "Yalnızca tek boyutlu sistemlerde kullanılabilmesi",
+      "Ölçüm adımını tamamen kaldırması",
+      "Yalnızca GNSS verisiyle çalışması"
+    ],
+    "optionExplanations": [
+      "Parçacık kullanan yöntem parçacık filtresidir (örn. AMCL).",
+      "Doğru: araç hareketi gibi doğrusal olmayan sistemlerde Kalman yaklaşımını mümkün kılar.",
+      "EKF çok boyutlu durumlarla çalışır.",
+      "EKF de tahmin ve güncelleme adımlarını içerir.",
+      "EKF herhangi bir sensörle çalışabilir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Standart Kalman filtresi doğrusal modeller varsayar. Araç hareketi (yön açısının sinüs/kosinüsü) doğrusal değildir; EKF bu fonksiyonları mevcut tahmin etrafında doğrusallaştırır.",
+    "tags": [
+      "ekf",
+      "kalman",
+      "jacobian"
+    ]
+  },
+  {
+    "id": "localization-011",
+    "category": "localization",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Unscented Kalman filtresinin (UKF) EKF'den temel farkı nedir?",
+    "options": [
+      "Yalnızca doğrusal sistemlerde çalışır",
+      "Binlerce rastgele parçacık kullanır",
+      "Hiç ölçüm kullanmaz",
+      "Jacobian ile doğrusallaştırmak yerine seçilmiş örnek noktaları (sigma noktaları) doğrusal olmayan fonksiyondan geçirerek ortalama ve kovaryansı tahmin eder",
+      "Kovaryans hesaplamaz"
+    ],
+    "optionExplanations": [
+      "UKF doğrusal olmayan sistemler için tasarlanmıştır.",
+      "Az sayıda deterministik sigma noktası kullanır; rastgele parçacıklar parçacık filtresine aittir.",
+      "UKF de ölçümlerle güncelleme yapar.",
+      "Doğru: türev hesabına gerek kalmadan doğrusal olmayan dönüşümü daha iyi yakalayabilir.",
+      "UKF de ortalama ve kovaryans taşır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "UKF, güçlü doğrusal olmayan durumlarda EKF'den daha doğru olabilir ama hesap maliyeti biraz daha yüksektir. robot_localization paketi hem EKF hem UKF düğümleri sunar.",
+    "tags": [
+      "ukf",
+      "ekf",
+      "kalman"
+    ]
+  },
+  {
+    "id": "localization-012",
+    "category": "localization",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "robot_localization ile GNSS'li tipik bir kurulumda iki ayrı EKF kullanılır. Bu yapı için hangisi doğrudur?",
+    "options": [
+      "Birinci EKF yalnızca sürekli kaynaklarla (odometri, IMU) odom → base_link'i; ikinci EKF bunlara GNSS'i de ekleyerek map → odom'u yayınlar",
+      "İki EKF de aynı odom → base_link dönüşümünü yayınlar",
+      "İki EKF'nin çıktıları ortalanarak tek bir dönüşüm yayınlanır",
+      "Birinci EKF yalnızca GNSS, ikinci yalnızca kamera kullanır",
+      "İkinci EKF yalnızca birincinin kovaryansını sıfırlamak için kullanılır"
+    ],
+    "optionExplanations": [
+      "Doğru: odom frame'i sürekli kalır, GNSS düzeltmeleri map → odom üzerinden uygulanır (REP-105).",
+      "Aynı dönüşümü iki yayıncının vermesi TF ağacını bozar.",
+      "TF'te dönüşümler ortalanmaz; her dönüşümün tek bir yayıncısı olmalıdır.",
+      "Böyle bir ayrım yapılmaz; IMU ve odometri iki filtrede de kullanılabilir.",
+      "Böyle bir görev yoktur."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "GNSS verisi navsat_transform_node ile yerel kartezyen koordinata dönüştürülüp global EKF'ye verilir. Böylece kontrolcüler sürekli odom frame'ini, global planlama ise GNSS ile düzeltilmiş map frame'ini kullanır.",
+    "tags": [
+      "robot_localization",
+      "ekf",
+      "gnss",
+      "rep-105"
+    ]
+  },
+  {
+    "id": "localization-013",
+    "category": "localization",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "SLAM (Simultaneous Localization and Mapping) ne demektir?",
+    "options": [
+      "Robotun hızını kontrol etmek",
+      "Sensör verilerini sıkıştırmak",
+      "Hazır bir haritada yalnızca konum bulmak",
+      "Robotun bilinmeyen bir ortamda hem harita oluşturması hem de bu haritadaki konumunu aynı anda tahmin etmesi",
+      "Yalnızca GNSS ile harita çizmek"
+    ],
+    "optionExplanations": [
+      "Hız kontrolü kontrol katmanının işidir.",
+      "Sıkıştırma SLAM'in amacı değildir.",
+      "Hazır haritada konum bulmak lokalizasyondur (örn. AMCL).",
+      "Doğru: harita konuma, konum haritaya ihtiyaç duyduğu için ikisi birlikte çözülür.",
+      "SLAM genellikle LiDAR veya kamera ile yapılır; GNSS şart değildir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "SLAM'de robot gezerken sensör verilerini birleştirerek harita çıkarır ve aynı anda bu haritadaki yerini tahmin eder. Oluşan harita kaydedilip sonraki sürüşlerde lokalizasyon için kullanılabilir.",
+    "tags": [
+      "slam",
+      "haritalama"
+    ]
+  },
+  {
+    "id": "localization-014",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "SLAM'de döngü kapama (loop closure) ne sağlar?",
+    "options": [
+      "Haritayı diske kaydeder",
+      "Robotun aynı yerde döngü hâlinde dönmesini engeller",
+      "Robot daha önce geçtiği bir yeri tanıdığında, o ana kadar biriken hata düzeltilir ve harita tutarlı hâle gelir",
+      "Kontrol döngüsünün frekansını artırır",
+      "Sensör bağlantı kablolarını test eder"
+    ],
+    "optionExplanations": [
+      "Kaydetme ayrı bir işlemdir.",
+      "Döngü kapama hareket kısıtlaması değil, tanıma ve düzeltmedir.",
+      "Doğru: yeni kısıt, tüm yörüngenin (poz grafiğinin) yeniden optimize edilmesini sağlar.",
+      "Kontrol döngüsüyle ilgisi yoktur.",
+      "Donanım testiyle ilgisi yoktur."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Döngü kapama olmadan SLAM haritası odometri kayması nedeniyle bükülür; örneğin bir koridor turu kapanmayan bir halka gibi görünür. Yanlış döngü kapama ise haritayı ciddi biçimde bozabileceği için tanıma güvenilir olmalıdır.",
+    "tags": [
+      "slam",
+      "döngü kapama",
+      "loop closure"
+    ]
+  },
+  {
+    "id": "localization-015",
+    "category": "localization",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2'de 2D LiDAR ile haritalama (SLAM) yapmak için yaygın olarak kullanılan paket hangisidir?",
+    "options": [
+      "ros_gz_bridge",
+      "rqt_plot",
+      "robot_state_publisher",
+      "rosbag2",
+      "slam_toolbox"
+    ],
+    "optionExplanations": [
+      "ros_gz_bridge Gazebo ile ROS 2 arasında köprüdür.",
+      "rqt_plot veri çizim aracıdır.",
+      "robot_state_publisher URDF'ten TF yayınlar.",
+      "rosbag2 kayıt/oynatma aracıdır.",
+      "Doğru: slam_toolbox, 2D LiDAR ile çevrimiçi/çevrimdışı haritalama ve döngü kapama sunar."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "slam_toolbox, Nav2 ile birlikte yaygın kullanılan bir 2D SLAM paketidir; oluşturulan harita map_server ile kaydedilip daha sonra lokalizasyon için yüklenebilir.",
+    "tags": [
+      "slam_toolbox",
+      "slam"
+    ]
+  },
+  {
+    "id": "localization-016",
+    "category": "localization",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Occupancy grid (doluluk ızgarası) haritası nedir?",
+    "options": [
+      "Uydu fotoğrafı",
+      "Şeritleri ve trafik kurallarını vektör olarak tutan harita",
+      "Yalnızca GNSS koordinatlarının listesi",
+      "Ham 3D nokta bulutu haritası",
+      "Ortamı hücrelere bölen ve her hücre için dolu/boş/bilinmiyor bilgisini (olasılığını) tutan 2D harita"
+    ],
+    "optionExplanations": [
+      "Uydu fotoğrafı doluluk bilgisi içermez.",
+      "Bu Lanelet2 gibi vektör haritaların tanımıdır.",
+      "Koordinat listesi engel bilgisi taşımaz.",
+      "Bu PCD nokta bulutu haritasıdır.",
+      "Doğru: ROS'ta nav_msgs/OccupancyGrid ile temsil edilir; 2D navigasyonun temel haritasıdır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Occupancy grid, AMCL ile lokalizasyon ve Nav2 costmap'leri için temel girdidir. Çözünürlük (örn. 5 cm/hücre) ayrıntı ve bellek kullanımı arasında bir dengedir.",
+    "tags": [
+      "occupancy grid",
+      "harita türleri"
+    ]
+  },
+  {
+    "id": "localization-017",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Lanelet2 haritası diğer harita türlerinden hangi açıdan ayrılır?",
+    "options": [
+      "Her hücrenin doluluk olasılığını tutan bir ızgaradır",
+      "Yalnızca robotun geçmiş yörüngesidir",
+      "Şeritleri, sınırlarını, birbirine bağlantılarını ve trafik kurallarını vektör olarak tutan semantik bir haritadır",
+      "Yalnızca uydu görüntüsüdür",
+      "Ham LiDAR noktalarından oluşan bir nokta bulutudur"
+    ],
+    "optionExplanations": [
+      "Bu occupancy grid'dir.",
+      "Yörünge kaydı harita değildir.",
+      "Doğru: planlama \"hangi şeritten, hangi kurala göre gidilir\" bilgisini buradan alır.",
+      "Lanelet2 görüntü değil, yapılandırılmış veridir.",
+      "Bu PCD haritasıdır."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Otonom araç yazılımlarında genellikle iki harita birlikte kullanılır: lokalizasyon için nokta bulutu haritası (PCD) ve rota/davranış planlama için vektör harita (Lanelet2).",
+    "tags": [
+      "lanelet2",
+      "harita türleri",
+      "vektör harita"
+    ]
+  },
+  {
+    "id": "localization-018",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "3D LiDAR ve NDT ile harita tabanlı lokalizasyon yapılacak. Lokalizasyon için genellikle hangi harita türü kullanılır?",
+    "options": [
+      "Nokta bulutu haritası (PCD)",
+      "Uydu görüntüsü",
+      "Yalnızca waypoint listesi",
+      "2D occupancy grid",
+      "Lanelet2 vektör haritası"
+    ],
+    "optionExplanations": [
+      "Doğru: anlık 3D tarama, önceden kaydedilmiş nokta bulutu haritasına hizalanır.",
+      "Görüntü, LiDAR taramasıyla doğrudan hizalanmaz.",
+      "Waypoint'ler rota tanımıdır; lokalizasyon haritası değildir.",
+      "2D ızgara, AMCL gibi 2D yöntemler için uygundur; 3D hizalama için yetersizdir.",
+      "Lanelet2 şerit/kural bilgisi içerir; tarama hizalamak için geometrik yoğunluk sunmaz."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "PCD (Point Cloud Data) haritası genellikle LiDAR tabanlı SLAM ile oluşturulur ve sürüşte NDT gibi kayıt (registration) yöntemleriyle araç konumunu bulmak için kullanılır.",
+    "tags": [
+      "pcd",
+      "ndt",
+      "harita türleri"
+    ]
+  },
+  {
+    "id": "localization-019",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "AMCL (Adaptive Monte Carlo Localization) nasıl çalışır?",
+    "options": [
+      "Ardışık taramaları birbirine hizalayarak yalnızca göreli hareket hesaplar",
+      "Tek bir Gauss dağılımını Jacobian ile günceller",
+      "Yalnızca GNSS ile çalışır",
+      "Parçacık filtresi kullanır: her parçacık bir konum hipotezidir ve LiDAR taramasının 2D haritayla ne kadar uyuştuğuna göre ağırlıklandırılır",
+      "Harita oluşturur ama konum tahmin etmez"
+    ],
+    "optionExplanations": [
+      "Bu LiDAR odometrisidir; AMCL haritaya göre mutlak konum verir.",
+      "Bu EKF'nin yaklaşımıdır.",
+      "AMCL harita ve LiDAR kullanır; GNSS gerekmez.",
+      "Doğru: uyumsuz hipotezler elenir, uyumlu olanlar çoğalır; parçacık sayısı belirsizliğe göre uyarlanır.",
+      "AMCL hazır haritada konum bulur; harita oluşturmaz."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "AMCL, Nav2'de 2D occupancy grid üzerinde lokalizasyon için kullanılır ve map → odom dönüşümünü yayınlar. Parçacık filtresi çok modlu belirsizliği (birden çok olası konum) temsil edebilir.",
+    "tags": [
+      "amcl",
+      "parçacık filtresi",
+      "harita tabanlı lokalizasyon"
+    ]
+  },
+  {
+    "id": "localization-020",
+    "category": "localization",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "ICP ve NDT tarama eşleştirme yöntemleri arasındaki temel fark nedir?",
+    "options": [
+      "NDT yalnızca kamera görüntüleriyle çalışır",
+      "ICP hücrelerdeki normal dağılımları, NDT ise nokta–nokta eşleşmelerini kullanır",
+      "İkisi de parçacık filtresidir",
+      "ICP noktaları en yakın komşularıyla eşleştirip mesafeyi yinelemeli olarak küçültür; NDT haritayı hücrelere bölüp her hücreyi normal dağılımla temsil eder ve taramayı bu dağılımlara hizalar",
+      "ICP yalnızca GNSS varken çalışır"
+    ],
+    "optionExplanations": [
+      "NDT nokta bulutlarıyla çalışır.",
+      "Tanımlar yer değiştirmiş.",
+      "İkisi de optimizasyon tabanlı kayıt (registration) yöntemleridir.",
+      "Doğru: NDT'nin olasılıksal hücre temsili gürültüye ve seyrek noktalara karşı genellikle daha dayanıklıdır.",
+      "ICP GNSS'e ihtiyaç duymaz."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Her iki yöntem de iyi bir başlangıç tahminine ihtiyaç duyar; başlangıç çok uzaksa yanlış bir yerel minimuma yakınsayabilirler. Bu yüzden odometri/IMU tahmini başlangıç olarak verilir.",
+    "tags": [
+      "icp",
+      "ndt",
+      "tarama eşleştirme",
+      "harita tabanlı lokalizasyon"
+    ]
+  },
+  {
+    "id": "localization-021",
+    "category": "localization",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Sürüş sırasında lokalizasyonun güveni ciddi şekilde düşüyor (kovaryans büyüyor, harita eşleşmesi kayboluyor). Otonom aracın güvenli davranışı ne olmalıdır?",
+    "options": [
+      "Son plana göre aynı hızla sürmeye devam etmek",
+      "Lokalizasyon hatasını yok sayıp yalnızca kamerayla gitmek",
+      "GNSS'e ulaşmak için hızlanmak",
+      "Uyarı vermek, yavaşlamak ve güvenli şekilde durmak (minimum risk manevrası); güvenilir konum yeniden sağlanana kadar otonom sürüşe devam etmemek",
+      "Rastgele bir yöne dönmek"
+    ],
+    "optionExplanations": [
+      "Yanlış konumla şeritten çıkma veya çarpışma riski yüksektir.",
+      "Konum bilgisi olmadan şerit ve rota takibi güvenilir değildir.",
+      "Belirsizlik artarken hızlanmak riski büyütür.",
+      "Doğru: konum bilinmeden güvenli planlama yapılamaz; sistem güvenli duruma geçmelidir.",
+      "Rastgele hareket tehlikelidir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Lokalizasyon sağlığı (kovaryans, eşleşme skoru) sürekli izlenmelidir. Eşik aşıldığında sistem bozulmuş moda (degraded mode) veya güvenli duruma geçer; bu, fonksiyonel güvenlik tasarımının bir parçasıdır.",
+    "tags": [
+      "lokalizasyon kaybı",
+      "güvenli durum"
+    ]
+  }
+]

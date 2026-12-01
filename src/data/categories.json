@@ -1,0 +1,13 @@
+[
+  { "id": "ros2-core", "order": 1, "name": "ROS 2 temelleri", "description": "Node, topic, service, action, parametreler, launch, executor, logging ve CLI araçları." },
+  { "id": "ros2-build", "order": 2, "name": "Workspace, paketler ve derleme", "description": "colcon, ament paketleri, source işlemi, underlay/overlay, rosdep ve Docker." },
+  { "id": "communication", "order": 3, "name": "İletişim altyapısı: DDS, QoS, ağ", "description": "RMW ve DDS, keşif, QoS politikaları, ROS_DOMAIN_ID, paylaşımlı bellek, CAN bus." },
+  { "id": "tf", "order": 4, "name": "Koordinat sistemleri ve TF", "description": "Frame'ler, TF ağacı, REP-103/105, URDF/Xacro, robot_state_publisher ve zaman." },
+  { "id": "tools-sim", "order": 5, "name": "Simülasyon ve araçlar", "description": "Gazebo, ros_gz_bridge, RViz2, rosbag2, rqt araçları ve sim-to-real." },
+  { "id": "sensors", "order": 6, "name": "Sensörler", "description": "LiDAR, kamera, radar, IMU, GNSS/RTK, enkoder, ultrasonik ve kalibrasyon." },
+  { "id": "perception", "order": 7, "name": "Algılama", "description": "Nesne tespiti, YOLO, değerlendirme metrikleri, takip, nokta bulutu işleme ve füzyon." },
+  { "id": "localization", "order": 8, "name": "Konumlandırma ve haritalama", "description": "Odometri, Kalman/EKF, robot_localization, SLAM, harita türleri, AMCL/ICP/NDT." },
+  { "id": "planning", "order": 9, "name": "Planlama", "description": "Global, davranış, hareket ve yörünge planlama; A*, FSM, behavior tree, Nav2." },
+  { "id": "control", "order": 10, "name": "Kontrol ve araç", "description": "PID, Pure Pursuit, Stanley, MPC, araç modelleri, sürüş tipleri ve drive-by-wire." },
+  { "id": "autonomy", "order": 11, "name": "Otonom sistemler genel", "description": "Otonom yazılım zinciri, SAE seviyeleri, ODD, fonksiyonel güvenlik, Autoware ve Apollo." }
+]

@@ -1,0 +1,636 @@
+[
+  {
+    "id": "ros2-build-001",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "`colcon build` çalıştıktan sonra yeni bir terminalde `source install/setup.bash` komutu neden çalıştırılır?",
+    "options": [
+      "Paketleri yeniden derlemek için",
+      "Workspace'teki paketlerin bulunabilmesi için ortam değişkenlerini güncellemek için",
+      "DDS keşfini başlatmak için",
+      "build/ klasörünü temizlemek için",
+      "Python sanal ortamı (venv) oluşturmak için"
+    ],
+    "optionExplanations": [
+      "source derleme yapmaz; derleme colcon build'in işidir.",
+      "Doğru: AMENT_PREFIX_PATH, PYTHONPATH, PATH gibi değişkenler güncellenir ve paketler bulunur hâle gelir.",
+      "DDS keşfi node'lar çalışınca kendiliğinden yapılır; source ile ilgisi yoktur.",
+      "source hiçbir klasörü silmez.",
+      "setup.bash bir venv oluşturmaz; sadece mevcut kabuğun ortam değişkenlerini ayarlar."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "setup.bash, AMENT_PREFIX_PATH ve PYTHONPATH gibi ortam değişkenlerini günceller; böylece ros2 run/launch komutları workspace'teki paketleri bulur. Ayar sadece o terminal oturumu için geçerlidir.",
+    "tags": [
+      "source",
+      "workspace",
+      "ortam değişkenleri"
+    ]
+  },
+  {
+    "id": "ros2-build-002",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Önce /opt/ros/<dağıtım>/setup.bash, sonra kendi workspace'inin install/setup.bash dosyası source edildi. Her ikisinde de aynı isimli bir paket varsa ne olur?",
+    "options": [
+      "Derleme hatası oluşur",
+      "/opt/ros'taki paket kullanılır",
+      "Kendi workspace'indeki (overlay) paket kullanılır",
+      "İki paket birleştirilir",
+      "Hangisinin kullanılacağı her çalıştırmada rastgele seçilir"
+    ],
+    "optionExplanations": [
+      "Aynı adlı paketlerin farklı katmanlarda bulunması derleme hatası değildir.",
+      "Underlay'deki paket, overlay'deki aynı adlı paket tarafından gölgelenir.",
+      "Doğru: sonra source edilen overlay arama yolunun önüne eklenir ve underlay'deki paketi gölgeler.",
+      "Paketler birleştirilmez; yalnızca biri bulunur.",
+      "Seçim deterministiktir; ortam değişkenlerindeki sıra belirler."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "/opt/ros altındaki kurulum underlay, kendi workspace'in overlay'dir. Overlay, underlay'deki aynı isimli paketi gölgeler (override eder); bu sayede bir paketi kaynak kodundan değiştirip kullanabilirsin.",
+    "tags": [
+      "underlay",
+      "overlay",
+      "source"
+    ]
+  },
+  {
+    "id": "ros2-build-003",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir colcon workspace'inde hangi klasör git deposuna konmalıdır?",
+    "options": [
+      "install/",
+      "src/",
+      "build/",
+      "log/",
+      "build/ ve install/ birlikte"
+    ],
+    "optionExplanations": [
+      "install/ derleme çıktısıdır; makineye özgü mutlak yollar içerir.",
+      "Doğru: src/ paketlerin kaynak kodunu içerir; diğerleri bundan yeniden üretilebilir.",
+      "build/ derleme ara dosyalarıdır; makineye özeldir ve yeniden üretilir.",
+      "log/ derleme loglarıdır; depoya konmaz.",
+      "Her ikisi de üretilen dosyalardır; .gitignore'a eklenmelidir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Workspace'te src/ kaynak kodu, build/ ara dosyaları, install/ kurulu çıktıları, log/ ise derleme loglarını tutar. Yalnızca src/ (çoğu zaman paketlerin kendi depoları) sürüm kontrolüne girer.",
+    "tags": [
+      "workspace",
+      "git",
+      "src",
+      "install"
+    ]
+  },
+  {
+    "id": "ros2-build-004",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "`colcon build` sonrasında oluşan install/ klasörü neyi içerir?",
+    "options": [
+      "İnternetten indirilen sistem bağımlılıklarını",
+      "Paketlerin orijinal kaynak kodunu",
+      "Kurulmuş çalıştırılabilir dosyaları, kütüphaneleri, share dosyalarını ve setup betiklerini",
+      "Yalnızca derleme loglarını",
+      "Yalnızca derleme ara dosyalarını (object dosyaları, CMake önbelleği)"
+    ],
+    "optionExplanations": [
+      "Sistem bağımlılıkları rosdep/apt ile sisteme kurulur; install/ içine değil.",
+      "Kaynak kod src/ altındadır.",
+      "Doğru: ros2 run/launch'ın kullandığı her şey install/ altına kurulur; setup.bash de buradadır.",
+      "Loglar log/ altındadır.",
+      "Ara dosyalar build/ altındadır."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "install/ klasörü workspace'in kurulum önekidir (prefix). `source install/setup.bash` bu öneki ortam değişkenlerine ekleyerek paketleri kullanılabilir kılar.",
+    "tags": [
+      "workspace",
+      "install",
+      "colcon build"
+    ]
+  },
+  {
+    "id": "ros2-build-005",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Yalnızca Python node'larından oluşan, C++ kodu içermeyen yeni bir ROS 2 paketi için en uygun derleme tipi (build type) hangisidir?",
+    "options": [
+      "catkin",
+      "ament_cmake",
+      "ament_python",
+      "gradle",
+      "Düz Makefile"
+    ],
+    "optionExplanations": [
+      "catkin, ROS 1'in derleme sistemidir.",
+      "ament_cmake C/C++ paketleri için tasarlanmıştır; saf Python paketinde gereksiz karmaşıklık getirir.",
+      "Doğru: ament_python, setup.py/setup.cfg ile Python paketlerini kurar.",
+      "gradle ROS 2'nin standart paket tiplerinden değildir.",
+      "ROS 2 araç zinciri düz Makefile ile paket kurulumu beklemez."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ROS 2'de iki temel paket tipi vardır: C++ için ament_cmake (CMakeLists.txt) ve Python için ament_python (setup.py). Her ikisinde de bağımlılıklar package.xml'de listelenir.",
+    "tags": [
+      "ament_python",
+      "ament_cmake",
+      "paket"
+    ]
+  },
+  {
+    "id": "ros2-build-006",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Paketinin sensor_msgs'e bağımlı olduğunu colcon'un (derleme sırası için) ve rosdep'in (kurulum için) bilmesi için bağımlılık nereye yazılır?",
+    "options": [
+      "~/.bashrc dosyasına",
+      "Launch dosyasına",
+      "package.xml dosyasına (örn. `<depend>sensor_msgs</depend>`)",
+      "README.md dosyasına",
+      "setup.cfg dosyasına"
+    ],
+    "optionExplanations": [
+      ".bashrc kullanıcı kabuğunu yapılandırır; derleme araçları buna bakmaz.",
+      "Launch dosyası çalışma zamanında node başlatır; bağımlılık bildirmez.",
+      "Doğru: package.xml paketin manifestidir; colcon ve rosdep bağımlılıkları buradan okur.",
+      "README insanlar içindir; araçlar okumaz.",
+      "setup.cfg Python kurulum ayarlarını içerir; ROS bağımlılık manifesti değildir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "package.xml; paket adı, sürümü, lisansı ve bağımlılıklarını içerir. C++ paketlerinde ayrıca CMakeLists.txt'de `find_package(sensor_msgs REQUIRED)` ile bağımlılık derlemeye dahil edilir.",
+    "tags": [
+      "package.xml",
+      "bağımlılık",
+      "rosdep"
+    ]
+  },
+  {
+    "id": "ros2-build-007",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "ament_python paketinde yazdığın talker.py dosyasının `ros2 run paket talker` ile çalıştırılabilmesi için ne gerekir?",
+    "options": [
+      "Dosyanın launch klasörüne taşınması",
+      "setup.py içindeki `entry_points` → `console_scripts` listesine talker tanımının eklenmesi",
+      "CMakeLists.txt'ye `add_executable(talker ...)` eklenmesi",
+      "package.xml'e `<exec_depend>talker</exec_depend>` eklenmesi",
+      "Dosyaya yalnızca `chmod +x` verilmesi"
+    ],
+    "optionExplanations": [
+      "launch klasörü launch dosyaları içindir; node kaydı yapmaz.",
+      "Doğru: console_scripts girdisi, kurulumda `ros2 run`'ın bulacağı çalıştırılabilir dosyayı oluşturur.",
+      "add_executable, ament_cmake (C++) paketleri içindir.",
+      "exec_depend başka paketlere çalışma zamanı bağımlılığı bildirir; kendi node'unu kaydetmez.",
+      "ament_python paketinde çalıştırılabilir, entry point üzerinden üretilir; chmod yeterli değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "ament_python paketlerinde node'lar setup.py'de `'talker = paket.talker:main'` biçiminde console_scripts entry point olarak tanımlanır. Yeni entry point ekledikten sonra paket yeniden derlenmelidir.",
+    "tags": [
+      "setup.py",
+      "entry points",
+      "ament_python",
+      "ros2 run"
+    ]
+  },
+  {
+    "id": "ros2-build-008",
+    "category": "ros2-build",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "ament_cmake paketinde CMakeLists.txt'ye `add_executable(my_node src/my_node.cpp)` ekledin; derleme başarılı ama `ros2 run paket my_node` çalıştırılabilir dosyayı bulamıyor. En olası eksik nedir?",
+    "options": [
+      "package.xml'de lisans alanı eksik",
+      "ROS_DOMAIN_ID ayarlanmamış",
+      "Node'un QoS ayarı yanlış",
+      "setup.py'de entry point eksik",
+      "`install(TARGETS my_node DESTINATION lib/${PROJECT_NAME})` kuralı eksik"
+    ],
+    "optionExplanations": [
+      "Lisans alanı eksikliği bu belirtiye yol açmaz.",
+      "Domain ID, node'lar arası keşfi etkiler; dosyanın bulunmasını değil.",
+      "QoS, çalıştırılabilir dosyanın bulunmasıyla ilgili değildir.",
+      "setup.py, ament_python paketleri içindir.",
+      "Doğru: hedef yalnızca build/ altında derlenir; install kuralı olmadan install/ altına kopyalanmaz ve ros2 run bulamaz."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "`ros2 run`, çalıştırılabilir dosyaları install/<paket>/lib/<paket>/ altında arar. ament_cmake paketlerinde hedeflerin bu konuma `install(TARGETS ...)` ile kurulması gerekir.",
+    "tags": [
+      "CMakeLists.txt",
+      "ament_cmake",
+      "install",
+      "ros2 run"
+    ]
+  },
+  {
+    "id": "ros2-build-009",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "`colcon build --symlink-install` seçeneği ne sağlar?",
+    "options": [
+      "Paketleri sistem geneline (/usr) kurar",
+      "build/ klasörünü otomatik olarak siler",
+      "C++ kodunu derlemeden çalıştırmayı mümkün kılar",
+      "Eksik bağımlılıkları internetten indirir",
+      "Dosyaları install/ altına kopyalamak yerine sembolik bağlantı oluşturur; mevcut Python, launch ve YAML dosyalarındaki değişiklikler yeniden derlemeden yansır"
+    ],
+    "optionExplanations": [
+      "Kurulum yine workspace'in install/ klasörüne yapılır.",
+      "build/ klasörüne dokunmaz.",
+      "C++ kodu her değişiklikte yine derlenmelidir.",
+      "Bağımlılık kurulumu rosdep'in işidir.",
+      "Doğru: kurulan dosyalar kaynak dosyalara bağlandığı için betik ve yapılandırma düzenlemeleri anında geçerli olur."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "--symlink-install geliştirme sırasında sık değişen yorumlanan dosyalar için zaman kazandırır. Ancak yeni dosya eklemek, entry point eklemek veya C++ kodunu değiştirmek yine derleme gerektirir.",
+    "tags": [
+      "colcon build",
+      "symlink-install"
+    ]
+  },
+  {
+    "id": "ros2-build-010",
+    "category": "ros2-build",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "`--symlink-install` ile derlenmiş bir workspace'te aşağıdaki değişikliklerden hangileri yeniden `colcon build` gerektirir? (Birden fazla doğru var)",
+    "options": [
+      "Bir C++ node'unun kaynak dosyasını değiştirmek",
+      "Mevcut bir Python node dosyasındaki bir satırı değiştirmek",
+      "Pakete yeni bir .msg arayüz dosyası eklemek",
+      "setup.py'ye yeni bir console_scripts entry point eklemek",
+      "Mevcut bir YAML parametre dosyasındaki değeri değiştirmek"
+    ],
+    "optionExplanations": [
+      "Doğru: C++ kodu derlenip yeniden bağlanmalıdır.",
+      "Yanlış: dosya sembolik bağlantıyla kullanıldığı için değişiklik hemen yansır.",
+      "Doğru: arayüz dosyalarından derleme sırasında C++/Python kodu üretilir.",
+      "Doğru: entry point'ler kurulum sırasında çalıştırılabilir dosyaya dönüştürülür.",
+      "Yanlış: mevcut dosya sembolik bağlantılıdır; node yeniden başlatılınca yeni değer okunur."
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Sembolik bağlantı yalnızca mevcut dosyaların içeriğini anında yansıtır. Derleme, kod üretimi veya kurulum adımı gerektiren her değişiklik (C++, arayüz, entry point, yeni dosya) için colcon build tekrar çalıştırılmalıdır.",
+    "tags": [
+      "colcon build",
+      "symlink-install",
+      "derleme"
+    ]
+  },
+  {
+    "id": "ros2-build-011",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir terminalde workspace'ini source ettin. Yeni açtığın ikinci terminalde `ros2 run` paketini bulamıyor. Neden?",
+    "options": [
+      "source edilen ortam değişkenleri yalnızca o kabuk oturumunda (ve alt süreçlerinde) geçerlidir",
+      "İkinci terminal install/ klasörünü silmiştir",
+      "colcon build her yeni terminal açıldığında geçersiz olur",
+      "source işlemi yalnızca root kullanıcı için kalıcıdır",
+      "İki terminal farklı DDS uygulaması kullanır"
+    ],
+    "optionExplanations": [
+      "Doğru: her yeni terminalde source tekrarlanmalı veya komut ~/.bashrc'ye eklenmelidir.",
+      "Terminal açmak dosya silmez.",
+      "Derleme çıktıları diskte kalır; sorun ortam değişkenleridir.",
+      "source hiçbir kullanıcı için kalıcı değildir; kabuğa özeldir.",
+      "DDS seçimi paket bulmayla ilgili değildir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Ortam değişkenleri süreç bazlıdır; source yalnızca çalıştırıldığı kabuğu etkiler. Sık kullanılan underlay için `source /opt/ros/<dağıtım>/setup.bash` satırı ~/.bashrc'ye eklenebilir.",
+    "tags": [
+      "source",
+      "ortam değişkenleri"
+    ]
+  },
+  {
+    "id": "ros2-build-012",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "setup.bash source edildiğinde güncellenen AMENT_PREFIX_PATH ortam değişkeni ne işe yarar?",
+    "options": [
+      "CMake derleme tipini (Debug/Release) belirler",
+      "Log dosyalarının yazılacağı klasörü belirler",
+      "DDS domain numarasını belirler",
+      "Kullanılacak Python sürümünü seçer",
+      "ROS 2 araçlarının (ros2 run, get_package_share_directory vb.) kurulu paketleri aradığı kurulum öneklerini listeler"
+    ],
+    "optionExplanations": [
+      "Derleme tipi CMAKE_BUILD_TYPE ile verilir.",
+      "Log klasörü ROS_LOG_DIR / ROS_HOME ile ayarlanır.",
+      "Domain numarası ROS_DOMAIN_ID ile belirlenir.",
+      "Python sürümü ROS dağıtımıyla ve sistemle belirlenir.",
+      "Doğru: paketler bu listedeki öneklerde sırayla aranır; önde olan önek (overlay) önceliklidir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "source işlemi AMENT_PREFIX_PATH'e ek olarak PATH (çalıştırılabilirler), PYTHONPATH (Python modülleri) ve LD_LIBRARY_PATH (kütüphaneler) gibi değişkenleri de günceller.",
+    "tags": [
+      "AMENT_PREFIX_PATH",
+      "source",
+      "ortam değişkenleri"
+    ]
+  },
+  {
+    "id": "ros2-build-013",
+    "category": "ros2-build",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Bir workspace'in install/ klasöründeki `setup.bash` ile `local_setup.bash` arasındaki fark nedir?",
+    "options": [
+      "İkisi tamamen aynıdır; sadece adları farklıdır",
+      "setup.bash yalnızca Docker içinde kullanılabilir",
+      "local_setup.bash yalnızca Python paketlerini, setup.bash yalnızca C++ paketlerini ekler",
+      "setup.bash, workspace derlenirken source edilmiş underlay'leri de ortama ekler; local_setup.bash yalnızca bu workspace'in paketlerini ekler",
+      "local_setup.bash paketleri yeniden derler, setup.bash derlemez"
+    ],
+    "optionExplanations": [
+      "Davranışları farklıdır: underlay zincirinin dahil edilip edilmemesi.",
+      "setup.bash her ortamda kullanılabilir.",
+      "Ayrım dil bazlı değildir.",
+      "Doğru: setup.bash underlay zincirini de kurar; local_setup.bash sadece bu öneki ekler.",
+      "Hiçbir setup betiği derleme yapmaz."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Overlay'i source etmeden önce underlay'in (örn. /opt/ros/<dağıtım>) source edilmiş olması gerekir; install/setup.bash bunu derleme anındaki ortamı kullanarak otomatik yapar. local_setup.bash ise underlay'in zaten source edildiğini varsayar.",
+    "tags": [
+      "underlay",
+      "overlay",
+      "source",
+      "setup.bash"
+    ]
+  },
+  {
+    "id": "ros2-build-014",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Klonladığın bir workspace'teki paketlerin package.xml dosyalarında listelenen sistem bağımlılıklarını tek komutla kurmak için ne kullanılır?",
+    "options": [
+      "ros2 pkg create",
+      "rosdep install --from-paths src --ignore-src -r -y",
+      "ros2 run rosdep",
+      "colcon build --install-deps",
+      "pip install -r package.xml"
+    ],
+    "optionExplanations": [
+      "pkg create yeni paket iskeleti oluşturur.",
+      "Doğru: rosdep, package.xml bağımlılıklarını işletim sistemi paketlerine (apt, pip vb.) çözer ve kurar.",
+      "rosdep bir ROS node'u değildir; ayrı bir komut satırı aracıdır.",
+      "colcon'un böyle bir bağımlılık kurma seçeneği yoktur.",
+      "package.xml bir pip gereksinim dosyası değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "rosdep, package.xml'deki bağımlılık anahtarlarını platforma uygun paketlere eşler. `--ignore-src` seçeneği, workspace'te kaynak kodu zaten bulunan paketleri kurmaya çalışmamasını sağlar.",
+    "tags": [
+      "rosdep",
+      "bağımlılık",
+      "package.xml"
+    ]
+  },
+  {
+    "id": "ros2-build-015",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Launch dosyasında, paketinin config/params.yaml dosyasının yolunu bilgisayara özgü mutlak bir yol yazmadan bulmanın doğru yolu hangisidir?",
+    "options": [
+      "`/home/kullanici/ws/src/paket/config/params.yaml` yolunu yazmak",
+      "`ros2 param load` komutunu launch dosyasının içine yazmak",
+      "`os.getcwd()` ile çalışma dizinini alıp birleştirmek",
+      "Dosyayı /tmp altına kopyalayıp oradan okumak",
+      "`get_package_share_directory('paket')` ile install/paket/share/paket yolunu alıp `config/params.yaml` ile birleştirmek"
+    ],
+    "optionExplanations": [
+      "Mutlak yol başka bilgisayarda veya kullanıcıda çalışmaz.",
+      "Launch dosyası Python kodudur; içine terminal komutu yazmak çözüm değildir.",
+      "Çalışma dizini launch'ın nereden çağrıldığına bağlıdır; güvenilir değildir.",
+      "Geçici klasöre kopyalamak gereksizdir ve yeniden başlatmada silinir.",
+      "Doğru: share klasörü kurulumla oluşur ve her makinede doğru yere işaret eder."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Paketlerin yapılandırma, launch, URDF ve harita gibi dosyaları kurulumda install/<paket>/share/<paket>/ altına konur. get_package_share_directory bu yolu AMENT_PREFIX_PATH üzerinden bulur.",
+    "tags": [
+      "get_package_share_directory",
+      "share",
+      "launch"
+    ]
+  },
+  {
+    "id": "ros2-build-016",
+    "category": "ros2-build",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "src/paket/config/params.yaml dosyasını ekleyip paketi derledin, ancak get_package_share_directory ile oluşturduğun yolda dosya bulunamıyor. En olası neden nedir?",
+    "options": [
+      "Workspace source edilmemiş",
+      "Topic'in QoS ayarı uyumsuz",
+      "ROS_DOMAIN_ID farklı",
+      "Dosya kurulum kuralına eklenmemiş (setup.py'de data_files veya CMake'te install(DIRECTORY ...))",
+      "YAML dosyasında girinti hatası var"
+    ],
+    "optionExplanations": [
+      "Source edilmeseydi paketin kendisi bulunamaz ve farklı bir hata alınırdı; burada dosya eksik.",
+      "QoS dosya sistemini etkilemez.",
+      "Domain ID dosya yollarını etkilemez.",
+      "Doğru: src'deki dosya otomatik olarak share/ altına kopyalanmaz; kurulum kuralı gerekir.",
+      "Girinti hatası dosyanın bulunamamasına değil, ayrıştırma hatasına yol açar."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "ament_python'da `data_files` listesine, ament_cmake'te `install(DIRECTORY config DESTINATION share/${PROJECT_NAME})` kuralına eklenmeyen dosyalar install/ altına kurulmaz. Kural eklendikten sonra yeniden derlemek gerekir.",
+    "tags": [
+      "get_package_share_directory",
+      "install",
+      "share",
+      "setup.py"
+    ]
+  },
+  {
+    "id": "ros2-build-017",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "ROS 2 node'larını Docker konteynerinde çalıştırıyorsun. Konteynerdeki node'ların host ve ağdaki diğer node'larla en basit şekilde keşif yapıp haberleşmesi için `docker run`'a genellikle hangi seçenek eklenir?",
+    "options": [
+      "--net=host",
+      "--rm",
+      "-p 11311:11311",
+      "-v /opt/ros:/opt/ros",
+      "--privileged"
+    ],
+    "optionExplanations": [
+      "Doğru: konteyner host'un ağ yığınını paylaşır; DDS'in multicast keşfi ve dinamik UDP portları sorunsuz çalışır.",
+      "--rm konteyneri çıkışta siler; ağla ilgisi yoktur.",
+      "11311, ROS 1 master'ının portudur; ROS 2'de master yoktur.",
+      "ROS kurulumunu bağlamak ağ keşfini sağlamaz.",
+      "--privileged donanım/çekirdek erişimi verir; ağ yapılandırmasını değiştirmez."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Varsayılan bridge ağı DDS'in multicast keşfini ve çok sayıda dinamik UDP portunu zorlaştırır. Aynı makinedeki paylaşımlı bellek taşıması için ayrıca `--ipc=host` gerekebilir.",
+    "tags": [
+      "docker",
+      "net=host",
+      "dds"
+    ]
+  },
+  {
+    "id": "ros2-build-018",
+    "category": "ros2-build",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Linux'ta (X11) Docker konteyneri içindeki RViz2'nin ekranda pencere açabilmesi için tipik olarak ne yapılır?",
+    "options": [
+      "ROS_DOMAIN_ID değeri 0 yapılır",
+      "Yalnızca --net=host eklenir",
+      "RViz2 host'a kurulur ve konteynerden kopyalanır",
+      "DISPLAY değişkeni aktarılır, /tmp/.X11-unix soketi konteynere bağlanır ve xhost ile erişim izni verilir",
+      "Konteynere -p 5900:5900 eklenmesi her zaman yeterlidir"
+    ],
+    "optionExplanations": [
+      "Domain ID'nin grafik arayüzle ilgisi yoktur.",
+      "Ağ paylaşımı tek başına X sunucusuna erişim izni ve DISPLAY bilgisini sağlamaz.",
+      "Konteyner içindeki uygulamanın pencere açması için X erişimi gerekir; kopyalamak çözüm değildir.",
+      "Doğru: GUI uygulaması host'un X sunucusuna bu soket üzerinden bağlanır.",
+      "5900 VNC portudur; konteynerde VNC sunucusu yoksa işe yaramaz."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Örnek: `docker run -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix ...` ve host'ta `xhost +local:` (güvenlik için mümkün olduğunca dar izin). GPU hızlandırma için ek ayarlar gerekebilir.",
+    "tags": [
+      "docker",
+      "x11",
+      "rviz2",
+      "gui"
+    ]
+  },
+  {
+    "id": "ros2-build-019",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "`colcon build` komutu ne yapar?",
+    "options": [
+      "Kaynak kodu git deposuna commit eder",
+      "Workspace'teki tüm node'ları çalıştırır",
+      "Eksik ROS paketlerini internetten indirir",
+      "Workspace'teki paketleri bağımlılık sırasına göre derler ve install/ altına kurar",
+      "Ortam değişkenlerini kalıcı olarak ~/.bashrc'ye yazar"
+    ],
+    "optionExplanations": [
+      "colcon sürüm kontrolüyle ilgilenmez.",
+      "Node'ları ros2 run/launch başlatır.",
+      "İndirme işi rosdep/vcs/apt'nin işidir.",
+      "Doğru: colcon, package.xml'deki bağımlılıklara göre derleme sırasını belirler.",
+      "colcon kabuk yapılandırmasını değiştirmez; source betiklerini üretir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "colcon, farklı derleme tiplerindeki (ament_cmake, ament_python) paketleri tek komutla derleyen araçtır. Workspace'in kök dizininde (src/ klasörünün bulunduğu yerde) çalıştırılır.",
+    "tags": [
+      "colcon build",
+      "workspace"
+    ]
+  },
+  {
+    "id": "ros2-build-020",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "`colcon build` hangi dizinde çalıştırılmalıdır?",
+    "options": [
+      "src/ klasörünün içinde",
+      "Her paketin kendi klasöründe ayrı ayrı",
+      "install/ klasörünün içinde",
+      "Workspace'in kök dizininde (src/ klasörünü içeren dizin)",
+      "/opt/ros/<dağıtım> dizininde"
+    ],
+    "optionExplanations": [
+      "src içinde çalıştırılırsa build/install klasörleri yanlış yerde oluşur ve kaynakla karışır.",
+      "colcon tüm paketleri birlikte ve doğru sırayla derlemek için workspace kökünde çalışır.",
+      "install/ derleme çıktısıdır; derleme oradan başlatılmaz.",
+      "Doğru: build/, install/ ve log/ bu dizinde oluşturulur.",
+      "Sistem kurulumu (underlay) değiştirilmez; kendi workspace'inde derleme yapılır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Tipik yapı: ~/ros2_ws/src/<paketler>. Komut ~/ros2_ws içinde çalıştırılır ve build/, install/, log/ klasörleri burada oluşur.",
+    "tags": [
+      "colcon build",
+      "workspace",
+      "src"
+    ]
+  },
+  {
+    "id": "ros2-build-021",
+    "category": "ros2-build",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Büyük bir workspace'te yalnızca üzerinde çalıştığın `benim_paketim` paketini derlemek için hangi komut kullanılır?",
+    "options": [
+      "colcon build --packages-select benim_paketim",
+      "colcon build --symlink-install",
+      "rosdep install benim_paketim",
+      "ros2 run benim_paketim build",
+      "colcon test benim_paketim"
+    ],
+    "optionExplanations": [
+      "Doğru: --packages-select yalnızca belirtilen paketi derler.",
+      "--symlink-install hangi paketlerin derleneceğini değil, kurulum biçimini değiştirir.",
+      "rosdep bağımlılık kurar; derleme yapmaz.",
+      "ros2 run node çalıştırır; derleme yapmaz.",
+      "colcon test testleri çalıştırır; ayrıca paket adı bu biçimde verilmez."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "`--packages-select` derleme süresini kısaltır. Paketin bağımlılıkları da değiştiyse `--packages-up-to` ile bağımlılıklarıyla birlikte derlenebilir.",
+    "tags": [
+      "colcon build",
+      "packages-select"
+    ]
+  }
+]

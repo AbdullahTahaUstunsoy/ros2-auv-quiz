@@ -1,0 +1,571 @@
+[
+  {
+    "id": "perception-001",
+    "category": "perception",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Otonom araç yazılımında algılama (perception) katmanının temel görevi nedir?",
+    "options": [
+      "Gaz, fren ve direksiyon komutlarını üretmek",
+      "Aracın harita üzerindeki konumunu GNSS ile belirlemek",
+      "ROS 2 paketlerini derlemek",
+      "Sensör verisinden çevredeki nesneleri, şeritleri ve trafik işaretlerini tespit edip anlamlandırmak",
+      "Aracın gideceği rotayı hesaplamak"
+    ],
+    "optionExplanations": [
+      "Komut üretimi kontrol katmanının işidir.",
+      "Konum belirleme lokalizasyon katmanının işidir.",
+      "Derleme yazılım geliştirme sürecine aittir.",
+      "Doğru: algılama, ham sensör verisini \"ne var, nerede, nasıl hareket ediyor\" bilgisine dönüştürür.",
+      "Rota hesaplama planlama katmanının işidir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Algılama katmanı; nesne tespiti, sınıflandırma, takip, şerit ve serbest alan tespiti gibi işleri yapar. Çıktısı, planlama katmanının karar vermesi için kullanılan bir çevre modelidir.",
+    "tags": [
+      "perception",
+      "algılama"
+    ]
+  },
+  {
+    "id": "perception-002",
+    "category": "perception",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir nesne tespiti (object detection) modelinin her tespit için tipik çıktısı nedir?",
+    "options": [
+      "Yalnızca nesnenin hızı",
+      "Yalnızca görüntünün çözünürlüğü",
+      "Yalnızca her pikselin derinliği",
+      "Sınırlayıcı kutu (bounding box), sınıf etiketi ve güven skoru",
+      "Yalnızca görüntünün tamamı için tek bir sınıf etiketi"
+    ],
+    "optionExplanations": [
+      "Hız, takip veya radar ile elde edilir.",
+      "Çözünürlük girdinin özelliğidir; model çıktısı değildir.",
+      "Piksel derinliği derinlik kestirimi görevidir.",
+      "Doğru: kutu nesnenin yerini, etiket ne olduğunu, skor ise modelin ne kadar emin olduğunu belirtir.",
+      "Tek etiket görüntü sınıflandırmanın çıktısıdır; tespit konum da verir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Sınıflandırma \"ne var?\" sorusunu, tespit ise \"ne var ve nerede?\" sorusunu yanıtlar. Segmentasyon ise piksel düzeyinde maske üretir.",
+    "tags": [
+      "nesne tespiti",
+      "bounding box",
+      "güven skoru"
+    ]
+  },
+  {
+    "id": "perception-003",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir tespit modelinde güven skoru eşiğini 0,5'ten 0,9'a çıkarırsan genellikle ne olur?",
+    "options": [
+      "Daha fazla kutu tespit edilir",
+      "Model otomatik olarak yeniden eğitilir",
+      "Hem precision hem recall artar",
+      "Yanlış pozitifler azalır (precision artar) ama daha çok gerçek nesne kaçırılır (recall düşer)",
+      "Hiçbir etkisi olmaz"
+    ],
+    "optionExplanations": [
+      "Daha yüksek eşik daha az kutu bırakır.",
+      "Eşik bir çıkarım (inference) ayarıdır; eğitimi etkilemez.",
+      "Eşik değiştirmek genellikle biri lehine diğerinden ödün vermektir.",
+      "Doğru: yalnızca çok emin olunan tespitler kalır; düşük skorlu doğru tespitler de elenir.",
+      "Eşik hangi tespitlerin raporlanacağını doğrudan değiştirir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Güven eşiği, precision–recall dengesini ayarlar. Güvenlik açısından kritik sınıflarda (yaya) kaçırma maliyeti yüksek olduğundan eşik dikkatle seçilir.",
+    "tags": [
+      "güven skoru",
+      "precision",
+      "recall"
+    ]
+  },
+  {
+    "id": "perception-004",
+    "category": "perception",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "YOLO (\"You Only Look Once\") ailesindeki modellerin adı neyi ifade eder?",
+    "options": [
+      "Saniyede yalnızca bir kare işleyebilmesini",
+      "Görüntüyü tek bir ağ geçişinde işleyip tüm kutuları ve sınıfları birlikte tahmin etmesini; bu yüzden hızlı olmasını",
+      "Önce bölge önerileri üretip sonra her bölgeyi ayrı sınıflandıran iki aşamalı yapıyı",
+      "Her görüntüde yalnızca tek bir nesne bulabilmesini",
+      "Bir kez eğitildikten sonra asla yeniden eğitilemeyeceğini"
+    ],
+    "optionExplanations": [
+      "YOLO modelleri uygun donanımda gerçek zamanlı hızlarda çalışır.",
+      "Doğru: tek geçişli (single-stage) yapı gerçek zamanlı tespiti mümkün kılar.",
+      "Bu, R-CNN ailesi gibi iki aşamalı dedektörlerin yaklaşımıdır.",
+      "YOLO bir görüntüde çok sayıda nesne tespit eder.",
+      "YOLO modelleri yeni verilerle ince ayar yapılarak tekrar eğitilebilir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "YOLO, tespiti tek bir regresyon/sınıflandırma problemi olarak ele alır ve görüntünün tamamını bir kerede işler. Hız ve doğruluk dengesi nedeniyle robotik ve otonom araçlarda yaygın kullanılır.",
+    "tags": [
+      "yolo",
+      "tek geçişli",
+      "nesne tespiti"
+    ]
+  },
+  {
+    "id": "perception-005",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Takımının, yarışma parkuruna özgü trafik levhalarını tanıması gerekiyor ve elinde yalnızca birkaç yüz etiketli görüntü var. En uygun yaklaşım hangisidir?",
+    "options": [
+      "Önceden eğitilmiş modeli hiç değiştirmeden kullanmak",
+      "Modeli rastgele ağırlıklarla sıfırdan eğitmek",
+      "Yalnızca renk eşiklemesiyle kural tabanlı bir yöntem yazmak",
+      "Büyük bir veri setinde önceden eğitilmiş bir modeli bu verilerle ince ayar (fine-tuning) yapmak",
+      "Modeli yalnızca rastgele gürültü görüntüleriyle eğitmek"
+    ],
+    "optionExplanations": [
+      "Önceden eğitilmiş model bu özel levha sınıflarını tanımaz.",
+      "Sıfırdan eğitim çok daha fazla veri ve süre gerektirir; birkaç yüz görüntüyle aşırı öğrenme (overfitting) riski yüksektir.",
+      "Kural tabanlı yöntemler ışık ve açı değişimlerine karşı kırılgandır.",
+      "Doğru: model genel görsel özellikleri zaten bilir; yeni sınıfları az veriyle öğrenebilir.",
+      "Gürültüden anlamlı nesne bilgisi öğrenilemez."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Fine-tuning, transfer öğrenmenin yaygın biçimidir: önceden eğitilmiş ağın ağırlıkları başlangıç noktası olarak alınır ve yeni veri setinde eğitime devam edilir. Veri artırma (augmentation) az veriyle genellemeyi iyileştirir.",
+    "tags": [
+      "fine-tuning",
+      "transfer learning",
+      "önceden eğitilmiş model",
+      "yolo"
+    ]
+  },
+  {
+    "id": "perception-006",
+    "category": "perception",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Transfer öğrenmenin (transfer learning) sıfırdan eğitime göre temel avantajı nedir?",
+    "options": [
+      "Her durumda sıfırdan eğitimden daha doğru olması garanti",
+      "Etiketli veriye hiç ihtiyaç duymaması",
+      "GPU olmadan da her modeli anında eğitebilmesi",
+      "Önceden öğrenilmiş genel görsel özellikleri (kenar, doku, şekil) yeniden kullandığı için daha az veri ve daha kısa sürede iyi sonuç vermesi",
+      "Ağın mimarisini otomatik olarak tasarlaması"
+    ],
+    "optionExplanations": [
+      "Çok büyük ve farklı alandaki verilerle sıfırdan eğitim daha iyi olabilir; garanti yoktur.",
+      "Yeni sınıflar için yine etiketli veri gerekir; sadece daha az miktarda.",
+      "Eğitim yine hesaplama gerektirir; sadece daha kısa sürer.",
+      "Doğru: ilk katmanlar genel özellikler öğrendiği için yeni göreve hızlıca uyarlanır.",
+      "Transfer öğrenme mevcut bir mimariyi kullanır; mimari tasarlamaz."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Sıfırdan eğitimde tüm ağırlıklar rastgele başlar ve çok büyük veri gerekir. Transfer öğrenmede ise büyük bir veri setinde öğrenilmiş bilgi yeni göreve aktarılır.",
+    "tags": [
+      "transfer learning",
+      "fine-tuning",
+      "sıfırdan eğitim"
+    ]
+  },
+  {
+    "id": "perception-007",
+    "category": "perception",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "IoU (Intersection over Union) neyi ölçer?",
+    "options": [
+      "Modelin saniyede işlediği kare sayısını",
+      "İki sensör arasındaki zaman farkını",
+      "Kutunun piksel cinsinden genişliğini",
+      "Tahmin edilen kutu ile gerçek kutunun kesişim alanının birleşim alanına oranını",
+      "Doğru sınıflandırılan görüntülerin yüzdesini"
+    ],
+    "optionExplanations": [
+      "Bu FPS'tir.",
+      "Zaman farkı senkronizasyon konusudur.",
+      "Kutu boyutu IoU değildir.",
+      "Doğru: IoU = kesişim / birleşim; 1 tam örtüşme, 0 hiç örtüşmeme demektir.",
+      "Bu doğruluk (accuracy) ölçüsüdür."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Bir tespitin doğru sayılması için genellikle IoU'nun belirli bir eşiği (örn. 0,5) aşması gerekir. IoU aynı zamanda çakışan kutuları elemek için kullanılan NMS adımında da kullanılır.",
+    "tags": [
+      "iou",
+      "değerlendirme"
+    ]
+  },
+  {
+    "id": "perception-008",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir yaya tespit modelinin recall değerinin düşük olması ne anlama gelir?",
+    "options": [
+      "Kutuların konumu hassas değil",
+      "Gerçekte var olan yayaların önemli bir kısmını kaçırıyor (yanlış negatif çok)",
+      "Model farklı sınıfları birbirine karıştırıyor",
+      "Yaya olmayan nesneleri sık sık yaya sanıyor (yanlış pozitif çok)",
+      "Model çok yavaş çalışıyor"
+    ],
+    "optionExplanations": [
+      "Kutu hassasiyeti IoU ile ölçülür.",
+      "Doğru: recall = doğru pozitif / (doğru pozitif + yanlış negatif).",
+      "Sınıf karışıklığı karışıklık matrisinde görülür; tanım olarak düşük recall değildir.",
+      "Bu düşük precision'ın tanımıdır.",
+      "Hız ayrı bir ölçüttür."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Precision \"tespit ettiklerimin ne kadarı doğru?\", recall ise \"var olanların ne kadarını bulabildim?\" sorusunu yanıtlar. Otonom sürüşte yayaları kaçırmak çok tehlikeli olduğundan recall kritik önemdedir.",
+    "tags": [
+      "recall",
+      "precision",
+      "değerlendirme"
+    ]
+  },
+  {
+    "id": "perception-009",
+    "category": "perception",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Test görüntülerinde toplam 100 gerçek yaya var. Model 80 tespit yapıyor ve bunların 60'ı doğru. Precision ve recall değerleri nedir?",
+    "options": [
+      "Precision 0,75; recall 0,80",
+      "Precision 0,60; recall 0,60",
+      "Precision 0,60; recall 0,75",
+      "Precision 0,75; recall 0,60",
+      "Precision 0,80; recall 0,60"
+    ],
+    "optionExplanations": [
+      "Recall paydası gerçek nesne sayısı (100) olmalıdır.",
+      "Precision'ın paydası tespit sayısı (80) olmalıdır.",
+      "Değerler yer değiştirmiş.",
+      "Doğru: precision = 60/80 = 0,75; recall = 60/100 = 0,60.",
+      "0,80 tespit sayısının gerçek nesne sayısına oranıdır; precision değildir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Precision = TP / (TP + FP) = 60 / 80; recall = TP / (TP + FN) = 60 / 100. Burada 20 yanlış pozitif ve 40 kaçırılmış yaya vardır.",
+    "tags": [
+      "precision",
+      "recall",
+      "değerlendirme"
+    ]
+  },
+  {
+    "id": "perception-010",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Nesne tespitinde kullanılan mAP (mean Average Precision) ölçütü için hangisi doğrudur?",
+    "options": [
+      "Piksel doğruluğunun ortalamasıdır",
+      "IoU eşiğinden tamamen bağımsızdır",
+      "Yalnızca tek sınıflı problemlerde hesaplanabilir",
+      "Her sınıf için precision–recall eğrisinden AP hesaplanır ve sınıflar üzerinden ortalaması alınır; belirli IoU eşik(ler)ine göre raporlanır (örn. mAP@0,5)",
+      "Modelin saniyedeki kare sayısıdır"
+    ],
+    "optionExplanations": [
+      "Piksel doğruluğu segmentasyon ölçütüdür.",
+      "Bir tespitin doğru sayılması IoU eşiğine bağlıdır; bu yüzden mAP de bu eşiğe bağlıdır.",
+      "mAP çok sınıflı problemler için tasarlanmıştır.",
+      "Doğru: mAP hem sınıflandırma hem konum doğruluğunu tek sayıda özetler.",
+      "FPS hız ölçütüdür."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "AP, bir sınıf için farklı güven eşiklerinde elde edilen precision–recall eğrisinin özetidir. mAP@0,5:0,95 gibi gösterimler, birden çok IoU eşiğindeki ortalamayı ifade eder.",
+    "tags": [
+      "map",
+      "değerlendirme",
+      "iou"
+    ]
+  },
+  {
+    "id": "perception-011",
+    "category": "perception",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Nesne takibinin (tracking) nesne tespitinden temel farkı nedir?",
+    "options": [
+      "Aynı nesneyi ardışık karelerde ilişkilendirip ona kalıcı bir kimlik (ID) vermesi; böylece hız ve hareket yönünün tahmin edilebilmesi",
+      "Nesneleri haritaya kalıcı olarak kaydetmesi",
+      "Kamerayı fiziksel olarak nesneye çevirmesi",
+      "Yalnızca tek bir karede nesne bulması",
+      "Nesnenin rengini değiştirmesi"
+    ],
+    "optionExplanations": [
+      "Doğru: takip, zaman boyunca tutarlı nesne kimlikleri üretir.",
+      "Haritalama ayrı bir görevdir; hareketli nesneler genellikle haritaya eklenmez.",
+      "Takip yazılımsal bir ilişkilendirme işlemidir.",
+      "Tek karede bulma tespitin tanımıdır.",
+      "Takip görüntüyü değiştirmez."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Planlama, diğer araçların ve yayaların nereye gittiğini bilmek ister. Takip, tespitleri zaman içinde birleştirerek nesnelerin hız ve yörüngelerini tahmin etmeyi mümkün kılar.",
+    "tags": [
+      "tracking",
+      "nesne takibi"
+    ]
+  },
+  {
+    "id": "perception-012",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir yaya kısa süreliğine bir direğin arkasında kalıyor ve dedektör onu birkaç karede göremiyor. İyi bir takip algoritması bu durumda ne yapar?",
+    "options": [
+      "Kaybolan kareleri dedektöre tekrar işletir",
+      "Aracı otomatik olarak durdurur",
+      "Yayayı hemen siler ve tekrar görününce yeni bir nesne olarak başlatır",
+      "Yayanın yerine en yakın aracı koyar",
+      "Hareket modeline (örn. Kalman filtresi) göre yayanın konumunu tahmin etmeye devam eder ve yaya tekrar görününce aynı kimliği korur"
+    ],
+    "optionExplanations": [
+      "Aynı kareleri tekrar işlemek görünmeyen nesneyi bulmaz.",
+      "Durma kararı planlama katmanına aittir.",
+      "Bu, kimlik değişimlerine (ID switch) ve hız bilgisinin kaybına yol açar.",
+      "Farklı nesneleri karıştırmak hatalı ilişkilendirmedir.",
+      "Doğru: takip, kısa kesintilerde tahminle devam ederek kimlik sürekliliğini sağlar."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Tipik bir takip döngüsü: tahmin (hareket modeli) → yeni tespitlerle ilişkilendirme (örn. IoU veya mesafe ile) → güncelleme. Belirli sayıda kare eşleşmeyen izler sonlandırılır.",
+    "tags": [
+      "tracking",
+      "kalman",
+      "nesne takibi"
+    ]
+  },
+  {
+    "id": "perception-013",
+    "category": "perception",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Nokta bulutu işlemede voxel grid filtresi ne işe yarar?",
+    "options": [
+      "Nesneleri sınıflandırır",
+      "LiDAR'ın tarama frekansını artırır",
+      "Uzayı küçük küplere (voxel) bölüp her küpteki noktaları tek bir noktayla temsil ederek nokta sayısını azaltır (downsampling)",
+      "Zemini nesnelerden ayırır",
+      "Nokta bulutunu renklendirir"
+    ],
+    "optionExplanations": [
+      "Sınıflandırma ayrı bir adımdır.",
+      "Tarama frekansı sensör donanımına bağlıdır.",
+      "Doğru: geometriyi koruyarak işlem yükünü azaltır.",
+      "Zemin ayırma genellikle RANSAC gibi yöntemlerle yapılır.",
+      "Renklendirme kamera füzyonuyla yapılır."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Yüz binlerce noktalık bulutlar sonraki adımları yavaşlatır. Voxel boyutu büyüdükçe nokta sayısı azalır ama küçük ayrıntılar kaybolabilir.",
+    "tags": [
+      "voxel filtresi",
+      "nokta bulutu"
+    ]
+  },
+  {
+    "id": "perception-014",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Nokta bulutunda zemini ayırmak için RANSAC nasıl kullanılır?",
+    "options": [
+      "Noktalar voxel'lere bölünerek azaltılır",
+      "Noktalar renklerine göre gruplanır",
+      "Rastgele seçilen nokta alt kümelerinden düzlem modelleri üretilir; en çok noktanın uyduğu (inlier) düzlem zemin kabul edilir",
+      "İki ardışık tarama hizalanarak hareket bulunur",
+      "Her nokta derin bir sinir ağıyla tek tek sınıflandırılır"
+    ],
+    "optionExplanations": [
+      "Bu voxel filtresidir.",
+      "LiDAR noktaları genellikle renk taşımaz; RANSAC geometriye dayanır.",
+      "Doğru: RANSAC aykırı değerlere (engeller) dayanıklı model uydurma yöntemidir.",
+      "Taramaları hizalamak ICP gibi kayıt (registration) yöntemlerinin işidir.",
+      "Bu öğrenme tabanlı segmentasyondur; RANSAC değildir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "RANSAC (Random Sample Consensus) tekrar tekrar rastgele örnekle model kurar ve en çok destek alan modeli seçer. Eğimli veya engebeli yollarda tek düzlem varsayımı yetersiz kalabilir.",
+    "tags": [
+      "ransac",
+      "zemin ayırma",
+      "nokta bulutu"
+    ]
+  },
+  {
+    "id": "perception-015",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Zemin noktaları çıkarıldıktan sonra kalan noktaları ayrı nesnelere ayırmak için Euclidean kümeleme nasıl çalışır?",
+    "options": [
+      "Birbirine belirli bir mesafe eşiğinden yakın noktaları aynı kümede toplar; her küme bir nesne adayı olur",
+      "Noktaları önceden belirlenmiş sınıf etiketlerine göre ayırır",
+      "Her noktayı ayrı bir nesne kabul eder",
+      "Noktaları yalnızca yüksekliklerine göre iki gruba ayırır",
+      "Noktaları zaman damgalarına göre gruplar"
+    ],
+    "optionExplanations": [
+      "Doğru: komşuluk mesafesine dayalı bir bölge büyütme yöntemidir; küme boyutu sınırlarıyla gürültü elenir.",
+      "Euclidean kümeleme denetimsizdir; sınıf etiketi kullanmaz.",
+      "Bu, nesne kavramını anlamsız kılar.",
+      "Yükseklik eşiği basit bir filtredir; kümeleme değildir.",
+      "Gruplama uzaysal mesafeye göre yapılır."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Mesafe eşiği çok küçükse bir nesne parçalara bölünür, çok büyükse yan yana duran nesneler birleşir. Kümeler daha sonra kutularla çevrelenip takip ve sınıflandırmaya gönderilir.",
+    "tags": [
+      "euclidean kümeleme",
+      "nokta bulutu"
+    ]
+  },
+  {
+    "id": "perception-016",
+    "category": "perception",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Klasik (öğrenme tabanlı olmayan) bir LiDAR nesne tespiti boru hattının tipik sırası hangisidir?",
+    "options": [
+      "Voxel filtresi → Euclidean kümeleme → RANSAC ile zemin ayırma → kutu uydurma",
+      "Voxel filtresi → RANSAC ile zemin ayırma → Euclidean kümeleme → kümelere sınırlayıcı kutu uydurma",
+      "RANSAC ile zemin ayırma → kutu uydurma → voxel filtresi → Euclidean kümeleme",
+      "Euclidean kümeleme → voxel filtresi → kutu uydurma → RANSAC ile zemin ayırma",
+      "Kutu uydurma → Euclidean kümeleme → RANSAC ile zemin ayırma → voxel filtresi"
+    ],
+    "optionExplanations": [
+      "Zemin kümelemeden önce çıkarılmalıdır; aksi hâlde nesneler zemin üzerinden birbirine bağlanır.",
+      "Doğru: önce veri azaltılır, sonra zemin çıkarılır, kalan noktalar kümelenir ve her küme kutuyla temsil edilir.",
+      "Kutu uydurmak için önce kümeler gerekir.",
+      "Zemin ayrılmadan kümeleme yapılırsa zemin tüm nesneleri tek bir kümede birleştirir.",
+      "Kutular, kümeler oluşmadan uydurulamaz."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Her adım bir sonrakinin girdisini hazırlar: downsampling işlem yükünü düşürür, zemin ayırma nesneleri birbirinden koparır, kümeleme nesne adaylarını üretir, kutular ise takip ve planlamaya verilecek özet temsili sağlar.",
+    "tags": [
+      "voxel filtresi",
+      "ransac",
+      "euclidean kümeleme",
+      "nokta bulutu"
+    ]
+  },
+  {
+    "id": "perception-017",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "LiDAR–kamera füzyonunda erken (early) füzyon ile geç (late) füzyon arasındaki fark nedir?",
+    "options": [
+      "İkisi aynı yöntemdir; yalnızca adları farklıdır",
+      "Erken füzyonda ham veri veya düşük seviyeli öznitelikler birleştirilip ortak bir modelde işlenir; geç füzyonda her sensör ayrı tespit yapar ve sonuçlar (kutular) birleştirilir",
+      "Erken füzyon gündüz, geç füzyon gece yapılır",
+      "Erken füzyonda yalnızca kamera, geç füzyonda yalnızca LiDAR kullanılır",
+      "Erken füzyon kalibrasyon gerektirmez, geç füzyon gerektirir"
+    ],
+    "optionExplanations": [
+      "Mimari ve özellikleri farklı iki yaklaşımdır.",
+      "Doğru: fark, verilerin işleme zincirinin hangi aşamasında birleştirildiğidir.",
+      "Ad, günün saatiyle değil işleme aşamasıyla ilgilidir.",
+      "Her iki yaklaşım da birden çok sensör kullanır.",
+      "Her iki yaklaşım da sensörler arası kalibrasyon gerektirir; erken füzyon buna genellikle daha duyarlıdır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Erken füzyon sensörler arasındaki zengin ilişkileri kullanabilir ama hizalama hatalarına duyarlıdır. Geç füzyon daha modülerdir; ara (orta seviye, öznitelik düzeyinde) füzyon yaklaşımları da vardır.",
+    "tags": [
+      "sensör füzyonu",
+      "erken füzyon",
+      "geç füzyon",
+      "lidar-kamera"
+    ]
+  },
+  {
+    "id": "perception-018",
+    "category": "perception",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Geç (late) füzyonun erken (early) füzyona göre avantajlarından biri hangisidir?",
+    "options": [
+      "Modülerdir: her sensörün dedektörü ayrı geliştirilebilir ve bir sensör arızalandığında diğerinin tespitleri kullanılmaya devam edebilir",
+      "Zaman senkronizasyonuna ihtiyaç duymaz",
+      "Her koşulda daha az işlem gücü gerektirdiği kanıtlanmıştır",
+      "Sensörler arası kalibrasyona hiç ihtiyaç duymaz",
+      "Ham verinin tamamını kullandığı için her zaman daha doğrudur"
+    ],
+    "optionExplanations": [
+      "Doğru: bağımsız dedektörler test ve bakımı kolaylaştırır, kısmi arızalarda sistem çalışmayı sürdürebilir.",
+      "Farklı zamanlardaki tespitleri eşleştirmek için zaman senkronizasyonu yine gerekir.",
+      "Her sensör için ayrı model çalıştırmak toplamda daha fazla işlem gerektirebilir.",
+      "Tespitleri ortak bir frame'de eşleştirmek için yine kalibrasyon gerekir.",
+      "Geç füzyon ham veriyi değil, sonuçları birleştirir; bilgi kaybı olabilir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Geç füzyonda sensör başına ayrı tespitler üretilir ve sonra (örn. kutuların ortak frame'de eşleştirilmesiyle) birleştirilir. Dezavantajı, bir sensörün tek başına zayıf kaldığı durumlarda diğerinin ham bilgisinden yararlanamamasıdır.",
+    "tags": [
+      "sensör füzyonu",
+      "geç füzyon",
+      "erken füzyon"
+    ]
+  },
+  {
+    "id": "perception-019",
+    "category": "perception",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "LiDAR noktalarını kamera görüntüsü üzerine yansıtmak (projection) için hangi bilgiler gereklidir?",
+    "options": [
+      "LiDAR–kamera arasındaki dışsal dönüşüm, kameranın içsel parametreleri ve iki verinin zamanca eşleşmesi",
+      "Yalnızca YOLO modelinin ağırlıkları",
+      "Yalnızca LiDAR'ın dönme frekansı",
+      "Yalnızca kameranın çözünürlüğü",
+      "Yalnızca aracın GNSS konumu"
+    ],
+    "optionExplanations": [
+      "Doğru: noktalar önce kamera frame'ine dönüştürülür, sonra içsel matrisle piksele yansıtılır.",
+      "Tespit modeli yansıtma geometrisini sağlamaz.",
+      "Dönme frekansı yansıtma için yeterli değildir.",
+      "Çözünürlük, odak uzaklığı ve dönüşüm olmadan yansıtma yapılamaz.",
+      "Küresel konum sensörler arası geometriyi vermez."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Yansıtma iki adımdır: extrinsic dönüşümle LiDAR noktası kamera koordinatına taşınır, intrinsic matrisle (K) piksel koordinatına çevrilir. Böylece görüntüdeki kutuların içine düşen noktalarla nesneye mesafe bulunabilir.",
+    "tags": [
+      "sensör füzyonu",
+      "lidar-kamera",
+      "extrinsic",
+      "intrinsic"
+    ]
+  }
+]

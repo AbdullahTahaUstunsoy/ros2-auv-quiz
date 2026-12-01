@@ -1,0 +1,562 @@
+[
+  {
+    "id": "autonomy-001",
+    "category": "autonomy",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Otonom bir araçta verinin izlediği yolun doğru sıralaması hangisidir?",
+    "options": [
+      "Sensörler → algılama ve konumlandırma → planlama → kontrol → aktüatörler (drive-by-wire)",
+      "Sensörler → planlama → algılama ve konumlandırma → kontrol → aktüatörler",
+      "Planlama → sensörler → kontrol → algılama ve konumlandırma → aktüatörler",
+      "Sensörler → kontrol → planlama → algılama ve konumlandırma → aktüatörler",
+      "Aktüatörler → kontrol → planlama → algılama ve konumlandırma → sensörler"
+    ],
+    "optionExplanations": [
+      "Doğru: ölç → anla/konumlan → karar ver → komuta çevir → uygula.",
+      "Planlama, çevreyi ve aracın konumunu bilmeden karar veremez; algılama önce gelir.",
+      "Planlama için önce sensör verisi ve algılama çıktısı gerekir.",
+      "Kontrol, planlamanın ürettiği yörüngeyi takip eder; planlamadan önce gelemez.",
+      "Bu sıra tamamen terstir; veri sensörlerden başlar, aktüatörlerde son bulur."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Sensörler dünyayı ölçer; algılama nesneleri, konumlandırma aracın yerini bulur; planlama ne yapılacağına ve nereden gidileceğine karar verir; kontrol bunu gaz/fren/direksiyon komutuna çevirir; aktüatörler fiziksel hareketi uygular.",
+    "tags": [
+      "otonom araç nasıl çalışır",
+      "pipeline"
+    ]
+  },
+  {
+    "id": "autonomy-002",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Otonom sürüş zincirinde kontrol katmanının girdisi ve çıktısı genellikle nedir?",
+    "options": [
+      "Girdi: planlanan yörünge ve aracın anlık durumu; çıktı: gaz, fren ve direksiyon komutları",
+      "Girdi: hedef adres; çıktı: rota",
+      "Girdi: CAN mesajları; çıktı: GNSS konumu",
+      "Girdi: ham kamera görüntüsü; çıktı: nesne kutuları",
+      "Girdi: LiDAR taraması; çıktı: harita"
+    ],
+    "optionExplanations": [
+      "Doğru: kontrol, yörüngeyi takip etmek için aktüatör komutları üretir.",
+      "Bu global planlamanın görevidir.",
+      "GNSS konumu bir sensör çıktısıdır; kontrol katmanı üretmez.",
+      "Bu algılama katmanının girdi/çıktısıdır.",
+      "Bu haritalama (SLAM) görevidir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Her katmanın net bir arayüzü vardır. Kontrol katmanı, lokalizasyondan aracın konumunu/hızını ve planlamadan referans yörüngeyi alır; çıktısını drive-by-wire arayüzüne gönderir.",
+    "tags": [
+      "otonom araç nasıl çalışır",
+      "kontrol",
+      "pipeline"
+    ]
+  },
+  {
+    "id": "autonomy-003",
+    "category": "autonomy",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Otomasyon ile otonomi arasındaki temel fark nedir?",
+    "options": [
+      "Otomasyon önceden tanımlı görevleri sabit kurallarla tekrarlar; otonomi belirsiz ortamda algılayıp karar vererek kendi başına davranır",
+      "Otonomi yalnızca fabrikalarda, otomasyon yalnızca araçlarda kullanılır",
+      "İkisi aynı anlama gelir",
+      "Otomasyon yapay zekâ gerektirir, otonomi gerektirmez",
+      "Otonomi insan denetimini her durumda yasaklar"
+    ],
+    "optionExplanations": [
+      "Doğru: örn. bir montaj robotu otomasyon, trafikte karar veren bir araç otonomi örneğidir.",
+      "Her ikisi de farklı alanlarda kullanılabilir.",
+      "Kavramlar ilişkili ama farklıdır.",
+      "Klasik otomasyon kural tabanlıdır; otonomi ise genellikle algılama ve karar verme yetenekleri gerektirir.",
+      "Otonom sistemler insan denetimiyle birlikte çalışabilir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Otonomi; algılama, durum değerlendirme ve karar verme yeteneklerini birleştirerek önceden tam olarak tanımlanmamış durumlarla başa çıkmayı hedefler.",
+    "tags": [
+      "otomasyon",
+      "otonomi"
+    ]
+  },
+  {
+    "id": "autonomy-004",
+    "category": "autonomy",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "SAE seviyelerine göre, sistemin belirli koşullar (ODD) içinde sürüşün tamamını yaptığı ve bu koşullarda insan sürücünün devralmasının beklenmediği seviye hangisidir?",
+    "options": [
+      "Seviye 4",
+      "Seviye 3",
+      "Seviye 5",
+      "Seviye 0",
+      "Seviye 2"
+    ],
+    "optionExplanations": [
+      "Doğru: Seviye 4'te sistem ODD içinde gerektiğinde kendi başına güvenli duruma da geçer.",
+      "Seviye 3'te sistem talep ettiğinde sürücünün devralmaya hazır olması gerekir.",
+      "Seviye 5'in ODD sınırlaması yoktur; her koşulda sürer.",
+      "Seviye 0'da sürüş otomasyonu yoktur.",
+      "Seviye 2'de sürücü sürekli izlemekten sorumludur."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "SAE J3016 altı seviye tanımlar (0–5). Seviye 3'ten itibaren sistem etkin olduğu sürece sürüşü sistem yapar; Seviye 3 ile 4 arasındaki kritik fark devralma talebinde insana güvenip güvenmemektir.",
+    "tags": [
+      "sae seviyeleri",
+      "odd"
+    ]
+  },
+  {
+    "id": "autonomy-005",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "SAE Seviye 2 ile Seviye 3 arasındaki temel fark nedir?",
+    "options": [
+      "Seviye 2 her hava koşulunda tamamen sürücüsüz çalışır",
+      "Seviye 2'de sürücü sistemi sürekli izlemekten sorumludur; Seviye 3'te sistem ODD içinde sürüşü ve çevreyi izlemeyi üstlenir, sürücü yalnızca talep edildiğinde devralmaya hazır olmalıdır",
+      "İkisi arasında fark yoktur",
+      "Seviye 2 yalnızca uyarı verir, direksiyon veya hıza müdahale etmez",
+      "Seviye 3'te sürücüye hiçbir zaman ihtiyaç yoktur"
+    ],
+    "optionExplanations": [
+      "Seviye 2 sürücü gözetimi gerektirir.",
+      "Doğru: sorumluluğun kimde olduğu belirleyici farktır.",
+      "Sorumluluk dağılımı açısından önemli bir fark vardır.",
+      "Seviye 2'de sistem hem direksiyon hem hız kontrolü yapabilir (örn. şerit ortalama + adaptif hız sabitleyici).",
+      "Seviye 3'te devralma talebi gelebilir; sürücü hazır olmalıdır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Seviye 2 sürüş destek sistemidir: eller direksiyondan kalksa bile dikkat yolda olmalıdır. Seviye 3 koşullu otomasyondur: sistem ODD içinde sürüşten sorumludur ama sınır durumlarda insana devreder.",
+    "tags": [
+      "sae seviyeleri"
+    ]
+  },
+  {
+    "id": "autonomy-006",
+    "category": "autonomy",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "SAE Seviye 0 neyi ifade eder?",
+    "options": [
+      "Aracın uzaktan kumandayla sürülmesini",
+      "Yalnızca otoparkta otonom sürüşü",
+      "Sürücünün yalnızca devralmaya hazır olmasını",
+      "Tam otonom sürüşü",
+      "Sürüş otomasyonu yoktur; uyarı sistemleri bulunabilir ama sürüşü tamamen insan yapar"
+    ],
+    "optionExplanations": [
+      "Uzaktan kumanda SAE seviyelerinin konusu değildir.",
+      "Sınırlı koşullarda tam otonomi Seviye 4'e karşılık gelir.",
+      "Bu Seviye 3'ün tanımına yakındır.",
+      "Tam otonomi Seviye 5'tir.",
+      "Doğru: örn. kör nokta uyarısı veren ama müdahale etmeyen bir araç."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Seviye 0–2'de insan sürücü sürüşten sorumludur ve çevreyi sürekli izler; Seviye 3–5'te sistem etkinken sürüş görevini sistem üstlenir.",
+    "tags": [
+      "sae seviyeleri"
+    ]
+  },
+  {
+    "id": "autonomy-007",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "ODD (Operational Design Domain) nedir?",
+    "options": [
+      "Sensörlerin kalibrasyon dosyası",
+      "Otonom yazılımın kaynak kodu deposu",
+      "Otonom sistemin güvenli çalışmak üzere tasarlandığı koşulların tanımı: yol türü, hız aralığı, hava ve ışık koşulları, coğrafi bölge gibi",
+      "Aracın yakıt tüketimi tablosu",
+      "Aracın en yüksek motor gücü"
+    ],
+    "optionExplanations": [
+      "Kalibrasyon ayrı bir konudur.",
+      "Kod deposu ODD değildir.",
+      "Doğru: ODD, sistemin \"nerede ve hangi koşullarda\" kullanılabileceğini sınırlar.",
+      "Yakıt tüketimi ODD ile ilgili değildir.",
+      "Motor gücü bir araç özelliğidir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Örneğin bir robotaksinin ODD'si \"belirli bir şehir bölgesi, 50 km/sa altı, yoğun kar olmayan hava\" olabilir. Sistem ODD dışına çıktığını algılayıp buna göre davranabilmelidir.",
+    "tags": [
+      "odd",
+      "sae seviyeleri"
+    ]
+  },
+  {
+    "id": "autonomy-008",
+    "category": "autonomy",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Seviye 4 bir araç, ODD dışına çıkmak üzere olduğunu (örn. yoğun kar başladığını) algılıyor. Doğru davranış hangisidir?",
+    "options": [
+      "Hızlanarak kar bölgesinden çıkmaya çalışmalıdır",
+      "İnsan müdahalesine güvenmeden kendi başına minimum risk durumuna (örn. güvenli yerde durma) geçebilmelidir",
+      "Yalnızca ekrana uyarı yazıp başka bir şey yapmamalıdır",
+      "Sürüşe aynı şekilde devam etmelidir",
+      "Sistemi kapatıp direksiyonu aniden sürücüye bırakmalıdır"
+    ],
+    "optionExplanations": [
+      "Belirsizlik artarken hızlanmak riski büyütür.",
+      "Doğru: Seviye 4'ü Seviye 3'ten ayıran, devralma olmadan da güvenli duruma geçebilmesidir.",
+      "Yalnızca uyarı vermek yeterli değildir; sistem aksiyon almalıdır.",
+      "ODD dışında güvenlik garantisi yoktur.",
+      "Ani devretme tehlikelidir; Seviye 4 bunu varsaymamalıdır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Minimum risk durumu (minimal risk condition), sistemin sürüşe devam edemediği hâllerde riski en aza indiren güvenli durumdur. Seviye 4 ve 5 sistemler bunu kendi başlarına sağlamak zorundadır.",
+    "tags": [
+      "odd",
+      "sae seviyeleri",
+      "güvenli durum"
+    ]
+  },
+  {
+    "id": "autonomy-009",
+    "category": "autonomy",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ISO 26262 standardı neyle ilgilidir?",
+    "options": [
+      "Kablosuz ağ şifreleme yöntemleri",
+      "Yol araçlarındaki elektrik/elektronik sistemlerin fonksiyonel güvenliği",
+      "Trafik işaretlerinin renkleri",
+      "Araçların egzoz emisyon sınırları",
+      "Yazılım lisanslama kuralları"
+    ],
+    "optionExplanations": [
+      "Ağ şifreleme siber güvenlik konusudur.",
+      "Doğru: arıza kaynaklı tehlikelerin analiz edilip kabul edilebilir seviyeye indirilmesini tanımlar.",
+      "Trafik işaretleri trafik mevzuatının konusudur.",
+      "Emisyon başka düzenlemelerin konusudur.",
+      "Lisanslama güvenlik standardının konusu değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "ISO 26262 tehlike analizi ve risk değerlendirmesiyle güvenlik hedefleri belirler ve riskin büyüklüğüne göre ASIL seviyeleri (A–D) atar. Arıza olmadan yaşanan yetersizlikler ise SOTIF (ISO 21448) kapsamındadır.",
+    "tags": [
+      "iso 26262",
+      "fonksiyonel güvenlik"
+    ]
+  },
+  {
+    "id": "autonomy-010",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Otonom araç tasarımında yedeklilik (redundancy) neden gereklidir?",
+    "options": [
+      "Aracın daha hızlı gitmesi için",
+      "Sensör kalibrasyonunu gereksiz kılmak için",
+      "Tek bir bileşenin arızasının güvensiz davranışa yol açmaması için (örn. yedek fren/direksiyon güç hattı, birden çok sensör ve hesaplama birimi)",
+      "Enerji tüketimini her durumda azaltmak için",
+      "Yazılımın daha az satır kod içermesi için"
+    ],
+    "optionExplanations": [
+      "Yedeklilik hızla ilgili değildir.",
+      "Yedek sensörler de kalibre edilmelidir.",
+      "Doğru: tek hata noktalarını ortadan kaldırmak güvenli duruma geçişi mümkün kılar.",
+      "Yedek bileşenler enerji tüketimini genellikle artırır.",
+      "Yedeklilik genellikle sistemi büyütür."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "İnsan sürücünün bulunmadığı seviyelerde, arıza anında aracı güvenle durdurabilecek yedek bir yol bulunmalıdır. Farklı ilkelere dayanan sensörler (çeşitlilik) ortak nedenli arızalara karşı da koruma sağlar.",
+    "tags": [
+      "yedeklilik",
+      "fonksiyonel güvenlik"
+    ]
+  },
+  {
+    "id": "autonomy-011",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir otonom yarışma aracındaki acil durdurma (emergency stop) sistemi için hangisi doğrudur?",
+    "options": [
+      "Yarış sırasında yanlış tetiklenmesin diye devre dışı bırakılmalıdır",
+      "Otonom yazılımdan bağımsız, donanımsal bir yolla aracı güvenli duruma getirebilmeli ve her zaman erişilebilir olmalıdır",
+      "Yalnızca Seviye 5 araçlarda gereklidir",
+      "Yalnızca bilgisayar yeniden başlatılarak devreye girmelidir",
+      "Yalnızca bir ROS 2 topic'ine mesaj gönderilerek çalışması yeterlidir"
+    ],
+    "optionExplanations": [
+      "Acil durdurmayı devre dışı bırakmak ciddi bir güvenlik ihlalidir.",
+      "Doğru: yazılım donsa veya çökse bile acil durdurma çalışmalıdır.",
+      "Test ve geliştirme sırasındaki her otonom araç için gereklidir.",
+      "Yeniden başlatma yavaştır ve aracı güvenli duruma getirmeyi garanti etmez.",
+      "Yazılım veya iletişim arızasında bu yol da çalışmayabilir; tek başına yeterli değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Güvenli durum genellikle aracın kontrollü şekilde durması ve aktüatörlerin güvenli konuma geçmesidir. Kablolu ve kablosuz e-stop'lar, iletişim kesildiğinde de aracı durduracak şekilde (fail-safe) tasarlanır.",
+    "tags": [
+      "acil durdurma",
+      "güvenli durum",
+      "fonksiyonel güvenlik"
+    ]
+  },
+  {
+    "id": "autonomy-012",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Modüler mimari ile uçtan uca (end-to-end) öğrenme yaklaşımı arasındaki fark nedir?",
+    "options": [
+      "Uçtan uca yaklaşımda sensör kullanılmaz",
+      "Modüler mimaride algılama, lokalizasyon, planlama ve kontrol ayrı bileşenlerdir; uçtan uca yaklaşımda tek bir öğrenilmiş model sensör verisinden doğrudan sürüş komutu (veya yörünge) üretir",
+      "Modüler mimari makine öğrenmesi kullanamaz",
+      "Modüler mimari yalnızca simülasyonda, uçtan uca yalnızca gerçek araçta kullanılır",
+      "İkisi aynı yaklaşımın farklı adlarıdır"
+    ],
+    "optionExplanations": [
+      "Uçtan uca modeller ham sensör verisini girdi olarak alır.",
+      "Doğru: fark, sistemin ara temsillerle bölünüp bölünmediğidir.",
+      "Modüler sistemlerde algılama gibi bileşenler genellikle öğrenme tabanlıdır.",
+      "İki yaklaşım da hem simülasyonda hem gerçek araçta kullanılabilir.",
+      "Mimari olarak farklı yaklaşımlardır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Autoware ve Apollo gibi yığınlar modüler mimariye örnektir. Uçtan uca yaklaşımlar ise tüm zinciri veriyle birlikte öğrenmeyi hedefler; aradaki hibrit yaklaşımlar da yaygındır.",
+    "tags": [
+      "modüler mimari",
+      "uçtan uca",
+      "end-to-end"
+    ]
+  },
+  {
+    "id": "autonomy-013",
+    "category": "autonomy",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Uçtan uca (end-to-end) sürüş modellerinin modüler mimariye göre en çok eleştirilen zayıf yönü hangisidir?",
+    "options": [
+      "Her zaman modüler sistemlerden daha yavaş çalışması",
+      "Yalnızca tek bir sensörle çalışabilmesi",
+      "Hiç veriye ihtiyaç duymaması",
+      "Kamera verisini kullanamaması",
+      "Ara çıktılar olmadığı için kararların yorumlanması, güvenlik doğrulaması ve hata ayıklama zordur; ayrıca çok büyük ve çeşitli veri gerektirir"
+    ],
+    "optionExplanations": [
+      "Hız uygulamaya bağlıdır; temel eleştiri bu değildir.",
+      "Birden çok sensörü birlikte kullanabilir.",
+      "Tersine, çok büyük miktarda veri gerektirir.",
+      "Kamera en yaygın girdisidir.",
+      "Doğru: \"model neden fren yapmadı?\" sorusuna modüler sistemdeki gibi katman katman cevap aramak zordur."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Modüler sistemlerde her bileşen ayrı test edilip doğrulanabilir; bu da ISO 26262 gibi güvenlik süreçleriyle uyumu kolaylaştırır. Uçtan uca modeller ise karmaşık durumlarda daha iyi genelleme potansiyeli sunar.",
+    "tags": [
+      "uçtan uca",
+      "modüler mimari",
+      "doğrulama"
+    ]
+  },
+  {
+    "id": "autonomy-014",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "VLA (Vision-Language-Action) modelleri nedir?",
+    "options": [
+      "Görsel girdi ile doğal dil talimatlarını birlikte işleyip doğrudan eylem (robot veya araç komutu) üreten büyük öğrenilmiş modeller",
+      "ROS 2'nin yeni bir mesaj paketi",
+      "Yalnızca görüntüdeki nesneleri sayan klasik algoritmalar",
+      "LiDAR verisini sıkıştıran bir dosya formatı",
+      "Bir PID ayar yöntemi"
+    ],
+    "optionExplanations": [
+      "Doğru: \"kırmızı kutuyu al\" gibi bir talimatı kamera görüntüsüyle birleştirip eyleme dönüştürebilirler.",
+      "Bir mesaj paketi değildir.",
+      "VLA modelleri sayma ile sınırlı değildir; eylem üretir.",
+      "Bir veri formatı değildir.",
+      "Kontrol kazancı ayar yöntemi değildir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "VLA modelleri, görme-dil modellerini eylem çıktısıyla genişletir ve uçtan uca yaklaşımın bir türü olarak görülebilir. Genelleme yetenekleri umut verici olsa da güvenlik doğrulaması hâlâ açık bir araştırma alanıdır.",
+    "tags": [
+      "vla",
+      "uçtan uca"
+    ]
+  },
+  {
+    "id": "autonomy-015",
+    "category": "autonomy",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Autoware için hangisi doğrudur?",
+    "options": [
+      "Bir DDS uygulamasıdır",
+      "Yalnızca bir LiDAR sürücüsüdür",
+      "Baidu'nun Cyber RT tabanlı yığınıdır",
+      "ROS 2 tabanlı, açık kaynak bir otonom sürüş yazılım yığınıdır",
+      "Bir simülatördür ve gerçek araçta çalışamaz"
+    ],
+    "optionExplanations": [
+      "Autoware bir DDS uygulaması değil, ROS 2 üzerinde çalışan bir uygulama yığınıdır.",
+      "Sürücülerin çok ötesinde, eksiksiz bir otonom sürüş yığınıdır.",
+      "Cyber RT tabanlı yığın Apollo'dur.",
+      "Doğru: algılama, lokalizasyon, planlama ve kontrol modüllerini ROS 2 üzerinde sunar.",
+      "Gerçek araçlarda kullanılmak üzere tasarlanmıştır; simülatörlerle de entegre edilebilir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Autoware lokalizasyonda genellikle PCD haritası ile NDT, planlamada ise Lanelet2 vektör haritası kullanır. Modüler yapısı sayesinde parçaları değiştirilebilir.",
+    "tags": [
+      "autoware",
+      "referans yazılım yığını"
+    ]
+  },
+  {
+    "id": "autonomy-016",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Baidu Apollo otonom sürüş platformu, modülleri arasındaki iletişim ve çalışma zamanı çerçevesi olarak hangisini kullanır?",
+    "options": [
+      "ROS 2",
+      "Autoware",
+      "Cyber RT",
+      "Nav2",
+      "CAN bus"
+    ],
+    "optionExplanations": [
+      "ROS 2, Autoware'ın temelidir; Apollo'nun güncel çerçevesi değildir.",
+      "Autoware ayrı bir otonom sürüş yığınıdır.",
+      "Doğru: Apollo, otonom sürüş için optimize edilmiş kendi çalışma zamanı çerçevesi Cyber RT'yi kullanır.",
+      "Nav2 bir navigasyon yığınıdır.",
+      "CAN araç içi bir veri yoludur; yazılım çerçevesi değildir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Apollo ve Autoware, modüler otonom sürüş mimarisinin iki büyük açık kaynak örneğidir. Kavramsal katmanlar (algılama, tahmin, planlama, kontrol) benzer olsa da kullandıkları ara katmanlar farklıdır.",
+    "tags": [
+      "apollo",
+      "cyber rt",
+      "referans yazılım yığını"
+    ]
+  },
+  {
+    "id": "autonomy-017",
+    "category": "autonomy",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Lanelet2 haritasının otonom sürüşte planlama ile ilişkisi nedir?",
+    "options": [
+      "Planlama ile ilgisi yoktur; yalnızca görselleştirme içindir",
+      "Şerit topolojisi (hangi şeridin hangisine bağlandığı), şerit sınırları, hız limitleri ve trafik kuralı ilişkileri (durma çizgisi, ışık) sağlayarak rota ve davranış planlamaya temel olur",
+      "Kamera kalibrasyonunu saklar",
+      "Yalnızca LiDAR lokalizasyonu için ham nokta bulutu sağlar",
+      "Kontrolcünün PID kazançlarını saklar"
+    ],
+    "optionExplanations": [
+      "Lanelet2, planlamanın temel girdilerinden biridir.",
+      "Doğru: planlayıcı \"hangi şeritten, hangi kurala uyarak\" gideceğini bu haritadan öğrenir.",
+      "Kalibrasyon ayrı dosyalarda tutulur.",
+      "Nokta bulutu haritası (PCD) lokalizasyon içindir; Lanelet2 vektör/semantik haritadır.",
+      "Kontrolcü parametreleri haritada saklanmaz."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Lanelet2 haritası üzerinde rota planlayıcı şerit grafiğinde arama yapar; davranış planlama ise trafik ışığı ve durma çizgisi gibi kural öğelerini kullanır.",
+    "tags": [
+      "lanelet2",
+      "planlama",
+      "vektör harita"
+    ]
+  },
+  {
+    "id": "autonomy-018",
+    "category": "autonomy",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "Bir otonom araç projesinde fonksiyonel güvenlik açısından hangileri doğru uygulamalardır? (Birden fazla doğru var)",
+    "options": [
+      "Kritik bir arıza algılandığında aracın güvenli duruma (örn. kontrollü durma) geçmesi",
+      "Node'ların ve sensörlerin sağlığının (heartbeat, watchdog) sürekli izlenmesi",
+      "Testlerde zaman kazanmak için acil durdurmanın devre dışı bırakılması",
+      "Tüm sistemin tek bilgisayar ve tek güç kaynağına bağlı olmasının yeterli görülmesi",
+      "Acil durdurmanın otonom yazılımdan bağımsız, donanımsal bir yolla çalışması"
+    ],
+    "optionExplanations": [
+      "Doğru: arıza durumunda öngörülebilir ve güvenli davranış temel ilkedir.",
+      "Doğru: kesilen bir sensör veya donan bir node erken fark edilmelidir.",
+      "Yanlış: testler en riskli dönemdir; acil durdurma her zaman etkin olmalıdır.",
+      "Yanlış: tek hata noktaları yedeklilik ile ortadan kaldırılmalıdır.",
+      "Doğru: yazılım çöktüğünde de aracı durdurabilmek gerekir."
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Fonksiyonel güvenlik; arızaların algılanmasını, sistemin güvenli duruma geçmesini ve tek hata noktalarının ortadan kaldırılmasını hedefler. Yarışma kuralları da genellikle donanımsal e-stop ve güvenli durma davranışı şart koşar.",
+    "tags": [
+      "fonksiyonel güvenlik",
+      "güvenli durum",
+      "acil durdurma",
+      "yedeklilik"
+    ]
+  },
+  {
+    "id": "autonomy-019",
+    "category": "autonomy",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "SAE Seviye 5'i Seviye 4'ten ayıran temel özellik nedir?",
+    "options": [
+      "Sürücünün sürekli direksiyonda olması gerekmesi",
+      "Yalnızca uyarı vermesi",
+      "Yalnızca düşük hızlarda çalışması",
+      "Yalnızca otoyolda çalışması",
+      "ODD sınırlaması olmadan, insan sürücünün sürebileceği her koşulda sürebilmesi"
+    ],
+    "optionExplanations": [
+      "Bu Seviye 2'nin özelliğidir.",
+      "Yalnızca uyarı Seviye 0'dır.",
+      "Hız sınırlaması bir ODD kısıtıdır.",
+      "Yalnızca otoyol, sınırlı bir ODD demektir (Seviye 3 veya 4 olabilir).",
+      "Doğru: Seviye 5 koşulsuz tam otomasyondur."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Günümüzdeki robotaksiler belirli şehir bölgelerinde ve koşullarda çalıştıkları için Seviye 4 olarak sınıflandırılır; Seviye 5 henüz ulaşılmamış bir hedef olarak kabul edilir.",
+    "tags": [
+      "sae seviyeleri",
+      "odd"
+    ]
+  }
+]

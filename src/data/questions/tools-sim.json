@@ -1,0 +1,571 @@
+[
+  {
+    "id": "tools-sim-001",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ros_gz_bridge yapılandırmasında /cmd_vel topic'i için direction hangisi olmalıdır?",
+    "options": [
+      "GZ_TO_ROS",
+      "ROS_TO_GZ",
+      "BIDIRECTIONAL zorunludur",
+      "Direction belirtilmez",
+      "/cmd_vel köprülenemez; ROS 2 node'ları doğrudan Gazebo'ya yayın yapar"
+    ],
+    "optionExplanations": [
+      "Bu yön Gazebo'da üretilen veriler (sensörler, odometri) içindir.",
+      "Doğru: hız komutu ROS 2'deki teleop/kontrolcüden Gazebo'daki sürüş plugin'ine gider.",
+      "Çift yön mümkündür ama zorunlu değildir; tek yönlü veri için gereksiz trafik ve döngü riski yaratır.",
+      "Belirtilmezse varsayılan çift yöndür; komut topic'inde yönü açıkça belirtmek daha doğrudur.",
+      "Gazebo ve ROS 2 ayrı mesaj sistemleri kullandığı için köprü gerekir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Hız komutları ROS 2 tarafındaki bir node'dan (teleop, kontrolcü) üretilip Gazebo'daki sürüş plugin'ine gider; bu yüzden yön ROS_TO_GZ'dir. Sensör verileri ise GZ_TO_ROS yönündedir.",
+    "tags": [
+      "ros_gz_bridge",
+      "gazebo",
+      "cmd_vel",
+      "direction"
+    ]
+  },
+  {
+    "id": "tools-sim-002",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Gazebo ile ROS 2 arasında ros_gz_bridge'e neden ihtiyaç duyulur?",
+    "options": [
+      "ROS 2 paketlerini derlemek için",
+      "Gazebo (gz-transport ve gz.msgs) ile ROS 2 (DDS ve ROS mesajları) ayrı mesajlaşma sistemleri kullandığı için; köprü mesajları dönüştürüp aktarır",
+      "URDF dosyasını SDF'e dönüştürmek için",
+      "Simülasyonu GPU'da çalıştırmak için",
+      "Gazebo'yu başlatmak için"
+    ],
+    "optionExplanations": [
+      "Derleme colcon'un işidir.",
+      "Doğru: köprü, seçilen topic'leri iki sistem arasında tip dönüşümü yaparak taşır.",
+      "Model dönüşümü köprünün görevi değildir.",
+      "GPU kullanımı render ve sensör ayarlarına bağlıdır.",
+      "Gazebo `gz sim` komutu veya launch dosyasıyla başlatılır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Gazebo kendi taşıma katmanı (gz-transport) ve mesaj tiplerini (gz.msgs) kullanır. ros_gz_bridge, yapılandırmada belirtilen her topic için tip eşleştirmesi ve yön bilgisine göre köprü kurar.",
+    "tags": [
+      "ros_gz_bridge",
+      "gazebo"
+    ]
+  },
+  {
+    "id": "tools-sim-003",
+    "category": "tools-sim",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Gazebo'daki LiDAR sensörünün tarama verisini ROS 2'de sensor_msgs/msg/LaserScan olarak almak için bridge'de hangi yapılandırma doğrudur?",
+    "options": [
+      "gz.msgs.LaserScan ↔ std_msgs/msg/String, direction: GZ_TO_ROS",
+      "gz.msgs.Twist ↔ sensor_msgs/msg/LaserScan, direction: GZ_TO_ROS",
+      "gz.msgs.LaserScan ↔ sensor_msgs/msg/LaserScan, direction: ROS_TO_GZ",
+      "gz.msgs.Image ↔ sensor_msgs/msg/LaserScan, direction: GZ_TO_ROS",
+      "gz.msgs.LaserScan ↔ sensor_msgs/msg/LaserScan, direction: GZ_TO_ROS"
+    ],
+    "optionExplanations": [
+      "Tarama verisi metin mesajına dönüştürülemez.",
+      "Twist hız mesajıdır; LaserScan ile eşleşmez.",
+      "Tip doğru ama yön ters; sensör verisi Gazebo'da üretilir.",
+      "Image kamera görüntüsüdür; LaserScan ile eşleşmez.",
+      "Doğru: tipler birbirine karşılık gelir ve veri Gazebo'dan ROS 2'ye akar."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Köprüde her topic için Gazebo tipi ve ROS 2 tipi birbirinin karşılığı olmalıdır (örn. gz.msgs.Twist ↔ geometry_msgs/msg/Twist, gz.msgs.Image ↔ sensor_msgs/msg/Image). Yön ise verinin üretildiği taraftan tüketildiği tarafa doğrudur.",
+    "tags": [
+      "ros_gz_bridge",
+      "laserscan",
+      "tip eşleştirme",
+      "direction"
+    ]
+  },
+  {
+    "id": "tools-sim-004",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "URDF ile SDF arasındaki fark için hangisi doğrudur?",
+    "options": [
+      "İkisi aynı formattır; yalnızca dosya uzantısı farklıdır",
+      "SDF yalnızca kamera modellerini tanımlamak içindir",
+      "URDF ikili (binary), SDF metin tabanlı bir formattır",
+      "SDF; robotların yanı sıra dünya, ışık, fizik ayarları ve birden çok model tanımlayabilen Gazebo formatıdır; URDF ise tek bir robotun ROS'taki tanımıdır",
+      "URDF kapalı kinematik zincirleri desteklerken SDF desteklemez"
+    ],
+    "optionExplanations": [
+      "Yapı ve kapsam olarak farklı formatlardır.",
+      "SDF tüm modelleri ve dünyayı tanımlar.",
+      "İkisi de XML tabanlı metin formatlarıdır.",
+      "Doğru: Gazebo URDF'i yükleyebilir ama içeride SDF'e dönüştürür; dünya tanımı SDF ile yapılır.",
+      "Tersine: URDF ağaç yapısıyla sınırlıdır ve kapalı zincirleri ifade edemez; SDF bunu destekler."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "URDF, ROS'ta robot modelini (link, joint, görsel, çarpışma) tanımlar ve robot_state_publisher tarafından kullanılır. SDF ise simülasyon dünyasının tamamını; fizik, ışık, sensör ve plugin ayrıntılarıyla tanımlar.",
+    "tags": [
+      "urdf",
+      "sdf",
+      "gazebo"
+    ]
+  },
+  {
+    "id": "tools-sim-005",
+    "category": "tools-sim",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Gazebo'da diferansiyel sürüşlü bir robotun hız komutlarıyla hareket etmesini ve odometri üretmesini sağlayan bileşen hangisidir?",
+    "options": [
+      "JointStatePublisher plugin'i",
+      "robot_state_publisher",
+      "ros2 bag play",
+      "DiffDrive sistem plugin'i",
+      "RViz2"
+    ],
+    "optionExplanations": [
+      "JointStatePublisher eklem durumlarını yayınlar; robotu sürmez.",
+      "robot_state_publisher TF yayınlar; simülasyonda robotu hareket ettirmez.",
+      "bag play kaydedilmiş veriyi oynatır; simülasyondaki robotu sürmez.",
+      "Doğru: DiffDrive, gelen hız komutunu tekerlek hızlarına çevirir ve odometri yayınlar.",
+      "RViz2 görselleştirme aracıdır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Gazebo plugin'leri (sistemler) modele davranış kazandırır: sürüş (DiffDrive, AckermannSteering), eklem durumu yayını (JointStatePublisher) ve sensör verisi üretimi gibi. Plugin'in topic'leri ROS 2'ye ros_gz_bridge ile aktarılır.",
+    "tags": [
+      "gazebo plugin",
+      "diffdrive",
+      "gazebo"
+    ]
+  },
+  {
+    "id": "tools-sim-006",
+    "category": "tools-sim",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Simülasyonda robotun tekerlek linkleri RViz'de dönmüyor ve tekerlekler için TF hataları var. Gazebo'dan ROS 2'ye hangi bilgi aktarılmalıdır?",
+    "options": [
+      "/map",
+      "Yalnızca /clock",
+      "Eklem durumları: JointStatePublisher plugin'inin yayınladığı veriler köprü ile /joint_states'e aktarılmalı",
+      "/rosout",
+      "Gazebo'nun GUI ayarları"
+    ],
+    "optionExplanations": [
+      "Harita tekerlek dönüşümleriyle ilgili değildir.",
+      "/clock zaman içindir; eklem açısı taşımaz.",
+      "Doğru: robot_state_publisher hareketli eklemlerin TF'ini /joint_states'teki açılara göre hesaplar.",
+      "/rosout log mesajlarıdır.",
+      "GUI ayarları ROS 2 tarafını etkilemez."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Continuous ve revolute eklemlerin dönüşümü eklem açısına bağlıdır. Simülasyonda bu açıları Gazebo'daki JointStatePublisher plugin'i üretir; köprü ile ROS 2'ye taşınınca robot_state_publisher TF'i yayınlar.",
+    "tags": [
+      "gazebo plugin",
+      "jointstatepublisher",
+      "joint_states",
+      "ros_gz_bridge"
+    ]
+  },
+  {
+    "id": "tools-sim-007",
+    "category": "tools-sim",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Gazebo'da robot modeline eklenen bir kamera veya LiDAR'ın veri üretmesi için ne gerekir?",
+    "options": [
+      "Modelde sensörün tanımlanması ve sensör verisini üreten ilgili Gazebo sistem plugin'inin yüklenmesi",
+      "Yalnızca RViz2'de ilgili display'in eklenmesi",
+      "Sensörün URDF'te fixed joint ile bağlanması tek başına yeterlidir",
+      "ROS_DOMAIN_ID'nin 0 yapılması",
+      "ros2 bag record komutunun çalıştırılması"
+    ],
+    "optionExplanations": [
+      "Doğru: sensör tanımı ne ölçüleceğini, sistem plugin'i ise verinin üretilmesini sağlar.",
+      "RViz2 yalnızca var olan veriyi gösterir; veri üretmez.",
+      "Joint sadece sensörün konumunu belirler; ölçüm üretmez.",
+      "Domain ID'nin sensör simülasyonuyla ilgisi yoktur.",
+      "Kayıt, var olan topic'leri kaydeder; veri üretmez."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Gazebo'da sensörler modele `<sensor>` öğesiyle eklenir; görüntü tabanlı sensörler gibi bazı sensörlerin çalışması için ilgili sistem plugin'inin dünyada yüklü olması gerekir. Üretilen veri ROS 2'ye köprü ile aktarılır.",
+    "tags": [
+      "gazebo plugin",
+      "sensör plugin'i",
+      "gazebo"
+    ]
+  },
+  {
+    "id": "tools-sim-008",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "RViz2'deki \"Fixed Frame\" ayarı ne anlama gelir?",
+    "options": [
+      "Robotun hareket etmesini engelleyen bir kilit",
+      "En yüksek frekansta yayınlanan topic",
+      "Tüm verilerin görüntülenmeden önce dönüştürüldüğü referans koordinat sistemi",
+      "Yüklenecek harita dosyasının adı",
+      "Kameranın bakış açısının sabitlenmesi"
+    ],
+    "optionExplanations": [
+      "Fixed Frame robotun hareketini etkilemez.",
+      "Fixed Frame bir topic değil, bir frame adıdır.",
+      "Doğru: her display'in verisi TF ile bu frame'e dönüştürülerek çizilir.",
+      "Harita, Map display'i ve ilgili topic ile gösterilir.",
+      "Bakış açısı Views panelinden ayarlanır."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Fixed Frame genellikle map veya odom seçilir; böylece robot bu frame içinde hareket ederken görülür. Seçilen frame TF ağacında yoksa veya bağlantısızsa display'ler hata verir.",
+    "tags": [
+      "rviz2",
+      "fixed frame",
+      "tf"
+    ]
+  },
+  {
+    "id": "tools-sim-009",
+    "category": "tools-sim",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "RViz2'de Fixed Frame `map` seçili, ancak lokalizasyon henüz çalışmadığı için `map → odom` dönüşümü yayınlanmıyor. LaserScan display'inde ne görülür?",
+    "options": [
+      "Tarama robotun etrafında doğru şekilde görünür",
+      "RViz2 çöker",
+      "Dönüşüm bulunamadığı için tarama çizilmez; display bir TF hatası/uyarısı gösterir",
+      "Tarama harita orijininde sabit olarak gösterilir ve hata verilmez",
+      "RViz2 map frame'ini otomatik oluşturup odom ile hizalar"
+    ],
+    "optionExplanations": [
+      "Dönüşüm zinciri eksik olduğu için veri map frame'inde çizilemez.",
+      "RViz2 çalışmaya devam eder; sadece ilgili display hata durumuna geçer.",
+      "Doğru: laser frame'inden map'e giden zincir kopuk olduğu için veri dönüştürülemez.",
+      "Veri dönüştürülemediğinde çizilmez; varsayımsal bir konuma yerleştirilmez.",
+      "RViz2 dönüşüm üretmez; sadece TF'ten okur."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Geçici çözüm Fixed Frame'i odom veya base_link yapmaktır. Kalıcı çözüm ise lokalizasyonun map → odom dönüşümünü yayınlamasıdır.",
+    "tags": [
+      "rviz2",
+      "fixed frame",
+      "tf",
+      "laserscan"
+    ]
+  },
+  {
+    "id": "tools-sim-010",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "3D LiDAR'dan gelen sensor_msgs/msg/PointCloud2 verisini RViz2'de görmek için hangi display eklenir?",
+    "options": [
+      "Image",
+      "TF",
+      "PointCloud2",
+      "LaserScan",
+      "RobotModel"
+    ],
+    "optionExplanations": [
+      "Image display'i kamera görüntülerini gösterir.",
+      "TF display'i frame eksenlerini ve ağaç bağlantılarını gösterir.",
+      "Doğru: PointCloud2 display'i nokta bulutlarını 3B olarak çizer.",
+      "LaserScan display'i 2D tarama mesajları içindir.",
+      "RobotModel, URDF'ten robot modelini çizer."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "RViz2 display'leri mesaj tipine göre seçilir: LaserScan, PointCloud2, Image, RobotModel, TF, Map, Path gibi. Her display'de dinlenecek topic ve QoS ayarlanabilir.",
+    "tags": [
+      "rviz2",
+      "display",
+      "pointcloud2"
+    ]
+  },
+  {
+    "id": "tools-sim-011",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "RViz2'de eklediğin display'lerin ve görünüm ayarlarının her açılışta yeniden kurulmaması için ne yapılır?",
+    "options": [
+      "ros2 param dump ile kaydedilir",
+      "Ayarlar .rviz yapılandırma dosyasına kaydedilir ve RViz2 `-d dosya.rviz` ile (veya launch'tan) bu dosyayla açılır",
+      "URDF dosyasına eklenir",
+      "ros2 bag record ile kaydedilir",
+      "Ekran görüntüsü alınır"
+    ],
+    "optionExplanations": [
+      "param dump node parametrelerini kaydeder; RViz display yapılandırmasını değil.",
+      "Doğru: .rviz dosyası display'leri, topic'leri, Fixed Frame'i ve görünümü saklar.",
+      "URDF robot modelidir; görselleştirme ayarı içermez.",
+      "rosbag topic verisini kaydeder; RViz ayarlarını değil.",
+      "Ekran görüntüsü ayarları geri yüklemez."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Proje paketine konan bir .rviz dosyası, takımın herkesinin aynı görselleştirme ile çalışmasını sağlar. Launch dosyasında RViz2 node'una `-d` argümanıyla verilir.",
+    "tags": [
+      "rviz2",
+      "config"
+    ]
+  },
+  {
+    "id": "tools-sim-012",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Araç sürüşü sırasında /scan, /odom ve TF verilerini daha sonra analiz etmek üzere kaydetmek için hangi komut uygundur?",
+    "options": [
+      "ros2 bag play /scan /odom",
+      "ros2 bag record /scan /odom /tf /tf_static",
+      "rqt_graph",
+      "ros2 topic echo /scan > kayit.txt",
+      "ros2 bag info /scan"
+    ],
+    "optionExplanations": [
+      "play, kaydedilmiş bir bag'i oynatır; kayıt yapmaz.",
+      "Doğru: rosbag2 mesajları tipleri ve zaman damgalarıyla birlikte yeniden oynatılabilir biçimde kaydeder.",
+      "rqt_graph bağlantı grafiğini gösterir; kayıt yapmaz.",
+      "Metin dökümü mesaj tiplerini ve zamanlamayı korumaz; tekrar oynatılamaz.",
+      "info bir bag dosyasının özetini verir; topic adı almaz."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "TF ile çalışan algoritmalar için /tf ve /tf_static'i de kaydetmek gerekir; aksi hâlde oynatırken frame'ler arası dönüşümler eksik olur. `ros2 bag record -a` tüm topic'leri kaydeder.",
+    "tags": [
+      "rosbag2",
+      "ros2 bag record"
+    ]
+  },
+  {
+    "id": "tools-sim-013",
+    "category": "tools-sim",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Yeni bir algılama algoritmasını her seferinde araçla sahaya çıkmadan geliştirmek ve aynı durumda tekrar tekrar test etmek için en uygun yöntem hangisidir?",
+    "options": [
+      "Sahada kaydedilmiş bir bag'i `ros2 bag play` ile tekrar oynatıp algoritmayı aynı veri üzerinde çalıştırmak",
+      "Sensör sürücülerini kapatıp algoritmayı boş veriyle çalıştırmak",
+      "Yalnızca `ros2 bag info` çıktısını incelemek",
+      "Her değişiklikten sonra araçla yeniden sürüş yapmak",
+      "Algoritmayı rqt_plot içinde çalıştırmak"
+    ],
+    "optionExplanations": [
+      "Doğru: aynı girdiyle tekrarlanabilir test, hata ayıklamayı ve karşılaştırmayı kolaylaştırır.",
+      "Boş veriyle gerçekçi test yapılamaz.",
+      "info yalnızca özet bilgi verir; veriyi oynatmaz.",
+      "Pahalı, yavaş ve her seferinde farklı koşullar oluştuğu için karşılaştırılamaz.",
+      "rqt_plot bir görselleştirme aracıdır; algoritma çalıştırmaz."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "rosbag2 ile kaydedilen veri, algoritma geliştirme ve hata ayıklama için tekrar tekrar oynatılabilir. Oynatma hızı `-r` ile değiştirilebilir; sorunlu an tekrar tekrar incelenebilir.",
+    "tags": [
+      "rosbag2",
+      "ros2 bag play",
+      "hata ayıklama"
+    ]
+  },
+  {
+    "id": "tools-sim-014",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir bag kaydının süresini, içerdiği topic'leri, mesaj sayılarını ve tiplerini görmek için hangi komut kullanılır?",
+    "options": [
+      "ros2 interface show",
+      "ros2 bag info <bag_klasörü>",
+      "ros2 topic list",
+      "ros2 bag play <bag_klasörü>",
+      "ros2 bag record -a"
+    ],
+    "optionExplanations": [
+      "interface show bir mesaj tipinin tanımını gösterir.",
+      "Doğru: bag'in meta bilgisini özetler.",
+      "topic list yalnızca o anda canlı olan topic'leri gösterir.",
+      "play kaydı oynatır; özet vermez.",
+      "record yeni kayıt başlatır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "`ros2 bag info`, bir kaydın gerekli topic'leri (örn. /tf_static) içerip içermediğini oynatmadan önce kontrol etmek için kullanılır.",
+    "tags": [
+      "rosbag2",
+      "ros2 bag info"
+    ]
+  },
+  {
+    "id": "tools-sim-015",
+    "category": "tools-sim",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Node'ların hangi topic'ler üzerinden birbirine bağlı olduğunu grafik olarak görmek ve kopuk bir bağlantıyı (örn. yanlış topic adı) bulmak için hangi araç kullanılır?",
+    "options": [
+      "rqt_graph",
+      "ros2 bag info",
+      "view_frames",
+      "RViz2",
+      "rqt_plot"
+    ],
+    "optionExplanations": [
+      "Doğru: rqt_graph node ve topic bağlantılarını grafik olarak gösterir.",
+      "bag info kayıt özetini verir.",
+      "view_frames TF ağacını gösterir; topic bağlantılarını değil.",
+      "RViz2 sensör ve robot verisini 3B görselleştirir.",
+      "rqt_plot sayısal verileri zamana karşı çizer."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "rqt_graph, remapping veya namespace hatalarını görmenin en hızlı yoludur: yayıncı ile abonenin farklı adlarda kaldığı açıkça görülür.",
+    "tags": [
+      "rqt_graph",
+      "hata ayıklama"
+    ]
+  },
+  {
+    "id": "tools-sim-016",
+    "category": "tools-sim",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "PID ayarı yaparken hedef hız ile ölçülen hızın zamana göre grafiğini canlı izlemek için hangi araç uygundur?",
+    "options": [
+      "view_frames",
+      "ros2 topic hz",
+      "ros2 bag info",
+      "rqt_graph",
+      "rqt_plot"
+    ],
+    "optionExplanations": [
+      "view_frames TF ağacını gösterir.",
+      "topic hz yayın frekansını ölçer; değerleri çizmez.",
+      "bag info kayıt özetidir.",
+      "rqt_graph bağlantı grafiğidir; değerleri çizmez.",
+      "Doğru: rqt_plot, topic'lerdeki sayısal alanları zamana karşı canlı çizer."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "rqt_plot ile örneğin `/cmd_vel/linear/x` ve `/odom/twist/twist/linear/x` aynı grafikte izlenerek aşım (overshoot), salınım ve oturma süresi gözlemlenebilir.",
+    "tags": [
+      "rqt_plot",
+      "pid",
+      "hata ayıklama"
+    ]
+  },
+  {
+    "id": "tools-sim-017",
+    "category": "tools-sim",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Algoritmaları gerçek araçtan önce simülasyonda test etmenin başlıca faydası nedir?",
+    "options": [
+      "Simülasyonda çalışan algoritmanın gerçek araçta da kesin çalışması",
+      "Gerçek araçla test yapmayı tamamen gereksiz kılması",
+      "Gerçek sensörlerde kalibrasyon ihtiyacını ortadan kaldırması",
+      "Fiziğin gerçek dünyadan daha doğru modellenmesi",
+      "Güvenli, ucuz ve tekrarlanabilir test; tehlikeli senaryoların risksiz denenmesi"
+    ],
+    "optionExplanations": [
+      "Simülasyon ile gerçek arasında fark (reality gap) vardır; başarı garanti değildir.",
+      "Simülasyon gerçek testleri tamamlar ama yerini tutmaz.",
+      "Gerçek sensörlerin kalibrasyonu yine gereklidir.",
+      "Simülasyon gerçeğin bir yaklaşımıdır; daha doğru değildir.",
+      "Doğru: çarpışma, yaya geçişi gibi senaryolar kimseyi riske atmadan denenebilir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Simülasyon hızlı yineleme, otomatik test ve tehlikeli durumların denenmesi için değerlidir. Ancak sensör gürültüsü, sürtünme ve gecikme gibi farklar nedeniyle sonuçlar gerçek araçta doğrulanmalıdır.",
+    "tags": [
+      "sim-to-real",
+      "simülasyon"
+    ]
+  },
+  {
+    "id": "tools-sim-018",
+    "category": "tools-sim",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "Simülasyonda iyi çalışan bir algoritmanın gerçek araçta başarısız olmasının olası nedenleri hangileridir? (Birden fazla doğru var)",
+    "options": [
+      "Simülasyonda TF kullanılamaması",
+      "Gerçek araçta ROS 2 node'larının çalıştırılamaması",
+      "Lastik-yol sürtünmesi, gecikmeler ve aktüatör dinamiklerinin farklı olması",
+      "Işık, hava ve yansıma gibi çevre koşullarının farklılığı",
+      "Sensör gürültüsü ve hata modellerinin gerçeği tam yansıtmaması"
+    ],
+    "optionExplanations": [
+      "Yanlış: TF simülasyonda da kullanılır.",
+      "Yanlış: aynı ROS 2 node'ları gerçek araçta da çalışır; fark verinin kendisindedir.",
+      "Doğru: kontrolcüler gerçek gecikme ve dinamiklerde farklı davranır.",
+      "Doğru: özellikle kamera tabanlı algılama bu farklılıklara duyarlıdır.",
+      "Doğru: simülasyondaki ideal veya basit gürültü modelleri gerçek sensörlerin davranışını tam yakalayamaz."
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Simülasyon ile gerçek arasındaki fark (reality gap) sensör, dinamik ve çevre modellerinin basitleştirilmesinden kaynaklanır. Domain randomization ve gerçek verilerle doğrulama bu farkı azaltmaya yardımcı olur.",
+    "tags": [
+      "sim-to-real",
+      "simülasyon"
+    ]
+  },
+  {
+    "id": "tools-sim-019",
+    "category": "tools-sim",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Bir bag kaydını oynatırken node'ların kayıttaki zaman damgalarıyla tutarlı çalışması (örn. TF'in o anki dönüşümleri bulabilmesi) için ne yapılır?",
+    "options": [
+      "`ros2 bag play --clock` ile /clock yayınlanır ve node'lar `use_sim_time:=true` ile çalıştırılır",
+      "Bag kaydı sıkıştırılarak yeniden oluşturulur",
+      "ROS_DOMAIN_ID değiştirilir",
+      "Oynatma hızı `-r 2` ile iki katına çıkarılır",
+      "Tüm topic'lerin QoS'i Reliable yapılır"
+    ],
+    "optionExplanations": [
+      "Doğru: node'ların saati kayıttaki zamana göre ilerler; mesaj zaman damgalarıyla uyumlu olur.",
+      "Sıkıştırma zamanla ilgili değildir.",
+      "Domain ID zaman kaynağını değiştirmez.",
+      "Hızı değiştirmek zaman kaynağı sorununu çözmez; sadece oynatmayı hızlandırır.",
+      "QoS ayarı zaman uyumsuzluğunu çözmez."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Kayıttaki mesajlar geçmiş bir zamana ait damgalar taşır. Node'lar sistem saatini kullanırsa TF ve mesaj filtreleri bu damgaları çok eski bulur; /clock ve use_sim_time ile tüm sistem kaydın zamanında çalışır.",
+    "tags": [
+      "rosbag2",
+      "/clock",
+      "use_sim_time"
+    ]
+  }
+]

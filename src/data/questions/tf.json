@@ -1,0 +1,581 @@
+[
+  {
+    "id": "tf-001",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "LiDAR'ın araç gövdesine sabit montaj konumunu (base_link → lidar_link) yayınlamak için hangisi en uygundur?",
+    "options": [
+      "/tf_static",
+      "/tf",
+      "/odom",
+      "/joint_states",
+      "/robot_description"
+    ],
+    "optionExplanations": [
+      "Doğru: değişmeyen dönüşümler /tf_static'e bir kez yayınlanır ve sonradan bağlananlara da iletilir.",
+      "/tf sürekli değişen dönüşümler içindir; sabit dönüşümü sürekli yayınlamak gereksiz trafik üretir.",
+      "/odom, odometri mesajlarının (nav_msgs/Odometry) topic'idir; TF ağacına dönüşüm eklemez.",
+      "/joint_states eklem açılarını taşır; dönüşümü kendisi yayınlamaz.",
+      "/robot_description URDF metnini taşır; dönüşüm yayını robot_state_publisher'ın işidir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Zamanla değişmeyen dönüşümler /tf_static'e bir kez yayınlanır ve sonradan bağlananlar için saklanır. /tf ise tekerlek açısı veya robot konumu gibi sürekli değişen dönüşümler içindir.",
+    "tags": [
+      "tf",
+      "tf_static",
+      "frame"
+    ]
+  },
+  {
+    "id": "tf-002",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir sensör mesajının başlığındaki (header) `frame_id` ve `stamp` alanları neyi belirtir?",
+    "options": [
+      "Haritanın adını ve sürümünü",
+      "Mesajın QoS profilini",
+      "Yayıncı node'un adını ve yayın frekansını",
+      "Topic adını ve mesajın sıra numarasını",
+      "Verinin hangi koordinat sisteminde (frame) ifade edildiğini ve ölçüm zamanını"
+    ],
+    "optionExplanations": [
+      "Header'ın harita bilgisiyle ilgisi yoktur.",
+      "QoS mesajın içinde değil, yayıncı/abone ayarlarında belirlenir.",
+      "Node adı ve frekans header'da yer almaz.",
+      "Header topic adı içermez; ROS 2 Header'ında sıra numarası alanı da yoktur.",
+      "Doğru: TF, veriyi başka bir frame'e dönüştürürken bu iki bilgiyi kullanır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "std_msgs/Header'daki frame_id verinin koordinat sistemini, stamp ise ölçümün alındığı zamanı belirtir. Bir LiDAR noktasını map frame'ine dönüştürmek için o zamandaki dönüşüm sorgulanır.",
+    "tags": [
+      "frame",
+      "frame_id",
+      "stamp",
+      "header"
+    ]
+  },
+  {
+    "id": "tf-003",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "İki farklı node, aynı `base_link` frame'i için farklı ebeveynlerle (biri `odom`, diğeri `map`) dönüşüm yayınlıyor. Ne olur?",
+    "options": [
+      "Sorun olmaz; TF bir graf olduğundan birden çok yol desteklenir",
+      "base_link iki ayrı kopya olarak saklanır",
+      "TF iki dönüşümün ortalamasını alır",
+      "Ağacın köküne daha yakın olan ebeveyn otomatik seçilir",
+      "TF her frame için tek ebeveyn varsaydığından ağaç tutarsızlaşır; base_link'in ebeveyni sürekli değişir ve dönüşüm sorguları hatalı sonuç verir"
+    ],
+    "optionExplanations": [
+      "TF genel bir graf değil, döngüsüz ve tek ebeveynli bir ağaçtır.",
+      "Aynı ad tek bir frame'i temsil eder; kopya tutulmaz.",
+      "TF dönüşümleri birleştirmez veya ortalamaz.",
+      "Böyle bir seçim kuralı yoktur.",
+      "Doğru: TF bir ağaçtır; her frame'in tek bir ebeveyni olmalıdır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "TF ağacında her frame'in tek bir ebeveyni vardır ve döngü olamaz. Bu sayede iki frame arasındaki dönüşüm, ağaçta ortak ataya giden tek yol üzerinden hesaplanır.",
+    "tags": [
+      "tf ağacı",
+      "tek ebeveyn",
+      "frame"
+    ]
+  },
+  {
+    "id": "tf-004",
+    "category": "tf",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Odometri `odom → base_link` dönüşümünü yayınlarken lokalizasyon node'unun `map → base_link` yerine neden `map → odom` yayınladığı (REP-105) en iyi hangi seçenekle açıklanır?",
+    "options": [
+      "map → odom yalnızca simülasyonda gerekli olduğu için",
+      "map → odom dönüşümü daha az bant genişliği kullandığı için",
+      "map → base_link yayınlansaydı base_link'in iki ebeveyni olurdu; lokalizasyon bu yüzden map → base_link tahminini odom → base_link ile birleştirip aradaki farkı map → odom olarak yayınlar",
+      "base_link frame'i yalnızca robot_state_publisher tarafından kullanılabildiği için",
+      "Lokalizasyon algoritmaları base_link frame'ini tanımadığı için"
+    ],
+    "optionExplanations": [
+      "Bu yapı gerçek robotlarda da kullanılır.",
+      "Asıl neden bant genişliği değil, ağaç yapısının korunmasıdır.",
+      "Doğru: tek ebeveyn kuralı korunur; map → odom → base_link zinciri hem sürekli odometriyi hem global düzeltmeyi taşır.",
+      "base_link herhangi bir dönüşümde kullanılabilir; kısıt tek ebeveyn kuralıdır.",
+      "Lokalizasyon robotun (base_link) konumunu tahmin eder; frame'i bilir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "REP-105 zinciri map → odom → base_link biçimindedir. Odometri kaynağı odom → base_link'i, lokalizasyon (AMCL, NDT, SLAM) ise map → odom'u yayınlar; böylece global düzeltmeler odometrinin sürekliliğini bozmadan uygulanır.",
+    "tags": [
+      "rep-105",
+      "map",
+      "odom",
+      "base_link",
+      "lokalizasyon"
+    ]
+  },
+  {
+    "id": "tf-005",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "REP-105'e göre `odom → base_link` dönüşümünü genellikle hangi bileşen yayınlar?",
+    "options": [
+      "Lokalizasyon algoritması (örn. AMCL)",
+      "RViz2",
+      "robot_state_publisher",
+      "Odometri kaynağı (tekerlek odometrisi veya odometri + IMU birleştiren yerel EKF)",
+      "map_server"
+    ],
+    "optionExplanations": [
+      "Lokalizasyon algoritmaları map → odom dönüşümünü yayınlar.",
+      "RViz2 bir görselleştirme aracıdır; dönüşüm üretmez.",
+      "robot_state_publisher, URDF'deki linkler arası (örn. base_link → wheel) dönüşümleri yayınlar.",
+      "Doğru: odometri, robotun başlangıçtan bu yana göreli hareketini odom → base_link olarak yayınlar.",
+      "map_server haritayı yayınlar; dönüşüm yayınlamaz."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "map → odom lokalizasyondan, odom → base_link odometriden, base_link altındaki sensör/tekerlek frame'leri ise robot_state_publisher veya statik dönüşüm yayıncılarından gelir.",
+    "tags": [
+      "rep-105",
+      "odom",
+      "base_link",
+      "odometri"
+    ]
+  },
+  {
+    "id": "tf-006",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "REP-105'e göre robotun `odom` frame'indeki konumu için hangisi doğrudur?",
+    "options": [
+      "Hiçbir zaman kaymaz; global olarak her zaman doğrudur",
+      "Her zaman GNSS'in enlem-boylam koordinatıdır",
+      "Sürekli ve sıçramasız değişir, ancak zamanla kayar (drift); uzun vadede global doğruluk garanti etmez",
+      "Lokalizasyon düzeltmeleri geldikçe ani sıçramalar yapar",
+      "Her zaman map frame'iyle birebir aynıdır"
+    ],
+    "optionExplanations": [
+      "Odometri göreli ölçümlere dayandığı için hata birikir.",
+      "GNSS koordinatları odom'un tanımı değildir.",
+      "Doğru: odom kısa vadeli kontrol için güvenilirdir, uzun vadede hata birikir.",
+      "Sıçramalar map frame'ine özgüdür; odom süreklidir.",
+      "Aradaki fark map → odom dönüşümüdür ve zamanla değişir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "odom frame'i yerel ve süreklidir; kontrolcüler için uygundur. map frame'i global olarak tutarlıdır ama lokalizasyon düzeltmeleriyle konum ani sıçramalar yapabilir.",
+    "tags": [
+      "rep-105",
+      "odom",
+      "map",
+      "drift"
+    ]
+  },
+  {
+    "id": "tf-007",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "`base_footprint` frame'i genellikle neyi temsil eder?",
+    "options": [
+      "Ön tekerlek ekseninin merkezini",
+      "Haritanın başlangıç noktasını",
+      "LiDAR'ın montaj noktasını",
+      "base_link'in zemin düzlemine izdüşümünü (yüksekliği sıfır olan noktayı)",
+      "Kameranın optik merkezini"
+    ],
+    "optionExplanations": [
+      "Tekerlekler ayrı frame'lerle temsil edilir.",
+      "Harita orijini map frame'idir.",
+      "LiDAR'ın kendi frame'i vardır (örn. lidar_link).",
+      "Doğru: 2D planlama ve navigasyon için robotun zemindeki konumunu temsil eder.",
+      "Kamera optik frame'i ayrı bir frame'dir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "base_link robot gövdesine bağlı ana frame'dir; base_footprint ise onun zemindeki izdüşümüdür ve çoğu 2D navigasyon uygulamasında robot konumunu ifade etmek için kullanılır.",
+    "tags": [
+      "rep-105",
+      "base_footprint",
+      "base_link"
+    ]
+  },
+  {
+    "id": "tf-008",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "REP-103'e göre robot gövdesine bağlı bir frame'de eksen yönleri nasıldır?",
+    "options": [
+      "x ileri, y yukarı, z sol",
+      "x ileri, y sol, z yukarı",
+      "x sağ, y ileri, z yukarı",
+      "z ileri, x sağ, y aşağı",
+      "x ileri, y sağ, z aşağı"
+    ],
+    "optionExplanations": [
+      "z ekseni yukarıyı gösterir.",
+      "Doğru: sağ el kuralına uyan ROS gövde frame'i standardıdır.",
+      "ROS gövde frame'inde ileri yön x eksenidir.",
+      "Bu, kamera optik frame düzenidir.",
+      "Bu havacılıkta kullanılan bir gövde (NED) düzenidir; ROS'ta y sol, z yukarıdır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "REP-103; uzunluk birimini metre, açıyı radyan ve gövde eksenlerini x ileri, y sol, z yukarı olarak tanımlar. Dönüş yönleri sağ el kuralına göredir.",
+    "tags": [
+      "rep-103",
+      "eksen",
+      "frame"
+    ]
+  },
+  {
+    "id": "tf-009",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Kamera optik frame'inde (örn. `camera_color_optical_frame`) eksenler hangi yönleri gösterir?",
+    "options": [
+      "z ileri (görüş yönü), x sağ, y aşağı",
+      "x ileri, y sağ, z aşağı",
+      "x ileri, y sol, z yukarı",
+      "y ileri, x sol, z yukarı",
+      "z yukarı, x ileri, y sol"
+    ],
+    "optionExplanations": [
+      "Doğru: görüntü işleme konvansiyonuna uyar; piksel koordinatlarında x sağa, y aşağı artar.",
+      "Bu düzen optik frame tanımı değildir.",
+      "Bu, gövde frame'i (REP-103) düzenidir; optik frame farklıdır.",
+      "Bu düzen standart değildir.",
+      "Optik frame'de z görüş yönüdür."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Kameralarda genellikle iki frame bulunur: gövde konvansiyonundaki camera_link ve görüntü konvansiyonundaki optical frame. Aralarındaki sabit dönüşüm eksenleri yeniden düzenler; karıştırılırsa nokta bulutları yanlış yönde görünür.",
+    "tags": [
+      "rep-103",
+      "kamera optik frame",
+      "eksen"
+    ]
+  },
+  {
+    "id": "tf-010",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "`robot_state_publisher` node'unun görevi nedir?",
+    "options": [
+      "Haritayı yayınlamak",
+      "Motor sürücülerine komut göndermek",
+      "URDF (robot_description) ve /joint_states verisini kullanarak robot linkleri arasındaki dönüşümleri TF'e yayınlamak",
+      "Tekerlek enkoderlerinden odometri hesaplamak",
+      "Eklem açılarını ölçüp /joint_states üretmek"
+    ],
+    "optionExplanations": [
+      "Harita map_server veya SLAM tarafından yayınlanır.",
+      "robot_state_publisher komut göndermez; yalnızca durum yayınlar.",
+      "Doğru: sabit eklemler /tf_static'e, hareketli eklemler eklem açılarına göre /tf'e yayınlanır.",
+      "Odometri ayrı bir kaynaktır (sürücü, EKF vb.).",
+      "/joint_states'i sürücüler veya joint_state_publisher üretir; robot_state_publisher onu tüketir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "robot_state_publisher, robot modelindeki tüm link ve joint'leri bilir; eklem açılarını /joint_states'ten okuyarak ileri kinematikle her linkin konumunu hesaplar ve TF'e yayınlar.",
+    "tags": [
+      "robot_state_publisher",
+      "urdf",
+      "joint_states"
+    ]
+  },
+  {
+    "id": "tf-011",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Gerçek eklem sürücüsü yokken robot modelini RViz'de görmek istiyorsun; hareketli eklemlere ait linkler için TF oluşmuyor. /joint_states'i yayınlayarak bu sorunu ne çözebilir?",
+    "options": [
+      "tf2_echo",
+      "rqt_graph",
+      "static_transform_publisher",
+      "robot_state_publisher",
+      "joint_state_publisher (veya joint_state_publisher_gui)"
+    ],
+    "optionExplanations": [
+      "tf2_echo yalnızca dönüşüm okur.",
+      "rqt_graph node/topic bağlantılarını gösterir.",
+      "static_transform_publisher sabit dönüşüm yayınlar; eklem durumu üretmez.",
+      "robot_state_publisher /joint_states'i tüketir; üretmez.",
+      "Doğru: eklemler için varsayılan (veya GUI'den ayarlanan) açıları /joint_states'e yayınlar."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Hareketli eklemlerin dönüşümü eklem açısına bağlıdır; /joint_states yoksa robot_state_publisher bu linkleri yayınlayamaz. Simülasyonda bu bilgiyi genellikle Gazebo'nun JointStatePublisher plugin'i sağlar.",
+    "tags": [
+      "joint_state_publisher",
+      "joint_states",
+      "robot_state_publisher"
+    ]
+  },
+  {
+    "id": "tf-012",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Xacro'nun düz URDF'e göre sağladığı temel avantaj nedir?",
+    "options": [
+      "Fizik simülasyonu için URDF'in yerini alan ayrı bir formattır",
+      "TF ağacına ihtiyacı ortadan kaldırır",
+      "İkili (binary) formatta olduğu için daha hızlı yüklenir",
+      "Makro, değişken ve dosya içerme ile tekrarları azaltır; işlendiğinde düz URDF üretir",
+      "Yalnızca kamera modellerini tanımlamak içindir"
+    ],
+    "optionExplanations": [
+      "Simülasyona özgü ayrı format SDF'tir; Xacro URDF üreten bir makro dilidir.",
+      "Xacro sadece modeli tanımlar; TF yine robot_state_publisher ile oluşur.",
+      "Xacro da XML tabanlı metindir.",
+      "Doğru: örneğin dört tekerlek tek bir makroyla tanımlanabilir.",
+      "Tüm robot modeli için kullanılır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "URDF; link, joint, görsel ve çarpışma geometrilerini XML ile tanımlar. Xacro bu XML'e makrolar ve parametreler ekler; launch sırasında xacro komutuyla URDF'e dönüştürülür.",
+    "tags": [
+      "urdf",
+      "xacro"
+    ]
+  },
+  {
+    "id": "tf-013",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir aracın arka tekerleği sınırsız dönebiliyor; ön direksiyon eklemi ise yalnızca belirli açı sınırları arasında dönüyor. URDF'te sırasıyla hangi joint türleri uygundur?",
+    "options": [
+      "prismatic ve continuous",
+      "continuous ve revolute",
+      "fixed ve revolute",
+      "revolute ve continuous",
+      "fixed ve fixed"
+    ],
+    "optionExplanations": [
+      "prismatic doğrusal kayan eklemdir; tekerlek için uygun değildir.",
+      "Doğru: continuous sınırsız dönen, revolute açı limitli dönen eklemdir.",
+      "fixed hareket etmez; tekerlek dönemez.",
+      "Sıralama ters: sınırsız dönen tekerlek continuous olmalıdır.",
+      "İki eklem de hareketlidir; fixed uygun değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Temel joint türleri: fixed (hareketsiz), continuous (sınırsız dönme), revolute (alt/üst limitli dönme), prismatic (doğrusal kayma). Doğru tür seçimi hem TF hem simülasyon davranışını etkiler.",
+    "tags": [
+      "urdf",
+      "joint",
+      "continuous",
+      "revolute"
+    ]
+  },
+  {
+    "id": "tf-014",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "LiDAR'ın araç gövdesine vidalı sabit montajı URDF'te hangi joint türüyle modellenir?",
+    "options": [
+      "continuous",
+      "fixed",
+      "revolute",
+      "prismatic",
+      "floating"
+    ],
+    "optionExplanations": [
+      "continuous sınırsız dönen eklemler (tekerlek) içindir.",
+      "Doğru: iki link arasında hareket olmayan bağlantı fixed joint'tir.",
+      "revolute açı limitli dönen eklemler içindir.",
+      "prismatic doğrusal kayan eklemler içindir.",
+      "floating 6 serbestlik dereceli serbest bağlantıdır; sabit montajı temsil etmez."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "fixed joint'ler robot_state_publisher tarafından /tf_static'e bir kez yayınlanır, çünkü aradaki dönüşüm hiç değişmez.",
+    "tags": [
+      "urdf",
+      "joint",
+      "fixed",
+      "link"
+    ]
+  },
+  {
+    "id": "tf-015",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Gazebo simülasyonunda node'larda `use_sim_time:=true` ayarlandığında ne değişir?",
+    "options": [
+      "Sensör plugin'leri kapanır",
+      "Gazebo otomatik olarak başlatılır",
+      "TF devre dışı kalır",
+      "Simülasyon otomatik olarak gerçek zamandan hızlı çalışır",
+      "Node'lar zamanı sistem saatinden değil, simülatörün yayınladığı /clock topic'inden alır"
+    ],
+    "optionExplanations": [
+      "Sensörler çalışmaya devam eder.",
+      "Bu parametre hiçbir şeyi başlatmaz.",
+      "TF çalışmaya devam eder; sadece zaman kaynağı değişir.",
+      "Simülasyon hızı Gazebo ayarlarına bağlıdır; use_sim_time hızı değiştirmez.",
+      "Doğru: böylece zaman damgaları simülasyon zamanıyla tutarlı olur; simülasyon durunca node'ların saati de durur."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "use_sim_time true olduğunda ROS saati /clock'tan beslenir. rosbag oynatırken de `ros2 bag play --clock` ile /clock yayınlanıp node'larda use_sim_time açılabilir.",
+    "tags": [
+      "use_sim_time",
+      "/clock",
+      "zaman"
+    ]
+  },
+  {
+    "id": "tf-016",
+    "category": "tf",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Simülasyonda bazı node'lar `use_sim_time=true`, bazıları `false` ile çalışıyor. TF sorgularında sürekli \"extrapolation into the future/past\" (geleceğe/geçmişe dışdeğerleme) hataları görülüyor. En olası neden nedir?",
+    "options": [
+      "Zaman damgaları farklı saat kaynaklarından (simülasyon saati ve sistem saati) geldiği için TF tamponundaki dönüşüm zamanlarıyla uyuşmuyor",
+      "Topic'lerin QoS ayarları uyumsuz",
+      "URDF'te joint türleri yanlış",
+      "Executor tek thread'li",
+      "Node'lar farklı ROS_DOMAIN_ID kullanıyor"
+    ],
+    "optionExplanations": [
+      "Doğru: sim zamanı birkaç saniyeden başlarken sistem saati Unix epoch'tan bu yana geçen süredir; aralarında büyük fark vardır.",
+      "QoS uyumsuzluğu mesajın hiç gelmemesine yol açar; dışdeğerleme hatası zaman tutarsızlığına işaret eder.",
+      "Joint türü hatası modelin yanlış hareketine yol açar; zaman hatası üretmez.",
+      "Executor yapısı bu tür sistematik zaman hatalarını açıklamaz.",
+      "Farklı domain'deki node'lar birbirini hiç görmez; dışdeğerleme hatası oluşmaz."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "TF, istenen zamandaki dönüşümü tampondaki örneklerden interpolasyonla bulur. Zaman damgası tampondaki aralığın dışındaysa dışdeğerleme hatası oluşur; simülasyonda tüm node'ların aynı zaman kaynağını kullanması gerekir.",
+    "tags": [
+      "use_sim_time",
+      "/clock",
+      "zaman damgası",
+      "tf"
+    ]
+  },
+  {
+    "id": "tf-017",
+    "category": "tf",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "`map` ile `base_link` arasındaki güncel dönüşümü terminalde sürekli görmek için hangi komut kullanılır?",
+    "options": [
+      "ros2 run tf2_ros tf2_echo map base_link",
+      "ros2 param get /tf map",
+      "ros2 run tf2_tools view_frames",
+      "ros2 topic echo /tf_static",
+      "ros2 node info /tf"
+    ],
+    "optionExplanations": [
+      "Doğru: tf2_echo iki frame arasındaki (zincir boyunca birleştirilmiş) dönüşümü yazdırır.",
+      "/tf bir node değildir; dönüşümler parametre değildir.",
+      "view_frames ağacın diyagramını üretir; sayısal dönüşümü sürekli göstermez.",
+      "/tf_static yalnızca sabit dönüşümleri ham olarak gösterir; zinciri birleştirmez.",
+      "/tf bir topic'tir; node info ile sorgulanmaz."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "tf2_echo, ağaçta aradaki tüm dönüşümleri zincirleyerek iki frame arasındaki öteleme ve dönmeyi gösterir. Dönüşüm bulunamazsa hata mesajı, eksik bağlantıyı teşhis etmeye yardımcı olur.",
+    "tags": [
+      "tf2_echo",
+      "tf",
+      "cli"
+    ]
+  },
+  {
+    "id": "tf-018",
+    "category": "tf",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "TF ağacının tamamını; frame'ler arasındaki ebeveyn-çocuk ilişkileri ve yayın bilgileriyle birlikte bir diyagram (PDF) olarak görmek için hangi araç kullanılır?",
+    "options": [
+      "ros2 node list",
+      "rqt_plot",
+      "ros2 run tf2_ros tf2_echo",
+      "ros2 run tf2_tools view_frames",
+      "ros2 topic hz /tf"
+    ],
+    "optionExplanations": [
+      "node list yalnızca node adlarını listeler.",
+      "rqt_plot sayısal değerleri zamana karşı çizer.",
+      "tf2_echo yalnızca iki frame arasındaki dönüşümü gösterir.",
+      "Doğru: view_frames bir süre TF'i dinleyip ağacın diyagramını dosyaya yazar.",
+      "topic hz yalnızca /tf'in toplam yayın frekansını ölçer."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "view_frames, kopuk ağaçları (örn. map → odom bağlantısının eksik olması) veya beklenmeyen ebeveynleri görmek için kullanışlıdır. RViz'deki TF display'i de ağacı canlı gösterir.",
+    "tags": [
+      "view_frames",
+      "tf ağacı",
+      "cli"
+    ]
+  },
+  {
+    "id": "tf-019",
+    "category": "tf",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "TF ağacıyla ilgili hangileri doğrudur? (Birden fazla doğru var)",
+    "options": [
+      "Her frame'in en fazla bir ebeveyni olabilir",
+      "/tf_static'teki dönüşümler kısa sürede geçersiz olur; periyodik olarak yeniden yayınlanmalıdır",
+      "Bir frame'in birden fazla çocuğu olamaz",
+      "İki frame arasında dönüşüm bulunabilmesi için ikisinin de aynı ağaçta birbirine bağlı olması gerekir",
+      "Ağaçta döngü olamaz"
+    ],
+    "optionExplanations": [
+      "Doğru: tek ebeveyn kuralı, dönüşüm yolunun tek olmasını sağlar.",
+      "Yanlış: statik dönüşümler her zaman geçerlidir ve bir kez yayınlanması yeterlidir.",
+      "Yanlış: örneğin base_link'in LiDAR, kamera ve tekerlek gibi birçok çocuğu olabilir.",
+      "Doğru: kopuk ağaçlar arasında dönüşüm hesaplanamaz.",
+      "Doğru: döngü olsaydı iki frame arasında birden çok çelişkili yol olurdu."
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "TF bir ağaçtır: her frame'in tek ebeveyni, istediği kadar çocuğu olabilir ve döngü yoktur. Kopuk iki alt ağaç arasında dönüşüm sorgulanırsa TF hata verir.",
+    "tags": [
+      "tf ağacı",
+      "tek ebeveyn",
+      "tf_static"
+    ]
+  }
+]

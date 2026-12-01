@@ -1,0 +1,666 @@
+[
+  {
+    "id": "sensors-001",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "RTK-GNSS'in standart GNSS'e göre santimetre seviyesinde doğruluk sağlamasının temel nedeni nedir?",
+    "options": [
+      "Daha fazla uyduya bağlanması",
+      "Konumu bilinen bir referans istasyonundan gelen düzeltme verisini kullanması",
+      "IMU ile birleştirilmesi",
+      "Daha yüksek frekansta ölçüm yapması",
+      "Uydu sinyallerini daha güçlü bir antenle alması"
+    ],
+    "optionExplanations": [
+      "Daha fazla uydu geometriyi iyileştirir ama tek başına santimetre doğruluğu sağlamaz.",
+      "Doğru: referans istasyonu ortak hataları ölçer; alıcı bu düzeltmeyle kendi hatasını giderir.",
+      "IMU füzyonu sinyal kesintilerinde yardımcı olur ama RTK'nın doğruluk kaynağı değildir.",
+      "Ölçüm frekansı doğruluğu değil, güncelleme hızını artırır.",
+      "Anten kalitesi önemlidir ama atmosfer ve uydu kaynaklı hataları gidermez."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "RTK, konumu çok hassas bilinen sabit bir referans istasyonunun ölçtüğü hataları alıcıya düzeltme verisi olarak gönderir; alıcı bu sayede kendi hatasını santimetre seviyesine indirir.",
+    "tags": [
+      "gnss",
+      "rtk"
+    ]
+  },
+  {
+    "id": "sensors-002",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "LiDAR bir yüzeye olan mesafeyi temel olarak nasıl ölçer?",
+    "options": [
+      "Ses dalgasının yankısından",
+      "İki kamera görüntüsü arasındaki farktan (paralaks)",
+      "Yüzeyin manyetik alanını ölçerek",
+      "Yansıyan dalganın frekans kaymasından (Doppler) yalnızca hız hesaplayarak",
+      "Gönderilen lazer darbesinin yansıyıp geri dönme süresinden (uçuş süresi, time of flight)"
+    ],
+    "optionExplanations": [
+      "Ses dalgası ultrasonik sensörlerin yöntemidir.",
+      "Paralaks stereo kameraların yöntemidir.",
+      "Manyetik alan ölçümü manyetometrenin işidir.",
+      "Doppler ile hız ölçümü radarın öne çıkan özelliğidir; LiDAR'ın temel mesafe ölçüm ilkesi değildir.",
+      "Doğru: mesafe ≈ ışık hızı × dönüş süresi / 2."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "LiDAR (Light Detection and Ranging) aktif bir sensördür: kendi lazer ışığını gönderir ve dönüş süresinden mesafe hesaplar. Bu yüzden karanlıkta da çalışır.",
+    "tags": [
+      "lidar",
+      "time of flight"
+    ]
+  },
+  {
+    "id": "sensors-003",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2'de tek düzlemde tarama yapan 2D LiDAR ile çok katmanlı 3D LiDAR verisi için tipik olarak hangi mesaj tipleri kullanılır?",
+    "options": [
+      "2D: sensor_msgs/Image, 3D: sensor_msgs/CameraInfo",
+      "2D: sensor_msgs/LaserScan, 3D: sensor_msgs/PointCloud2",
+      "Her ikisi için de geometry_msgs/Twist",
+      "Her ikisi için de nav_msgs/OccupancyGrid",
+      "2D: sensor_msgs/PointCloud2, 3D: sensor_msgs/LaserScan"
+    ],
+    "optionExplanations": [
+      "Image ve CameraInfo kamera mesajlarıdır.",
+      "Doğru: LaserScan açıya göre mesafe dizisidir; PointCloud2 genel 3B nokta listesidir.",
+      "Twist hız mesajıdır.",
+      "OccupancyGrid bir harita mesajıdır; ham sensör verisi değildir.",
+      "Eşleştirme ters verilmiştir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "LaserScan; başlangıç açısı, açı adımı ve her açı için mesafe içerir. PointCloud2 ise her nokta için x, y, z ve isteğe bağlı yoğunluk (intensity) gibi alanları ikili (binary) olarak taşır.",
+    "tags": [
+      "lidar",
+      "laserscan",
+      "pointcloud2",
+      "2d",
+      "3d"
+    ]
+  },
+  {
+    "id": "sensors-004",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "LiDAR'ın zayıf yönlerinden biri hangisidir?",
+    "options": [
+      "Yalnızca nesnelerin hızını ölçebilir",
+      "Mesafe ölçemez, yalnızca görüntü üretir",
+      "Karanlıkta hiç çalışmaz",
+      "Yoğun yağmur, sis, kar veya tozda performansı düşer; renk/doku bilgisi (örn. trafik ışığının rengi) vermez",
+      "Ölçüm doğruluğu metreler seviyesindedir"
+    ],
+    "optionExplanations": [
+      "Temel ölçümü mesafedir; doğrudan hız ölçümü radarın öne çıkan özelliğidir.",
+      "LiDAR'ın temel çıktısı mesafedir.",
+      "LiDAR kendi ışığını gönderdiği için karanlıkta çalışır.",
+      "Doğru: lazer ışığı su damlaları ve partiküllerden saçılır; LiDAR renk algılamaz.",
+      "LiDAR tipik olarak santimetre mertebesinde mesafe doğruluğu sunar."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "LiDAR'ın güçlü yanları hassas 3B geometri ve ışıktan bağımsızlıktır. Zayıf yanları kötü hava, renk bilgisinin olmaması, maliyet ve çok uzak mesafelerde seyrekleşen noktalardır.",
+    "tags": [
+      "lidar",
+      "güçlü/zayıf yanlar",
+      "sensör füzyonu"
+    ]
+  },
+  {
+    "id": "sensors-005",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Stereo kamerada derinlik nasıl hesaplanır?",
+    "options": [
+      "Yansıyan dalganın Doppler kaymasından",
+      "Aynı noktanın sol ve sağ görüntüdeki yatay konum farkından (disparity): derinlik = odak uzaklığı × taban uzunluğu / disparity",
+      "Işığın gidip gelme süresinden",
+      "Ultrasonik yankıdan",
+      "Tek bir görüntüdeki piksel parlaklığından"
+    ],
+    "optionExplanations": [
+      "Doppler hız ölçümü içindir.",
+      "Doğru: iki kamera arasındaki mesafe (baseline) bilindiğinde üçgenlemeyle derinlik bulunur.",
+      "Bu ToF yöntemidir (LiDAR, ToF kameralar).",
+      "Ultrasonik yöntem ses dalgası kullanır.",
+      "Parlaklık tek başına güvenilir derinlik vermez."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Stereo görüşte iki kamera aynı sahneyi biraz farklı açılardan görür. Eşleşen piksellerin yatay kayması (disparity) yakın nesnelerde büyük, uzak nesnelerde küçüktür; bu fark üçgenlemeyle derinliğe çevrilir.",
+    "tags": [
+      "stereo",
+      "disparity",
+      "paralaks",
+      "kamera"
+    ]
+  },
+  {
+    "id": "sensors-006",
+    "category": "sensors",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Stereo kamerada bir nesne uzaklaştıkça disparity nasıl değişir ve bu durum derinlik doğruluğunu nasıl etkiler?",
+    "options": [
+      "Disparity küçülür ama doğruluk mesafeyle artar",
+      "Disparity küçülür; uzak mesafede küçük bir disparity hatası büyük derinlik hatasına yol açtığı için doğruluk mesafeyle hızla düşer",
+      "Disparity değişmez; doğruluk mesafeden bağımsızdır",
+      "Disparity büyür; doğruluk mesafeyle artar",
+      "Disparity yalnızca taban uzunluğuna bağlıdır; nesne mesafesinden etkilenmez"
+    ],
+    "optionExplanations": [
+      "Küçük disparity değerlerinde ölçüm hassasiyeti azalır; doğruluk düşer.",
+      "Doğru: derinlik disparity ile ters orantılıdır; derinlik hatası yaklaşık mesafenin karesiyle büyür.",
+      "Disparity doğrudan mesafeye bağlıdır.",
+      "Disparity uzaklıkla azalır, artmaz.",
+      "Disparity hem taban uzunluğuna hem de nesne mesafesine bağlıdır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Z = f·B/d ilişkisinde d küçüldükçe 1 piksellik eşleştirme hatası Z'de çok büyük farka yol açar. Taban uzunluğunu (B) artırmak uzak mesafe doğruluğunu iyileştirir ama yakın mesafede eşleştirmeyi zorlaştırır.",
+    "tags": [
+      "stereo",
+      "disparity",
+      "derinlik doğruluğu"
+    ]
+  },
+  {
+    "id": "sensors-007",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "ZED kamera hangi tür bir kameradır ve derinliği nasıl üretir?",
+    "options": [
+      "Termal kameradır; sıcaklık farkından derinlik hesaplar",
+      "Tek objektifli (mono) kameradır; derinlik üretmez",
+      "Stereo kameradır; iki objektif arasındaki görüntü farkından (disparity) derinlik hesaplar",
+      "Döner bir LiDAR'dır",
+      "Yalnızca Doppler radarıyla derinlik ölçer"
+    ],
+    "optionExplanations": [
+      "ZED görünür ışıkta çalışan renkli kameralar kullanır.",
+      "ZED'in iki objektifi vardır ve derinlik üretir.",
+      "Doğru: ZED, sabit taban uzunluklu iki kameradan oluşan pasif bir stereo kameradır.",
+      "ZED lazer tarayıcı değildir.",
+      "ZED derinliği radarla değil, stereo görüntüden hesaplar."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ZED gibi stereo kameralar renkli görüntü ile birlikte derinlik haritası ve nokta bulutu üretir. Pasif olduklarından dokusuz yüzeylerde ve düşük ışıkta derinlik kalitesi düşebilir.",
+    "tags": [
+      "zed",
+      "stereo",
+      "kamera",
+      "disparity"
+    ]
+  },
+  {
+    "id": "sensors-008",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "RGB-D kamerayı sıradan bir mono (tek) kameradan ayıran temel özellik nedir?",
+    "options": [
+      "Ses kaydetmesi",
+      "Yalnızca nesnelerin hızını ölçmesi",
+      "GNSS konumu vermesi",
+      "Yalnızca siyah-beyaz görüntü vermesi",
+      "Renkli görüntüye ek olarak her piksel için derinlik (mesafe) bilgisi vermesi"
+    ],
+    "optionExplanations": [
+      "Ses kaydı kameranın işlevi değildir.",
+      "Hız ölçümü radarın güçlü yanıdır.",
+      "Kameralar konum ölçmez.",
+      "RGB-D renkli görüntü verir.",
+      "Doğru: D (depth) kanalı piksel başına mesafe taşır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Mono kamera tek bir görüntü verir ve doğrudan ölçek/derinlik bilgisi içermez. Stereo kameralar iki görüntüden, RGB-D kameralar ise stereo, yapılandırılmış ışık veya ToF yöntemleriyle derinlik üretir.",
+    "tags": [
+      "rgb-d",
+      "mono",
+      "kamera"
+    ]
+  },
+  {
+    "id": "sensors-009",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "sensor_msgs/msg/CameraInfo mesajı ne tür bilgi taşır?",
+    "options": [
+      "Görüntünün piksel verisini",
+      "Kameranın harita üzerindeki konumunu",
+      "Tespit edilen nesnelerin listesini",
+      "Yalnızca kameranın kare hızını (FPS)",
+      "Kamera kalibrasyonunu: içsel matris (K), bozulma katsayıları, projeksiyon matrisi ve görüntü boyutu"
+    ],
+    "optionExplanations": [
+      "Piksel verisi sensor_msgs/Image mesajındadır.",
+      "Kameranın konumu TF ile ifade edilir.",
+      "Nesne tespitleri ayrı mesajlarla (örn. vision_msgs) yayınlanır.",
+      "Kare hızı CameraInfo'nun bir alanı değildir.",
+      "Doğru: görüntüyü düzeltmek ve 3B noktaları piksele yansıtmak için gerekli parametreleri içerir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Image ve CameraInfo genellikle aynı zaman damgasıyla birlikte yayınlanır. image_proc gibi araçlar CameraInfo'yu kullanarak görüntüdeki lens bozulmasını giderir.",
+    "tags": [
+      "camerainfo",
+      "image",
+      "kamera",
+      "intrinsic"
+    ]
+  },
+  {
+    "id": "sensors-010",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Radarı kamera ve LiDAR'dan ayıran en belirgin güçlü yönler hangisidir?",
+    "options": [
+      "Trafik levhalarındaki yazıları okuması",
+      "Mutlak küresel konum (enlem-boylam) vermesi",
+      "Çok yüksek çözünürlükle nesne şeklini ayrıntılı çıkarması",
+      "Trafik ışıklarının rengini algılaması",
+      "Doppler etkisiyle nesnelerin göreli (radyal) hızını doğrudan ölçebilmesi ve yağmur, sis gibi kötü havada dayanıklı olması"
+    ],
+    "optionExplanations": [
+      "Yazı okuma kamera tabanlı algılamanın işidir.",
+      "Mutlak konum GNSS'in işidir.",
+      "Radarın açısal çözünürlüğü genellikle LiDAR ve kameradan düşüktür.",
+      "Renk algılama kameraya özgüdür.",
+      "Doğru: radyo dalgaları kötü havadan az etkilenir ve frekans kayması hızı verir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Radar mesafe ve özellikle hız ölçümünde güçlüdür; adaptif hız sabitleyici (ACC) gibi sistemlerde yaygındır. Düşük çözünürlüğü nedeniyle sınıflandırmada kamera ile birlikte kullanılır.",
+    "tags": [
+      "radar",
+      "doppler",
+      "kötü hava"
+    ]
+  },
+  {
+    "id": "sensors-011",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Tipik bir 9 eksenli IMU hangi sensörleri içerir?",
+    "options": [
+      "Tekerlek enkoderi ve ultrasonik sensör",
+      "GNSS alıcısı ve LiDAR",
+      "Barometre ve termal kamera",
+      "İvmeölçer, jiroskop ve manyetometre",
+      "Kamera ve radar"
+    ],
+    "optionExplanations": [
+      "Bunlar araç üzerindeki ayrı sensörlerdir.",
+      "Bunlar IMU dışındaki ayrı sensörlerdir.",
+      "Bazı modüller barometre içerse de 9 eksenli IMU'nun tanımı ivmeölçer, jiroskop ve manyetometredir.",
+      "Doğru: her biri 3 eksende ölçüm yapar (3 × 3 = 9 eksen).",
+      "Bunlar algılama sensörleridir; IMU'nun parçası değildir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "İvmeölçer doğrusal ivmeyi (yerçekimi dahil), jiroskop açısal hızı, manyetometre ise manyetik alanı (pusula yönü) ölçer. 6 eksenli IMU'larda manyetometre bulunmaz.",
+    "tags": [
+      "imu",
+      "ivmeölçer",
+      "jiroskop",
+      "manyetometre"
+    ]
+  },
+  {
+    "id": "sensors-012",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Durmakta olan aracın IMU'sundaki jiroskop verisini integre ederek yön (yaw) açısı hesaplıyorsun; araç hiç dönmediği hâlde açı zamanla yavaşça değişiyor. En olası neden nedir?",
+    "options": [
+      "IMU'nun GNSS sinyalini kaybetmesi",
+      "Jiroskop açıyı doğrudan ölçtüğü için integral almak gereksizdir",
+      "Mesajın QoS ayarının Best Effort olması",
+      "Jiroskoptaki küçük sabit sapma (bias) integral alındıkça birikerek kaymaya (drift) yol açar",
+      "LiDAR'ın jiroskopu etkilemesi"
+    ],
+    "optionExplanations": [
+      "IMU GNSS'e bağımlı değildir.",
+      "Jiroskop açısal hız ölçer; açı için integral gerekir.",
+      "Birkaç mesajın düşmesi sürekli ve düzenli bir kaymayı açıklamaz.",
+      "Doğru: sıfır olması gereken ölçümdeki küçük sapma, her adımda toplanarak açı hatasına dönüşür.",
+      "LiDAR jiroskop ölçümünü etkilemez."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "IMU hataları arasında bias, gürültü ve ölçek hatası bulunur. Bias kalibrasyonla azaltılabilir; kalan kayma ise manyetometre, GNSS veya görsel/LiDAR odometrisi gibi başka kaynaklarla füzyon yapılarak sınırlandırılır.",
+    "tags": [
+      "imu",
+      "bias",
+      "drift",
+      "jiroskop"
+    ]
+  },
+  {
+    "id": "sensors-013",
+    "category": "sensors",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "sensor_msgs/msg/Imu mesajı hangi alanları içerir? (Birden fazla doğru var)",
+    "options": [
+      "position (konum)",
+      "orientation (quaternion olarak yönelim)",
+      "linear_acceleration (doğrusal ivme)",
+      "magnetic_field (manyetik alan)",
+      "angular_velocity (açısal hız)"
+    ],
+    "optionExplanations": [
+      "Yanlış: IMU konum ölçmez; Imu mesajında konum alanı yoktur.",
+      "Doğru: yönelim ve kovaryansı mesajda bulunur (sağlanamıyorsa kovaryans ile bildirilir).",
+      "Doğru: ivmeölçer ölçümü bu alandadır.",
+      "Yanlış: manyetometre verisi ayrı bir mesajla (sensor_msgs/MagneticField) yayınlanır.",
+      "Doğru: jiroskop ölçümü bu alandadır."
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Imu mesajı yönelim, açısal hız ve doğrusal ivmeyi kovaryans matrisleriyle birlikte taşır. Konum IMU'dan doğrudan elde edilemez; ivmenin iki kez integrali hızla büyüyen hata üretir.",
+    "tags": [
+      "imu",
+      "sensor_msgs/imu"
+    ]
+  },
+  {
+    "id": "sensors-014",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "GPS ile GNSS arasındaki fark nedir?",
+    "options": [
+      "GPS ve GNSS aynı sistemin iki farklı adıdır",
+      "GNSS yalnızca Avrupa'nın sistemidir",
+      "GNSS tüm küresel uydu navigasyon sistemlerinin genel adıdır; GPS ise bunlardan biri olan ABD sistemidir",
+      "GNSS yalnızca iç mekânda çalışır",
+      "GPS uydu kullanmaz, GNSS kullanır"
+    ],
+    "optionExplanations": [
+      "GPS, GNSS'in bir alt kümesidir; eş anlamlı değildir.",
+      "Avrupa'nın sistemi Galileo'dur.",
+      "Doğru: GPS (ABD), GLONASS (Rusya), Galileo (AB) ve BeiDou (Çin) birer GNSS'tir.",
+      "GNSS uydu görüşü gerektirir; iç mekânda genellikle çalışmaz.",
+      "GPS de bir uydu navigasyon sistemidir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Çok sistemli (multi-constellation) alıcılar birden çok GNSS'in uydularını kullanarak görünür uydu sayısını artırır; bu da özellikle şehirlerde doğruluğu ve kullanılabilirliği iyileştirir.",
+    "tags": [
+      "gnss",
+      "gps",
+      "glonass",
+      "galileo",
+      "beidou"
+    ]
+  },
+  {
+    "id": "sensors-015",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir GNSS alıcısının 3B konumunu ve kendi saat hatasını çözebilmesi için en az kaç uydudan sinyal alması gerekir?",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4",
+      "8"
+    ],
+    "optionExplanations": [
+      "İki ölçüm dört bilinmeyeni çözmeye yetmez.",
+      "Üç uydu, saat hatası bilinmeseydi yeterli olurdu; alıcı saati de bilinmediği için dördüncüsü gerekir.",
+      "Tek uydu yalnızca bir mesafe ölçümü verir.",
+      "Doğru: dört bilinmeyen (x, y, z ve alıcı saat hatası) için en az dört ölçüm gerekir.",
+      "Daha fazla uydu doğruluğu artırır ama alt sınır dörttür."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Alıcı her uyduya olan mesafeyi sinyal gecikmesinden hesaplar. Alıcının ucuz saati uydulardaki atom saatleri kadar hassas olmadığından saat hatası da dördüncü bilinmeyen olarak çözülür.",
+    "tags": [
+      "gnss",
+      "uydu sayısı"
+    ]
+  },
+  {
+    "id": "sensors-016",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Şehirde yüksek binalar arasında GNSS konum hatası belirgin şekilde artıyor ve tünelde konum tamamen kayboluyor. Bunların en olası nedenleri nedir?",
+    "options": [
+      "Binaların uyduların saatlerini değiştirmesi",
+      "GNSS'in yalnızca gece çalışması",
+      "Binalarda sinyallerin yansıyarak alıcıya gecikmeli ulaşması (çoklu yol, multipath) ve tünelde uydu görüş hattının tamamen kesilmesi",
+      "Tünelde manyetik alanın GNSS'i bozması",
+      "Aracın hızının GNSS'i devre dışı bırakması"
+    ],
+    "optionExplanations": [
+      "Uydu saatleri yerdeki binalardan etkilenmez.",
+      "GNSS gece ve gündüz çalışır.",
+      "Doğru: yansıyan sinyal daha uzun yol katettiği için mesafe ölçümü bozulur; tünelde ise sinyal hiç ulaşmaz.",
+      "Sorun manyetik alan değil, uydu sinyalinin ulaşamamasıdır.",
+      "Normal araç hızları GNSS'i devre dışı bırakmaz."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "GNSS mutlak konum verir ama görüş hattına bağımlıdır. Bu yüzden şehir kanyonları ve tüneller için GNSS, IMU ve tekerlek odometrisiyle birleştirilerek kesintilerde konum tahmini sürdürülür.",
+    "tags": [
+      "gnss",
+      "multipath",
+      "çoklu yol",
+      "tünel"
+    ]
+  },
+  {
+    "id": "sensors-017",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "GNSS alıcısının ROS 2'de enlem, boylam, yükseklik ve konum kovaryansını yayınladığı standart mesaj tipi hangisidir?",
+    "options": [
+      "nav_msgs/msg/Odometry",
+      "sensor_msgs/msg/Imu",
+      "geometry_msgs/msg/PoseStamped",
+      "std_msgs/msg/Float64MultiArray",
+      "sensor_msgs/msg/NavSatFix"
+    ],
+    "optionExplanations": [
+      "Odometry yerel bir frame'deki konum ve hızı taşır; enlem-boylam değil.",
+      "Imu yönelim ve ivme mesajıdır.",
+      "PoseStamped kartezyen konum taşır; GNSS'in coğrafi koordinatlarını ve fix durumunu taşımaz.",
+      "Genel sayı dizisi anlam ve birim bilgisi taşımaz; standart değildir.",
+      "Doğru: NavSatFix enlem, boylam, yükseklik, kovaryans ve fix durumunu taşır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "NavSatFix coğrafi koordinat verir; lokalizasyonda kullanmak için genellikle yerel kartezyen bir frame'e dönüştürülür (örn. robot_localization paketindeki navsat_transform_node ile).",
+    "tags": [
+      "gnss",
+      "navsatfix"
+    ]
+  },
+  {
+    "id": "sensors-018",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Tekerlek enkoderi neyi ölçer?",
+    "options": [
+      "Aracın enlem-boylam konumunu",
+      "Engellere olan mesafeyi",
+      "Tekerleğin dönüşünü (tick/açı); bundan tekerlek hızı ve kat edilen mesafe hesaplanır",
+      "Motor sıcaklığını",
+      "Yolun eğimini"
+    ],
+    "optionExplanations": [
+      "Mutlak konum GNSS ile ölçülür.",
+      "Engel mesafesi LiDAR, radar veya ultrasonik ile ölçülür.",
+      "Doğru: tick sayısı tekerlek çevresiyle çarpılarak mesafe bulunur.",
+      "Sıcaklık ayrı sensörlerle ölçülür.",
+      "Eğim IMU'dan tahmin edilir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Enkoderler tekerlek odometrisinin temelidir. Patinaj, tekerlek çapındaki değişim ve kayma, enkoder tabanlı mesafe hesabında hataya yol açar.",
+    "tags": [
+      "tekerlek enkoderi",
+      "odometri"
+    ]
+  },
+  {
+    "id": "sensors-019",
+    "category": "sensors",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Ultrasonik sensörlerin araçlardaki tipik kullanım alanı hangisidir?",
+    "options": [
+      "Park etme gibi düşük hızlı manevralarda kısa menzilli (birkaç metre) engel algılama",
+      "Yüksek çözünürlüklü 3B harita oluşturma",
+      "Trafik ışıklarının rengini tanıma",
+      "Otoyolda 200 m ilerideki araçları algılama",
+      "Aracın küresel konumunu belirleme"
+    ],
+    "optionExplanations": [
+      "Doğru: ses dalgasının yankısıyla kısa mesafeyi ucuz ve güvenilir şekilde ölçer.",
+      "Çözünürlükleri haritalama için yetersizdir; LiDAR kullanılır.",
+      "Renk algılama kameranın işidir.",
+      "Menzilleri birkaç metreyle sınırlıdır; uzak mesafe için radar kullanılır.",
+      "Küresel konum GNSS ile belirlenir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Ultrasonik sensörler ucuz ve basittir; geniş huzme açıları ve kısa menzilleri nedeniyle yakın mesafe uyarıları ve park asistanlarında kullanılır.",
+    "tags": [
+      "ultrasonik sensör"
+    ]
+  },
+  {
+    "id": "sensors-020",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Kamera ile LiDAR verisini birleştirmek için yapılan dışsal (extrinsic) kalibrasyon neyi belirler?",
+    "options": [
+      "Kameranın odak uzaklığını ve lens bozulmasını",
+      "LiDAR'ın dönme frekansını",
+      "Kameranın renk dengesini",
+      "Görüntünün çözünürlüğünü",
+      "İki sensör arasındaki göreli konum ve yönelimi (aralarındaki dönüşümü)"
+    ],
+    "optionExplanations": [
+      "Bunlar içsel (intrinsic) kalibrasyonun konusudur.",
+      "Dönme frekansı sensör ayarıdır.",
+      "Renk dengesi kalibrasyon değil, görüntü ayarıdır.",
+      "Çözünürlük sensörün özelliğidir.",
+      "Doğru: LiDAR noktalarını kamera görüntüsüne yansıtmak için bu dönüşüm gerekir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "İçsel (intrinsic) kalibrasyon sensörün kendi parametrelerini (kamerada odak uzaklığı, optik merkez, bozulma), dışsal (extrinsic) kalibrasyon ise sensörün başka bir sensöre veya araç gövdesine göre konumunu belirler. Dışsal sonuç genellikle TF'e statik dönüşüm olarak yayınlanır.",
+    "tags": [
+      "kalibrasyon",
+      "extrinsic",
+      "intrinsic"
+    ]
+  },
+  {
+    "id": "sensors-021",
+    "category": "sensors",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Hızla giden bir araçta LiDAR ve kamera verileri, aralarında 50 ms fark olan iki ayrı saatle zaman damgalanıyor. LiDAR–kamera füzyonunda ne olur ve nasıl çözülür?",
+    "options": [
+      "TF dönüşümleri bu farkı otomatik olarak giderdiği için sorun oluşmaz",
+      "QoS'i Reliable yapmak sorunu çözer",
+      "Kamera çözünürlüğünü düşürmek sorunu çözer",
+      "Yalnızca bant genişliği artar; doğruluk etkilenmez",
+      "Araç 50 ms'de yer değiştirdiği için (örn. 20 m/s'de 1 m) noktalar görüntüye kaymış yansır; saatler PTP gibi bir protokolle senkronize edilir veya sensörler donanımsal tetiklenir"
+    ],
+    "optionExplanations": [
+      "TF ancak zaman damgaları doğruysa doğru dönüşümü bulur; hatalı damgayı düzeltemez.",
+      "QoS mesaj iletimiyle ilgilidir; zaman damgası hatasını düzeltmez.",
+      "Çözünürlüğün zaman senkronizasyonuyla ilgisi yoktur.",
+      "Asıl etki geometrik hizalama hatasıdır.",
+      "Doğru: zaman hatası hızla çarpılarak konum hatasına dönüşür; ortak zaman tabanı gerekir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Sensör füzyonunda ölçümlerin aynı zaman tabanında damgalanması kritiktir. PTP (Precision Time Protocol) ağ üzerinden saatleri mikrosaniye düzeyinde eşitler; donanım tetikleme ise ölçümlerin aynı anda alınmasını sağlar.",
+    "tags": [
+      "zaman senkronizasyonu",
+      "ptp",
+      "kalibrasyon",
+      "sensör füzyonu"
+    ]
+  },
+  {
+    "id": "sensors-022",
+    "category": "sensors",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Otonom araçlarda tek bir sensör yerine birden çok farklı sensör kullanılmasının temel nedeni nedir?",
+    "options": [
+      "Kalibrasyon ihtiyacı ortadan kalkar",
+      "ROS 2 en az üç sensör olmadan çalışmaz",
+      "Toplam maliyet azalır",
+      "İşlem yükü azalır",
+      "Her sensörün zayıf yönünü diğerlerinin güçlü yönü tamamlar ve yedeklilik sağlanır"
+    ],
+    "optionExplanations": [
+      "Aksine, sensörler arası kalibrasyon gerekir.",
+      "ROS 2'nin böyle bir gereksinimi yoktur.",
+      "Birden çok sensör maliyeti genellikle artırır.",
+      "Daha fazla veri daha fazla işlem gerektirir.",
+      "Doğru: kamera renk/doku, LiDAR hassas geometri, radar hız ve kötü hava, GNSS mutlak konum, IMU yüksek frekanslı hareket bilgisi sağlar."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Hiçbir sensör tüm koşullarda yeterli değildir: kamera karanlıkta ve karşı ışıkta, LiDAR siste, GNSS tünelde zorlanır. Farklı fiziksel ilkelere dayanan sensörlerin birleştirilmesi (sensör füzyonu) sistemi daha doğru ve güvenilir yapar.",
+    "tags": [
+      "sensör füzyonu",
+      "yedeklilik"
+    ]
+  }
+]

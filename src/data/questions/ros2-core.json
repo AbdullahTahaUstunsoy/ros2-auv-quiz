@@ -1,0 +1,790 @@
+[
+  {
+    "id": "ros2-core-001",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir LiDAR node'unun taramaları sürekli yayınladığı ve birden fazla node'un aynı anda dinleyebildiği iletişim kanalına ROS 2'de ne denir?",
+    "options": [
+      "Topic",
+      "Service",
+      "Action",
+      "Parameter",
+      "Timer"
+    ],
+    "optionExplanations": [
+      "Doğru: topic, yayıncı (publisher) ve abonelerin (subscriber) birbirini tanımadan veri paylaştığı publish/subscribe kanalıdır.",
+      "Service tek seferlik istek-cevap (request/response) içindir; sürekli veri akışı için değildir.",
+      "Action uzun süren, geri bildirimli ve iptal edilebilir görevler içindir.",
+      "Parametre, bir node'un yapılandırma değeridir (örn. maksimum hız); veri akışı taşımaz.",
+      "Timer, bir node içinde belirli aralıklarla callback çalıştırır; node'lar arası iletişim kanalı değildir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Topic, yayıncı ile abonelerin birbirini tanımadan veri paylaştığı publish/subscribe kanalıdır. Sürekli akan sensör verisi için kullanılır.",
+    "tags": [
+      "topic",
+      "publisher",
+      "subscriber"
+    ]
+  },
+  {
+    "id": "ros2-core-002",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2'de node'ların birbirini bulabilmesi nasıl gerçekleşir?",
+    "options": [
+      "Önce roscore (ROS master) başlatılmalı; node'lar ona kaydolur",
+      "DDS'in dağıtık keşif (discovery) mekanizmasıyla node'lar birbirini kendiliğinden bulur",
+      "Her node'un IP adresi elle bir yapılandırma dosyasına yazılmalıdır",
+      "Node'lar yalnızca aynı launch dosyasıyla başlatılırsa birbirini bulur",
+      "Arka planda ros2 daemon çalışmıyorsa node'lar haberleşemez"
+    ],
+    "optionExplanations": [
+      "Bu ROS 1 davranışıdır; ROS 2'de merkezi bir master yoktur.",
+      "Doğru: DDS katılımcıları ağda birbirini otomatik keşfeder; merkezi bir kayıt servisi gerekmez.",
+      "Varsayılan keşifte adres yazmaya gerek yoktur; keşif kendiliğinden yapılır.",
+      "Launch yalnızca node'ları başlatma aracıdır; ayrı terminallerde başlatılan node'lar da birbirini bulur.",
+      "ros2 daemon yalnızca CLI araçlarının keşif bilgisini hızlandıran bir önbellektir; node'ların iletişimi ona bağlı değildir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "ROS master, ROS 1'in merkezi kayıt servisidir. ROS 2'de merkezi bir master yoktur; node'lar DDS'in dağıtık keşif (discovery) mekanizmasıyla birbirini kendiliğinden bulur.",
+    "tags": [
+      "ros master",
+      "dds",
+      "ros1-vs-ros2",
+      "discovery"
+    ]
+  },
+  {
+    "id": "ros2-core-003",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Robotu 50 m ileriye götüren bir görev uzun sürüyor; ilerlemenin bildirilmesi ve görevin iptal edilebilmesi gerekiyor. ROS 2'de hangi iletişim yöntemi en uygundur?",
+    "options": [
+      "Topic",
+      "Service",
+      "Action",
+      "Parameter",
+      "Timer"
+    ],
+    "optionExplanations": [
+      "Topic sürekli veri akışı içindir; hedef, sonuç ve iptal kavramları yoktur.",
+      "Service tek seferlik istek-cevaptır; ara geri bildirim ve iptal sunmaz.",
+      "Doğru: action hedef (goal), geri bildirim (feedback), sonuç (result) ve iptal (cancel) sağlar.",
+      "Parametre yapılandırma değeridir; görev yürütmez.",
+      "Timer bir node içinde periyodik callback çalıştırır; node'lar arası görev arayüzü değildir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Action, uzun süren görevler için tasarlanmıştır: hedef (goal) gönderilir, süreç boyunca geri bildirim (feedback) alınır, sonunda sonuç (result) döner ve görev iptal edilebilir. Service tek seferlik istek-cevap içindir.",
+    "tags": [
+      "action",
+      "service",
+      "iletişim"
+    ]
+  },
+  {
+    "id": "ros2-core-004",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir node'dan, odometri sayaçlarını sıfırlamasını isteyip işlemin başarılı olup olmadığını tek seferlik bir cevapla öğrenmek istiyorsun. İşlem anında bitiyor; ilerleme bilgisi veya iptal gerekmiyor. Hangisi en uygundur?",
+    "options": [
+      "Service",
+      "Topic",
+      "Parameter",
+      "/rosout",
+      "Action"
+    ],
+    "optionExplanations": [
+      "Doğru: service, kısa süren istek-cevap (request/response) etkileşimi içindir.",
+      "Topic'te cevap kavramı yoktur; isteğin işlenip işlenmediğini öğrenemezsin.",
+      "Parametre değiştirmek bir komut çalıştırıp sonuç döndürmek için tasarlanmamıştır.",
+      "/rosout log mesajlarının toplandığı topic'tir; komut göndermek için kullanılmaz.",
+      "Action da çalışır ama geri bildirim ve iptal gerekmeyen anlık bir işlem için gereksiz karmaşıklıktır."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Service, istemcinin bir istek gönderip sunucudan tek bir cevap beklediği etkileşimdir. Kısa süren komutlar (sıfırlama, mod değiştirme, sorgu) için uygundur; uzun ve iptal edilebilir görevlerde action tercih edilir.",
+    "tags": [
+      "service",
+      "action",
+      "iletişim"
+    ]
+  },
+  {
+    "id": "ros2-core-005",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Aynı /cmd_vel topic'ine hem joystick node'u hem otonom kontrolcü yayın yapıyor. Hangisi doğrudur?",
+    "options": [
+      "Mesajlar otomatik olarak birleştirilir (ortalaması alınır) ve tek mesaj olarak iletilir",
+      "Abone yalnızca ilk bağlandığı yayıncıdan mesaj alır",
+      "ROS 2 bir topic'e yalnızca tek yayıncıya izin verir; ikinci node hata alır",
+      "İki yayıncı da yayın yapabilir; abone iki kaynaktan gelen mesajları da alır, hangisinin geçerli olacağına ROS karar vermez",
+      "Son başlayan node, önceki yayıncıyı otomatik olarak susturur"
+    ],
+    "optionExplanations": [
+      "ROS mesaj içeriğine karışmaz; mesajlar ayrı ayrı iletilir.",
+      "Abone, uyumlu QoS'e sahip tüm yayıncılardan mesaj alır.",
+      "Bir topic'te birden çok yayıncı ve abone olabilir; bu bir hata değildir.",
+      "Doğru: abone her iki yayıncının mesajlarını alır; çakışan komutlar için twist_mux gibi bir öncelik çoklayıcısı kullanılır.",
+      "ROS 2'de böyle bir önceliklendirme mekanizması yoktur."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Bir topic'te çok sayıda yayıncı ve abone olabilir. İki kaynaktan gelen çelişkili hız komutları araçta kararsız davranışa yol açar; bu yüzden pratikte twist_mux gibi öncelik tabanlı bir seçici kullanılır.",
+    "tags": [
+      "topic",
+      "publisher",
+      "subscriber",
+      "cmd_vel"
+    ]
+  },
+  {
+    "id": "ros2-core-006",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir service'in istek (request) ve cevap (response) alanlarını tanımlayan arayüz (interface) dosyasının uzantısı nedir?",
+    "options": [
+      ".action",
+      ".msg",
+      ".yaml",
+      ".urdf",
+      ".srv"
+    ],
+    "optionExplanations": [
+      ".action dosyası hedef, sonuç ve geri bildirim olmak üzere üç bölüm içerir.",
+      ".msg dosyası topic'lerde kullanılan tek parçalı mesaj yapısını tanımlar.",
+      ".yaml dosyaları genellikle parametre ve yapılandırma için kullanılır.",
+      ".urdf dosyası robotun link/joint modelini tanımlar.",
+      "Doğru: .srv dosyasında istek ve cevap alanları `---` satırıyla ayrılır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "ROS 2 arayüzleri üç türdür: .msg (mesaj), .srv (istek---cevap) ve .action (hedef---sonuç---geri bildirim). Bu dosyalardan derleme sırasında C++ ve Python kodu üretilir.",
+    "tags": [
+      "interface",
+      "msg",
+      "srv",
+      "action"
+    ]
+  },
+  {
+    "id": "ros2-core-007",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Bir 2D LiDAR taramasını yayınlamak için kullanılan standart LaserScan mesaj tipi hangi pakette tanımlıdır?",
+    "options": [
+      "sensor_msgs",
+      "geometry_msgs",
+      "nav_msgs",
+      "tf2_msgs",
+      "std_msgs"
+    ],
+    "optionExplanations": [
+      "Doğru: sensor_msgs; LaserScan, PointCloud2, Image, Imu, NavSatFix gibi sensör mesajlarını içerir.",
+      "geometry_msgs; Twist, Pose, Point gibi geometrik tipleri içerir.",
+      "nav_msgs; Odometry, OccupancyGrid ve Path gibi navigasyon mesajlarını içerir.",
+      "tf2_msgs, /tf topic'inde kullanılan TFMessage tipini içerir.",
+      "std_msgs, String ve Header gibi temel tipleri içerir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Standart mesaj paketleri sorumluluk alanlarına göre ayrılmıştır. Sensör verileri sensor_msgs, hız/konum gibi geometrik büyüklükler geometry_msgs, odometri/harita/yol ise nav_msgs içindedir.",
+    "tags": [
+      "sensor_msgs",
+      "interface",
+      "laserscan"
+    ]
+  },
+  {
+    "id": "ros2-core-008",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "multiple",
+    "prompt": "Aşağıdaki mesaj tipi–paket eşleştirmelerinden hangileri doğrudur? (Birden fazla doğru var)",
+    "options": [
+      "geometry_msgs/msg/Twist — doğrusal ve açısal hız komutu",
+      "sensor_msgs/msg/Imu — ivme ve açısal hız ölçümleri",
+      "nav_msgs/msg/Odometry — konum ve hız tahmini",
+      "std_msgs/msg/LaserScan — LiDAR taraması",
+      "nav_msgs/msg/PointCloud2 — nokta bulutu"
+    ],
+    "optionExplanations": [
+      "Doğru: Twist, linear ve angular hız vektörlerini taşır; /cmd_vel'de kullanılır.",
+      "Doğru: Imu; yönelim, açısal hız ve doğrusal ivme içerir.",
+      "Doğru: Odometry, pose ve twist alanlarını kovaryanslarıyla birlikte taşır.",
+      "Yanlış: LaserScan, sensor_msgs paketindedir.",
+      "Yanlış: PointCloud2, sensor_msgs paketindedir."
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Twist geometry_msgs, Odometry nav_msgs, LaserScan/PointCloud2/Imu ise sensor_msgs paketindedir. Doğru paketi bilmek hem kodda import hem de ros2 interface show kullanımı için gereklidir.",
+    "tags": [
+      "geometry_msgs",
+      "nav_msgs",
+      "sensor_msgs",
+      "std_msgs",
+      "interface"
+    ]
+  },
+  {
+    "id": "ros2-core-009",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "sensor_msgs/msg/Imu mesajının hangi alanlardan oluştuğunu terminalde görmek için hangi komut kullanılır?",
+    "options": [
+      "ros2 param list",
+      "ros2 topic info /imu",
+      "ros2 node info /imu_node",
+      "ros2 topic echo /imu",
+      "ros2 interface show sensor_msgs/msg/Imu"
+    ],
+    "optionExplanations": [
+      "param list, node parametrelerini listeler.",
+      "topic info, topic'in tipini ve yayıncı/abone sayısını gösterir; alanları göstermez.",
+      "node info, bir node'un yayınladığı/abone olduğu topic'leri ve servislerini listeler.",
+      "echo, o anda yayınlanan mesajların içeriğini gösterir; tanımı değil, canlı veriyi gösterir.",
+      "Doğru: interface show, bir .msg/.srv/.action tanımının alanlarını ve tiplerini yazdırır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "`ros2 interface show <paket>/msg/<Tip>` komutu mesaj tanımını alan adları ve tipleriyle gösterir. `ros2 interface list` ise sistemde kurulu tüm arayüzleri listeler.",
+    "tags": [
+      "ros2 interface show",
+      "interface",
+      "cli"
+    ]
+  },
+  {
+    "id": "ros2-core-010",
+    "category": "ros2-core",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Bir node, `max_speed` değerini launch'ta verilen YAML parametre dosyasından almalı; ancak kodda bu parametre için `declare_parameter` çağrılmamış. Varsayılan node ayarlarıyla ne olur?",
+    "options": [
+      "Değer /rosout topic'i üzerinden node'a iletilir",
+      "YAML'daki değer otomatik olarak tanımlanır ve sorunsuz kullanılır",
+      "Launch dosyası derleme hatası verir ve hiçbir node başlamaz",
+      "Parametre tanımlanmadığı için değer node'a alınmaz; okunmaya çalışılınca tanımlanmamış parametre hatası oluşur",
+      "Parametre sessizce 0 değeriyle okunur"
+    ],
+    "optionExplanations": [
+      "/rosout log mesajları içindir; parametre taşımaz.",
+      "Bu ancak `automatically_declare_parameters_from_overrides` gibi bir seçenek açıkça etkinleştirilirse olur; varsayılan değildir.",
+      "Launch dosyaları derlenmez; ayrıca diğer node'lar bundan etkilenmez.",
+      "Doğru: ROS 2'de parametreler önce declare_parameter ile tanımlanmalıdır; tanımlanmamış parametreye erişim hata verir.",
+      "ROS 2 tanımlanmamış bir parametre için varsayılan sayı üretmez."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "ROS 2'de parametreler node'a aittir ve önce adı, tipi ve varsayılan değeriyle declare_parameter ile tanımlanır. Böylece yanlış yazılmış parametre adları ve tip hataları erken fark edilir; YAML dosyası yalnızca tanımlı parametrelerin değerini değiştirir.",
+    "tags": [
+      "parametre",
+      "declare_parameter",
+      "yaml"
+    ]
+  },
+  {
+    "id": "ros2-core-011",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Çalışmakta olan /controller node'unun `kp` parametresini, node'u yeniden başlatmadan değiştirmek için hangi komut kullanılır?",
+    "options": [
+      "ros2 node info /controller",
+      "ros2 param get /controller kp",
+      "ros2 param set /controller kp 1.5",
+      "colcon build --packages-select controller",
+      "ros2 topic pub /controller/kp std_msgs/msg/Float64 \"{data: 1.5}\""
+    ],
+    "optionExplanations": [
+      "node info node'un topic ve servislerini listeler; parametre değiştirmez.",
+      "param get yalnızca mevcut değeri okur.",
+      "Doğru: param set, çalışan node'un parametresini anında değiştirir (node değişikliği kabul ediyorsa).",
+      "Derleme parametre değerini değiştirmez ve çalışan node'u etkilemez.",
+      "Parametreler topic üzerinden değiştirilmez; böyle bir topic'i dinleyen yoksa hiçbir şey olmaz."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "`ros2 param get/set/list/dump` komutları çalışan node'ların parametreleriyle çalışır. Başlangıçta değer vermek için ise `--ros-args -p kp:=1.5` veya YAML parametre dosyası kullanılır.",
+    "tags": [
+      "parametre",
+      "ros2 param",
+      "cli"
+    ]
+  },
+  {
+    "id": "ros2-core-012",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Sensör sürücüsü, lokalizasyon ve kontrolcü node'larını parametreleriyle birlikte tek komutla başlatmanın standart yolu nedir?",
+    "options": [
+      "Bir launch dosyası yazıp `ros2 launch` ile çalıştırmak",
+      "`ros2 bag play` ile kaydı oynatmak",
+      "`ros2 node list` komutunu çalıştırmak",
+      "Her node için ayrı terminalde `ros2 run` çalıştırmak",
+      "`colcon build` komutunu çalıştırmak"
+    ],
+    "optionExplanations": [
+      "Doğru: launch dosyası birden çok node'u parametre, remapping ve argümanlarla birlikte başlatır.",
+      "bag play kaydedilmiş mesajları yeniden yayınlar; node başlatmaz.",
+      "node list yalnızca çalışan node'ları listeler.",
+      "Çalışır ama tek komut değildir; büyük sistemlerde yönetilemez hâle gelir.",
+      "colcon build paketleri derler; node başlatmaz."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Launch dosyaları (Python, XML veya YAML) birden çok node'u tek komutla, parametre dosyaları ve topic remapping'leriyle başlatır. `ros2 run` ise tek bir çalıştırılabilir dosyayı başlatır.",
+    "tags": [
+      "launch",
+      "ros2 launch",
+      "ros2 run"
+    ]
+  },
+  {
+    "id": "ros2-core-013",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Aynı launch dosyasını simülasyonda `use_sim_time:=true`, gerçek araçta `use_sim_time:=false` ile çalıştırmak istiyorsun. En uygun yöntem hangisidir?",
+    "options": [
+      "Node'lar başladıktan sonra her birine elle `ros2 param set` uygulamak",
+      "Her çalıştırmadan önce node'ların kaynak kodunu değiştirip yeniden derlemek",
+      "Launch dosyasında bir launch argümanı tanımlayıp komut satırından `use_sim_time:=true` ile vermek",
+      "ROS_DOMAIN_ID ortam değişkenini değiştirmek",
+      "Launch dosyasının iki ayrı kopyasını tutmak"
+    ],
+    "optionExplanations": [
+      "Zahmetlidir ve node'lar başlangıçta yanlış saatle çalışmaya başlar.",
+      "Yapılandırma için kodu değiştirmek gereksizdir ve hataya açıktır.",
+      "Doğru: DeclareLaunchArgument + LaunchConfiguration ile değer dışarıdan verilir ve node parametrelerine aktarılır.",
+      "Domain ID ağ izolasyonu içindir; simülasyon zamanıyla ilgisi yoktur.",
+      "Çalışır ama kod tekrarına ve kopyaların zamanla farklılaşmasına yol açar."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Launch argümanları, aynı launch dosyasının farklı ortamlarda farklı değerlerle çalıştırılmasını sağlar: `ros2 launch paket dosya.launch.py use_sim_time:=true`. `ros2 launch ... --show-args` ile mevcut argümanlar listelenir.",
+    "tags": [
+      "launch",
+      "launch argümanı",
+      "use_sim_time"
+    ]
+  },
+  {
+    "id": "ros2-core-014",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Python node'unda `rclpy.spin(node)` çağrısı ne işe yarar?",
+    "options": [
+      "Node'un tüm topic'lerine sürekli boş mesaj yayınlar",
+      "Node'u derler",
+      "Node'u bir kez çalıştırıp hemen kapatır",
+      "DDS katmanını yeniden başlatır",
+      "Node'u çalışır tutar; gelen mesaj, timer ve service olaylarını bekleyip ilgili callback'leri çalıştırır"
+    ],
+    "optionExplanations": [
+      "spin kendi başına mesaj yayınlamaz.",
+      "Python node'ları derlenmez; spin çalışma zamanına aittir.",
+      "spin_once tek bir olayı işler; spin ise node kapatılana kadar sürer.",
+      "spin ara katmanı yeniden başlatmaz.",
+      "Doğru: spin, executor üzerinden olayları işleyen bir döngüdür; callback'ler bu sayede çalışır."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Callback tabanlı ROS 2 node'larında abonelik, timer ve service callback'lerinin çalışabilmesi için bir executor'un olayları işlemesi gerekir. `spin` bunu node kapatılana kadar sürdürür; spin çağrılmazsa callback'ler hiç çalışmaz.",
+    "tags": [
+      "spin",
+      "callback",
+      "executor"
+    ]
+  },
+  {
+    "id": "ros2-core-015",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir node'un 10 Hz'de kontrol komutu yayınlaması gerekiyor. En uygun yöntem hangisidir?",
+    "options": [
+      "Bir abonelik callback'i içinde `while True` döngüsü ve `sleep(0.1)` kullanmak",
+      "/clock topic'ine abone olup her mesajda yayın yapmak",
+      "Yayını bir action sunucusunun içine koymak",
+      "`ros2 topic hz` komutunu 10 olarak ayarlamak",
+      "0,1 s periyotlu bir timer oluşturup yayını timer callback'inde yapmak"
+    ],
+    "optionExplanations": [
+      "Callback içindeki sonsuz döngü executor'u bloke eder; diğer callback'ler çalışamaz.",
+      "/clock simülasyon zamanını taşır; yayın hızı simülatörün saat yayınına bağlı kalır.",
+      "Action uzun görevler içindir; periyodik yayın için gereksizdir.",
+      "topic hz yalnızca ölçüm aracıdır; yayın hızını ayarlamaz.",
+      "Doğru: timer (create_timer / create_wall_timer) periyodik işler için tasarlanmıştır ve executor ile uyumludur."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Timer, belirli periyotla callback çalıştıran yapıdır ve executor tarafından diğer callback'lerle birlikte yönetilir. Callback'ler içinde bloklayan döngüler kullanmak node'un diğer olayları işlemesini engeller.",
+    "tags": [
+      "timer",
+      "callback",
+      "executor"
+    ]
+  },
+  {
+    "id": "ros2-core-016",
+    "category": "ros2-core",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "SingleThreadedExecutor ile çalışan bir node'da abonelik callback'i her mesajda 2 saniye süren bir hesaplama yapıyor. Aynı node'daki 10 Hz timer'a ne olur?",
+    "options": [
+      "Timer callback'i, uzun callback bitene kadar çalışamaz; zamanlaması bozulur",
+      "Timer otomatik olarak ayrı bir thread'de paralel çalışır",
+      "Executor timer frekansını otomatik olarak 0,5 Hz'e düşürür ve uyarı vermez",
+      "Node çöker ve yeniden başlatılır",
+      "Gelen mesajlar timer callback'ine yönlendirilir"
+    ],
+    "optionExplanations": [
+      "Doğru: tek thread'li executor callback'leri sırayla çalıştırır; uzun süren callback diğerlerini bekletir.",
+      "Bu, MultiThreadedExecutor ve uygun callback group'larla mümkündür; tek thread'li executor'da olmaz.",
+      "Executor frekans ayarlamaz; timer yalnızca gecikir veya tetiklemeleri kaçırır.",
+      "Bloklayan callback node'u çökertmez, sadece geciktirir.",
+      "Mesajlar yalnızca ilgili aboneliğin callback'ine gider."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Executor, hazır olan callback'leri seçip çalıştıran yapıdır. SingleThreadedExecutor tek thread kullandığı için uzun callback diğer callback'leri bloke eder; çözüm ağır işi ayırmak veya MultiThreadedExecutor ile ayrı callback group'lar kullanmaktır.",
+    "tags": [
+      "executor",
+      "callback",
+      "timer"
+    ]
+  },
+  {
+    "id": "ros2-core-017",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Kamera sürücüsü /image_raw yayınlıyor, algılama node'un ise /camera/front/image_raw dinliyor. İki node'un da kodunu değiştirmeden bağlamanın yolu nedir?",
+    "options": [
+      "Remapping: örn. `--ros-args -r /image_raw:=/camera/front/image_raw` veya launch'ta `remappings`",
+      "Algılama node'unun kaynak kodunda topic adını değiştirip yeniden derlemek",
+      "İki node'u farklı ROS_DOMAIN_ID ile başlatmak",
+      "İki node'un QoS ayarlarını aynı yapmak",
+      "Topic adı farklı olduğu için iki node'u bağlamak mümkün değildir"
+    ],
+    "optionExplanations": [
+      "Doğru: remapping, node'un kullandığı adı başlatma anında başka bir adla değiştirir.",
+      "Çalışır ama soru kod değişikliği olmadan çözüm istiyor; remapping tam olarak bunun için var.",
+      "Farklı domain ID'ler node'ları tamamen ayırır; birbirlerini hiç göremezler.",
+      "QoS uyumu gereklidir ama ad farkını çözmez.",
+      "Remapping ile mümkündür."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Remapping, node'un içinde kullanılan topic/service adlarını çalışma anında değiştirir. Böylece farklı ekiplerin veya paketlerin node'ları kod değişikliği olmadan birbirine bağlanabilir.",
+    "tags": [
+      "remapping",
+      "topic",
+      "launch"
+    ]
+  },
+  {
+    "id": "ros2-core-018",
+    "category": "ros2-core",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Aynı ağdaki iki robotun node'ları çakışmasın diye bir robotun tüm node'ları `robot1` namespace'inde başlatılıyor. Node kodunda göreli adla (`scan`) yayınlanan topic'in tam adı ne olur?",
+    "options": [
+      "robot1:scan",
+      "/scan",
+      "/robot1/scan",
+      "/robot1_scan",
+      "/scan/robot1"
+    ],
+    "optionExplanations": [
+      "ROS 2 adlarında `:` ayırıcısı kullanılmaz.",
+      "Mutlak ad (`/scan`) kullanılsaydı namespace etkilemezdi; ama göreli ad namespace'e eklenir.",
+      "Doğru: göreli adlar node'un namespace'i altında çözülür.",
+      "ROS 2 ad birleştirmede alt çizgi değil `/` kullanır.",
+      "Namespace, adın sonuna değil başına eklenir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Namespace, node'un içindeki göreli (başında / olmayan) adların önüne eklenir; `/` ile başlayan mutlak adlar etkilenmez. Bu sayede aynı kod birden çok robotta farklı namespace'lerle çakışmadan çalışır.",
+    "tags": [
+      "namespace",
+      "remapping",
+      "topic"
+    ]
+  },
+  {
+    "id": "ros2-core-019",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 2 logging seviyelerinin en ayrıntılıdan en ciddiye doğru sıralanışı hangisidir?",
+    "options": [
+      "DEBUG → INFO → ERROR → WARN → FATAL",
+      "FATAL → ERROR → WARN → INFO → DEBUG",
+      "DEBUG → WARN → INFO → ERROR → FATAL",
+      "DEBUG → INFO → WARN → ERROR → FATAL",
+      "INFO → DEBUG → WARN → ERROR → FATAL"
+    ],
+    "optionExplanations": [
+      "ERROR, WARN'dan daha ciddidir; WARN'dan sonra gelir.",
+      "Bu sıralama tersidir (en ciddiden en ayrıntılıya).",
+      "WARN, INFO'dan daha ciddidir; INFO'dan sonra gelir.",
+      "Doğru: DEBUG geliştirme ayrıntısı, FATAL ise sistemin devam edemeyeceği hatadır.",
+      "DEBUG, INFO'dan daha ayrıntılıdır; önce gelmelidir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Logger seviyesi örn. WARN yapılırsa yalnızca WARN, ERROR ve FATAL mesajları görünür. Seviye çalışma anında `--ros-args --log-level` ile değiştirilebilir.",
+    "tags": [
+      "logging",
+      "log seviyesi"
+    ]
+  },
+  {
+    "id": "ros2-core-020",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir node'un `get_logger().info()` ile yazdığı mesajlar, terminale yazılmanın yanı sıra varsayılan olarak hangi topic'e de yayınlanır ve rqt_console gibi araçlar tarafından toplanabilir?",
+    "options": [
+      "/rosout",
+      "/diagnostics",
+      "/clock",
+      "/parameter_events",
+      "/tf"
+    ],
+    "optionExplanations": [
+      "Doğru: log mesajları rcl_interfaces/msg/Log tipinde /rosout'a yayınlanır.",
+      "/diagnostics, diagnostic_msgs ile donanım/sağlık durumu raporları içindir; log topic'i değildir.",
+      "/clock simülasyon zamanını taşır.",
+      "/parameter_events parametre değişikliği olaylarını taşır.",
+      "/tf koordinat dönüşümlerini taşır."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "/rosout, tüm node'ların log mesajlarının toplandığı ortak topic'tir. Böylece uzak bir makineden veya rqt_console ile sistemin tüm logları izlenebilir ve rosbag ile kaydedilebilir.",
+    "tags": [
+      "/rosout",
+      "logging"
+    ]
+  },
+  {
+    "id": "ros2-core-021",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "ROS 1'deki roscore (ROS master) hangi görevi üstlenir?",
+    "options": [
+      "Tüm mesaj verisini kendi üzerinden geçirerek dağıtmak",
+      "Sensör sürücülerini çalıştırmak",
+      "Node'ların adlarını, topic ve servislerini kaydeden ve birbirlerini bulmalarını sağlayan merkezi kayıt servisi olmak",
+      "Paketleri derlemek",
+      "Robotun koordinat dönüşümlerini hesaplamak"
+    ],
+    "optionExplanations": [
+      "Yaygın yanılgı: master yalnızca eşleştirme yapar; veri yayıncıdan aboneye doğrudan akar.",
+      "Sürücüler ayrı node'lardır.",
+      "Doğru: master isim kaydı ve eşleştirme yapar (ROS 1'de parametre sunucusunu da barındırır).",
+      "Derleme catkin/colcon gibi araçların işidir.",
+      "Dönüşümler tf kütüphanesinin işidir."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "ROS 1'de master çalışmazsa yeni node'lar birbirini bulamaz; bu tek hata noktasıdır. ROS 2'de master yoktur; keşif DDS tarafından dağıtık olarak yapılır.",
+    "tags": [
+      "ros master",
+      "roscore",
+      "ros1-vs-ros2"
+    ]
+  },
+  {
+    "id": "ros2-core-022",
+    "category": "ros2-core",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "Aşağıdakilerden hangileri ROS 2'yi ROS 1'den ayıran özelliklerdir? (Birden fazla doğru var)",
+    "options": [
+      "Ara katman olarak DDS standardını RMW soyutlama katmanı üzerinden kullanır",
+      "Merkezi bir master gerektirmez",
+      "Gerçek zamanlı (real-time) uygulamaları destekleyecek şekilde tasarlanmıştır",
+      "Mesajlar her zaman merkezi bir sunucu üzerinden aktarılır",
+      "Topic bazında QoS ayarları (reliability, durability vb.) sunar"
+    ],
+    "optionExplanations": [
+      "Doğru: RMW katmanı sayesinde farklı DDS (ve Zenoh) uygulamaları seçilebilir.",
+      "Doğru: keşif DDS ile dağıtık yapılır.",
+      "Doğru: executor ve bellek yönetimi üzerinde kontrol, uygun işletim sistemiyle gerçek zamanlı kullanımı mümkün kılar.",
+      "Yanlış: ROS 2'de merkezi sunucu yoktur; veri katılımcılar arasında doğrudan akar.",
+      "Doğru: QoS, ROS 1'de bulunmayan ayrıntılı iletişim politikaları sağlar."
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "ROS 2; merkezi master'ı kaldırmış, DDS tabanlı ara katmana geçmiş, QoS ile güvenilirlik/dayanıklılık ayarlarını topic bazında sunmuş ve gerçek zamanlı ile çoklu robot senaryolarını hedefleyerek tasarlanmıştır.",
+    "tags": [
+      "ros1-vs-ros2",
+      "dds",
+      "qos",
+      "gerçek zamanlılık"
+    ]
+  },
+  {
+    "id": "ros2-core-023",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "/scan topic'inin gerçekte saniyede kaç mesajla (Hz) yayınlandığını ölçmek için hangi komut kullanılır?",
+    "options": [
+      "ros2 topic echo /scan",
+      "ros2 node list",
+      "ros2 topic list",
+      "ros2 topic info /scan",
+      "ros2 topic hz /scan"
+    ],
+    "optionExplanations": [
+      "echo mesaj içeriklerini yazdırır; frekans ölçmez.",
+      "node list çalışan node'ları listeler.",
+      "topic list mevcut topic adlarını listeler.",
+      "info topic tipini ve yayıncı/abone sayısını verir.",
+      "Doğru: topic hz ortalama yayın frekansını ve sapmasını ölçer."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "`ros2 topic hz` sensörün beklenen hızda yayın yapıp yapmadığını kontrol etmek için kullanılır. `ros2 topic bw` ise bant genişliğini ölçer.",
+    "tags": [
+      "ros2 topic hz",
+      "cli"
+    ]
+  },
+  {
+    "id": "ros2-core-024",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir topic'e abone olduğun hâlde mesaj gelmiyor. Topic'in yayıncı ve abone sayısını ve her birinin QoS ayarlarını görmek için hangi komut kullanılır?",
+    "options": [
+      "ros2 node list",
+      "ros2 topic info /topic --verbose",
+      "ros2 topic echo /topic",
+      "ros2 topic hz /topic",
+      "ros2 interface show /topic"
+    ],
+    "optionExplanations": [
+      "node list çalışan node'ları listeler; QoS göstermez.",
+      "Doğru: --verbose (-v) ile her yayıncı ve abonenin node adı ve QoS profili listelenir.",
+      "echo mesaj gelmiyorsa bir şey göstermez; sebebi açıklamaz.",
+      "hz yalnızca frekans ölçer.",
+      "interface show bir topic adı değil, mesaj tipi adı alır."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "`ros2 topic info -v`, QoS uyumsuzluğu gibi bağlantı sorunlarını teşhis etmenin ilk adımıdır: yayıncı Best Effort, abone Reliable ise bağlantı kurulmaz.",
+    "tags": [
+      "ros2 topic info",
+      "qos",
+      "cli"
+    ]
+  },
+  {
+    "id": "ros2-core-025",
+    "category": "ros2-core",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Test için /cmd_vel topic'ine elle tek bir hız komutu göndermek istiyorsun. Hangisi doğrudur?",
+    "options": [
+      "ros2 param set /cmd_vel linear.x 0.5",
+      "ros2 topic echo /cmd_vel --once",
+      "ros2 run geometry_msgs Twist 0.5",
+      "ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist \"{linear: {x: 0.5}}\"",
+      "ros2 service call /cmd_vel geometry_msgs/msg/Twist \"{linear: {x: 0.5}}\""
+    ],
+    "optionExplanations": [
+      "/cmd_vel bir node değildir ve hız komutu parametre değildir.",
+      "echo mesaj göndermez, gelen mesajı okur.",
+      "geometry_msgs bir mesaj paketidir; çalıştırılabilir node içermez.",
+      "Doğru: topic pub verilen mesajı yayınlar; --once tek mesaj gönderip çıkar.",
+      "/cmd_vel bir service değil topic'tir; service call kullanılamaz."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "`ros2 topic pub <topic> <tip> <YAML değer>` hızlı test için kullanılır. `--once` olmadan varsayılan olarak belirli bir frekansla sürekli yayın yapar.",
+    "tags": [
+      "ros2 topic pub",
+      "cmd_vel",
+      "cli"
+    ]
+  },
+  {
+    "id": "ros2-core-026",
+    "category": "ros2-core",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Çalışan bir node'un hangi topic'lere yayın yaptığını, hangilerine abone olduğunu ve sunduğu servisleri tek komutla görmek için ne kullanılır?",
+    "options": [
+      "ros2 interface list",
+      "ros2 node list",
+      "ros2 node info /node_adi",
+      "ros2 topic list",
+      "ros2 run paket node_adi"
+    ],
+    "optionExplanations": [
+      "interface list kurulu mesaj/servis tiplerini listeler.",
+      "node list yalnızca çalışan node'ların adlarını gösterir.",
+      "Doğru: node info; yayıncıları, aboneleri, servisleri ve action'ları listeler.",
+      "topic list tüm topic'leri gösterir; hangi node'a ait olduklarını göstermez.",
+      "ros2 run bir node'u başlatır; bilgi göstermez."
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "`ros2 node list` ile çalışan node'lar bulunur, `ros2 node info` ile bir node'un bağlantıları incelenir. Bu bilgilerin grafiksel hâli rqt_graph ile görülebilir.",
+    "tags": [
+      "ros2 node info",
+      "ros2 node list",
+      "cli"
+    ]
+  }
+]

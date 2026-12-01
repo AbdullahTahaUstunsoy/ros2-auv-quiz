@@ -1,0 +1,659 @@
+[
+  {
+    "id": "control-001",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Araç hafif bir yokuşta hedef hızın sürekli biraz altında kalıyor. PID kontrolcüsünün hangi unsuru bu kalıcı hatayı gidermeye yarar?",
+    "options": [
+      "P (oransal)",
+      "I (integral)",
+      "D (türev)",
+      "Çıkış doyum (saturation) sınırı",
+      "Türev terimindeki alçak geçiren filtre"
+    ],
+    "optionExplanations": [
+      "P hataya orantılı tepki verir; tek başına genellikle küçük bir kalıcı hata bırakır.",
+      "Doğru: integral, hata sıfırlanana kadar birikerek çıkışı artırır.",
+      "D hatanın değişim hızına tepki verir; sabit hatayı gidermez.",
+      "Doyum sınırı çıkışı kısıtlar; hatayı gidermez.",
+      "Türev filtresi gürültüyü azaltır; kalıcı hatayla ilgisi yoktur."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Integral terimi hatayı zaman içinde biriktirir; küçük ama kalıcı bir hata varsa çıktı giderek artar ve hata sıfırlanır. Aşırı birikmeyi önlemek için integral sınırlandırılır (anti-windup).",
+    "tags": [
+      "pid",
+      "boylamsal kontrol",
+      "integral"
+    ]
+  },
+  {
+    "id": "control-002",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Pure Pursuit kontrolcüsünde ileri bakış mesafesi (look-ahead distance) çok kısa seçilirse ne olur?",
+    "options": [
+      "Araç virajları geniş alır ve köşeyi keser",
+      "Araç küçük sapmalara aşırı tepki verip salınım (zikzak) yapar",
+      "Araç hızlanamaz",
+      "Hiçbir etkisi olmaz",
+      "Kontrolcü yolu hiç bulamaz ve araç durur"
+    ],
+    "optionExplanations": [
+      "Bu, ileri bakış mesafesi çok uzun olduğunda görülür.",
+      "Doğru: yakın hedef nokta küçük hatalarda büyük direksiyon açısı üretir.",
+      "Pure Pursuit yanal kontrolcüdür; hızı belirlemez.",
+      "İleri bakış mesafesi Pure Pursuit'in en önemli ayar parametresidir.",
+      "Kısa mesafede de hedef nokta bulunur; sorun aşırı tepkidir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Kısa ileri bakış mesafesi yolu sıkı takip ettirir ama küçük hatalara sert direksiyon tepkisi üretir ve salınıma yol açar. Uzun mesafe ise sakin ama köşe kesen bir takip verir. Pratikte mesafe hıza bağlanır.",
+    "tags": [
+      "pure pursuit",
+      "yanal kontrol",
+      "look-ahead"
+    ]
+  },
+  {
+    "id": "control-003",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Kapalı çevrim (closed loop) kontrolü açık çevrim (open loop) kontrolden ayıran temel özellik nedir?",
+    "options": [
+      "Kontrolcünün hiç parametre içermemesi",
+      "Kontrolcünün hiç sensör kullanmaması",
+      "Komutların önceden hesaplanıp sırayla uygulanması",
+      "Çıkışın ölçülüp hedefle karşılaştırılması ve aradaki hatanın komutu düzeltmek için kullanılması",
+      "Yalnızca elektrikli araçlarda kullanılabilmesi"
+    ],
+    "optionExplanations": [
+      "Kapalı çevrim kontrolcülerin kazanç gibi parametreleri vardır.",
+      "Sensör kullanmayan sistem açık çevrimdir.",
+      "Önceden hesaplanmış komut dizisi açık çevrim yaklaşımıdır.",
+      "Doğru: geri besleme (feedback) sayesinde bozuculara (yokuş, rüzgâr) karşı düzeltme yapılır.",
+      "Kapalı çevrim her tür sistemde kullanılır."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Açık çevrimde komut ölçüme bakmadan uygulanır (örn. \"motora 3 saniye %50 güç ver\"). Kapalı çevrimde ölçülen hız hedefle karşılaştırılır ve fark (hata) sürekli düzeltilir.",
+    "tags": [
+      "açık çevrim",
+      "kapalı çevrim",
+      "geri bildirim"
+    ]
+  },
+  {
+    "id": "control-004",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Kontrol sistemlerinde hata (error) genellikle nasıl tanımlanır?",
+    "options": [
+      "Sensörün ölçüm frekansı",
+      "Yazılımdaki derleme hatalarının sayısı",
+      "Aktüatörün güç tüketimi",
+      "Kontrolcünün çalışma süresi",
+      "Hedef (referans) değer ile ölçülen değer arasındaki fark"
+    ],
+    "optionExplanations": [
+      "Frekans hata tanımı değildir.",
+      "Kontroldeki hata sinyali yazılım hatası anlamına gelmez.",
+      "Güç tüketimi ayrı bir büyüklüktür.",
+      "Süre hata tanımı değildir.",
+      "Doğru: örn. hedef hız 10 m/s, ölçülen 8 m/s ise hata 2 m/s'dir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Kapalı çevrim kontrolcüler hatayı sıfıra indirmeye çalışır. PID'de P anlık hataya, I geçmişte biriken hataya, D hatanın değişim hızına tepki verir.",
+    "tags": [
+      "hata",
+      "kapalı çevrim"
+    ]
+  },
+  {
+    "id": "control-005",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Hız kontrolünde PID'nin P kazancını çok artırırsan genellikle ne olur?",
+    "options": [
+      "Kalıcı hata tamamen ve her zaman sıfırlanır",
+      "Sensör gürültüsü tamamen yok olur",
+      "Sistem yavaşlar ve hiç aşım olmaz",
+      "Tepki hızlanır ama hedefi aşma (overshoot) ve salınım artar",
+      "Kontrolcü devre dışı kalır"
+    ],
+    "optionExplanations": [
+      "P tek başına kalıcı hatayı genellikle tamamen gidermez; bunun için I gerekir.",
+      "Yüksek kazanç gürültüyü daha da büyütür.",
+      "Kazanç arttıkça tepki hızlanır.",
+      "Doğru: büyük kazanç küçük hatalara bile büyük tepki üretir.",
+      "Kontrolcü çalışmaya devam eder; sadece davranışı değişir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "P kazancı, hız ile kararlılık arasında bir dengedir. Aşırı büyük P kararsızlığa, çok küçük P ise yavaş ve hedefin altında kalan bir tepkiye yol açar.",
+    "tags": [
+      "pid",
+      "oransal",
+      "aşım"
+    ]
+  },
+  {
+    "id": "control-006",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "PID kontrolcüsünde D (türev) teriminin temel rolü nedir?",
+    "options": [
+      "Çıkışı her zaman sabit tutmak",
+      "Hedef değeri belirlemek",
+      "Sensör verisini kaydetmek",
+      "Hatanın değişim hızına tepki vererek aşımı ve salınımı sönümlemek; ancak ölçüm gürültüsüne duyarlıdır",
+      "Kalıcı hatayı sıfırlamak"
+    ],
+    "optionExplanations": [
+      "Çıkış hataya göre sürekli değişir.",
+      "Hedef değer planlama/referans tarafından verilir.",
+      "Kayıt kontrolcünün görevi değildir.",
+      "Doğru: D bir \"fren\" gibi davranır; gürültüyü azaltmak için genellikle filtrelenir.",
+      "Kalıcı hatayı I terimi giderir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Hata hızla küçülürken D terimi ters yönde katkı vererek sistemin hedefe çarpıp geçmesini engeller. Gürültülü ölçümlerin türevi çok büyük değerler üretebildiği için türev terimine alçak geçiren filtre eklenir.",
+    "tags": [
+      "pid",
+      "türev",
+      "sönüm"
+    ]
+  },
+  {
+    "id": "control-007",
+    "category": "control",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Araç dik bir yokuşta, motor komutu tam güçte (doyumda) olmasına rağmen hedef hıza ulaşamıyor. Yokuş bitince araç hedef hızı uzun süre ciddi şekilde aşıyor. Bunun nedeni ve çözümü nedir?",
+    "options": [
+      "Araç modeli yanlıştır; kinematik bicycle modeline geçilmelidir",
+      "Sensör arızalıdır; sensör değiştirilmelidir",
+      "P kazancı çok küçüktür; P sonsuza kadar artırılmalıdır",
+      "D kazancı çok büyüktür; D sıfırlanmalıdır",
+      "Integral windup: doyum sırasında integral büyümeye devam etmiştir; integrali sınırlamak veya doyumdayken biriktirmeyi durdurmak (anti-windup) gerekir"
+    ],
+    "optionExplanations": [
+      "Bu bir boylamsal kontrol sorunudur; yanal araç modeliyle ilgili değildir.",
+      "Davranış, sensör arızası olmadan da klasik windup belirtisidir.",
+      "Aşırı P salınımı artırır ve windup'ı çözmez.",
+      "D terimi bu tür uzun süreli aşımı açıklamaz.",
+      "Doğru: biriken büyük integral, hata işaret değiştirdikten sonra da uzun süre fazla komut üretir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Aktüatör doyuma ulaştığında hata sürse bile çıkış artamaz; integral ise büyümeye devam eder. Anti-windup yöntemleri (integral kırpma, koşullu integrasyon, geri hesaplama) bu birikimi sınırlar.",
+    "tags": [
+      "pid",
+      "integral windup",
+      "anti-windup"
+    ]
+  },
+  {
+    "id": "control-008",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Bir PID kontrolcüsünü elle ayarlarken yaygın ve güvenli yaklaşım hangisidir?",
+    "options": [
+      "Kazanç ayarı gerekmez; aynı değerler her araçta çalışır",
+      "Önce I kazancı çok büyük seçilir; P ve D en son ayarlanır",
+      "Önce D en yüksek değere getirilir, sonra P ve I sıfırlanır",
+      "I ve D sıfırken önce P ayarlanır; ardından ihtiyaca göre D (salınımı sönümlemek için) ve I (kalıcı hatayı gidermek için) küçük adımlarla eklenir",
+      "Üç kazanç aynı anda rastgele büyük değerlere ayarlanır"
+    ],
+    "optionExplanations": [
+      "Kazançlar aracın kütlesine, aktüatörüne ve gecikmelerine bağlıdır.",
+      "Büyük I ile başlamak windup ve büyük salınımlara yol açar.",
+      "Yalnızca D ile kontrol hedefe ulaştırmaz ve gürültüyü büyütür.",
+      "Doğru: her terimin etkisini ayrı ayrı gözlemlemek ayarı kolaylaştırır.",
+      "Rastgele büyük kazançlar kararsızlığa ve tehlikeli davranışa yol açabilir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Ayar sırasında hedef ve ölçülen değer rqt_plot gibi bir araçla izlenir. Ziegler–Nichols gibi sistematik yöntemler de bir başlangıç noktası sağlayabilir; gerçek araçta güvenli koşullarda küçük adımlarla ilerlenir.",
+    "tags": [
+      "pid",
+      "ayar sırası"
+    ]
+  },
+  {
+    "id": "control-009",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Boylamsal (longitudinal) kontrol ile yanal (lateral) kontrol arasındaki fark nedir?",
+    "options": [
+      "Boylamsal kontrol yalnızca geri vitesi yönetir",
+      "Yanal kontrol yalnızca farları yönetir",
+      "Boylamsal kontrol direksiyonu, yanal kontrol hızı yönetir",
+      "Boylamsal kontrol gaz/fren ile hızı, yanal kontrol direksiyon ile aracın yolu takip etmesini yönetir",
+      "İkisi aynı şeydir"
+    ],
+    "optionExplanations": [
+      "Boylamsal kontrol ileri-geri tüm hız kontrolünü kapsar.",
+      "Farlar kontrol katmanının konusu değildir.",
+      "Tanımlar ters verilmiştir.",
+      "Doğru: örn. hız için PID, direksiyon için Pure Pursuit veya Stanley kullanılabilir.",
+      "Farklı eksenlerdeki hareketleri kontrol ederler."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Birçok sistemde boylamsal ve yanal kontrol ayrı kontrolcülerle çözülür. MPC gibi yöntemler ise ikisini birlikte optimize edebilir.",
+    "tags": [
+      "boylamsal kontrol",
+      "yanal kontrol"
+    ]
+  },
+  {
+    "id": "control-010",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Pure Pursuit'te ileri bakış mesafesi çok uzun seçilirse araç nasıl davranır?",
+    "options": [
+      "Yumuşak ve sakin sürer ama virajlarda köşe keserek yolun iç tarafına sapar",
+      "Hiç dönemez ve düz gider",
+      "Her zaman yolu tam üzerinden takip eder",
+      "Geri geri gitmeye başlar",
+      "Küçük hatalara aşırı tepki verip zikzak çizer"
+    ],
+    "optionExplanations": [
+      "Doğru: uzak hedef nokta virajın içinden \"kestirme\" yaptırır.",
+      "Araç döner; sadece virajı geniş bir yayla değil, içeriden keserek alır.",
+      "Uzun mesafede takip hatası özellikle virajlarda artar.",
+      "İleri bakış mesafesi hareket yönünü değiştirmez.",
+      "Bu kısa ileri bakış mesafesinin belirtisidir."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "İleri bakış mesafesi, kararlılık ile takip hassasiyeti arasındaki dengeyi belirler. Yaygın yaklaşım, mesafeyi hızla orantılı seçmektir (hız arttıkça daha uzağa bakmak).",
+    "tags": [
+      "pure pursuit",
+      "look-ahead",
+      "yanal kontrol"
+    ]
+  },
+  {
+    "id": "control-011",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Pure Pursuit kontrolcüsü direksiyon komutunu nasıl hesaplar?",
+    "options": [
+      "Yalnızca hız hatasına göre direksiyon açısı verir",
+      "Kamera görüntüsündeki şerit renklerine göre rastgele açı seçer",
+      "Gelecekteki komut dizisini kısıtlı optimizasyonla bulur",
+      "Önceden kaydedilmiş direksiyon açılarını sırayla tekrar oynatır",
+      "Yol üzerinde ileri bakış mesafesindeki hedef noktaya, aracın arka aks merkezinden geçen dairesel bir yayla ulaşmak için gereken eğriliği geometrik olarak bulur"
+    ],
+    "optionExplanations": [
+      "Pure Pursuit yanal kontrolcüdür; geometriye dayanır.",
+      "Pure Pursuit deterministik geometrik bir yöntemdir.",
+      "Bu MPC'nin yaklaşımıdır.",
+      "Bu açık çevrim bir yaklaşımdır; Pure Pursuit konum geri bildirimi kullanır.",
+      "Doğru: bulunan eğrilik, bicycle modeliyle direksiyon açısına çevrilir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Pure Pursuit basit, sağlam ve hesaplama açısından ucuz olduğu için robotik ve yarışma araçlarında yaygındır. Nav2'deki Regulated Pure Pursuit bu yöntemin geliştirilmiş bir sürümüdür.",
+    "tags": [
+      "pure pursuit",
+      "yanal kontrol"
+    ]
+  },
+  {
+    "id": "control-012",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Stanley kontrolcüsü direksiyon komutunu hangi hatalara göre hesaplar?",
+    "options": [
+      "Yalnızca hız hatasına",
+      "Yalnızca ileri bakış noktasına olan mesafeye",
+      "Yalnızca motor sıcaklığına",
+      "Yalnızca GNSS uydu sayısına",
+      "Yön hatası (heading error) ile ön aksa göre ölçülen yanal sapmanın (cross-track error) birleşimine"
+    ],
+    "optionExplanations": [
+      "Hız hatası boylamsal kontrolün konusudur.",
+      "İleri bakış noktası Pure Pursuit'in yaklaşımıdır.",
+      "Motor sıcaklığı yanal kontrolde kullanılmaz.",
+      "Uydu sayısı kontrol hatası değildir.",
+      "Doğru: yön hatası aracı yolla aynı yöne çevirir, yanal sapma terimi aracı yola geri çeker."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Stanley, DARPA Grand Challenge'ı kazanan Stanford aracında kullanılmıştır. Yanal sapma teriminin etkisi hıza bölünerek ayarlanır; bu yüzden düşük hızlarda yumuşatma terimi eklenir.",
+    "tags": [
+      "stanley",
+      "yanal kontrol",
+      "cross-track error"
+    ]
+  },
+  {
+    "id": "control-013",
+    "category": "control",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Model öngörülü kontrolün (MPC) temel çalışma prensibi nedir?",
+    "options": [
+      "Model kullanmadan yalnızca geçmiş hataların toplamına bakar",
+      "Yalnızca anlık hataya orantılı komut üretir",
+      "Rastgele komutlar deneyip en iyisini kaydeder",
+      "Komutları önceden bir kez hesaplayıp tüm sürüş boyunca değiştirmeden uygular",
+      "Araç modeliyle gelecekteki bir zaman ufku boyunca davranışı tahmin eder, kısıtlar altında maliyeti en aza indiren komut dizisini bulur, yalnızca ilk komutu uygular ve her adımda tekrarlar"
+    ],
+    "optionExplanations": [
+      "Bu integral teriminin tanımıdır; MPC modele dayanır.",
+      "Bu P kontrolcüsüdür.",
+      "MPC sistematik bir optimizasyon çözer.",
+      "MPC her adımda yeniden optimize eder; açık çevrim değildir.",
+      "Doğru: bu kayan ufuk (receding horizon) yaklaşımıdır; direksiyon/hız sınırları doğrudan kısıt olarak eklenebilir."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "MPC'nin gücü, gelecekteki yolu ve fiziksel kısıtları hesaba katmasıdır. Dezavantajı, her adımda optimizasyon çözme gereği nedeniyle hesaplama maliyeti ve iyi bir modele duyduğu ihtiyaçtır.",
+    "tags": [
+      "mpc",
+      "model öngörülü kontrol"
+    ]
+  },
+  {
+    "id": "control-014",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Kinematik bicycle modeli için hangisi doğrudur?",
+    "options": [
+      "Yalnızca bisikletler için kullanılabilir",
+      "Dört tekerlekli aracı ön ve arka birer tekerleğe indirger; tekerleklerde kayma olmadığını varsayarak hız ve direksiyon açısıyla hareketi modeller",
+      "Diferansiyel sürüşlü robotların standart modelidir",
+      "Lastik kuvvetlerini ve kayma açılarını ayrıntılı olarak modeller",
+      "Direksiyon açısını hiç içermez"
+    ],
+    "optionExplanations": [
+      "Adı geometrisinden gelir; otomobiller için yaygın kullanılır.",
+      "Doğru: düşük ve orta hızlarda araç hareketi için basit ve yeterli bir yaklaşımdır.",
+      "Diferansiyel robotlar genellikle unicycle modeliyle ifade edilir.",
+      "Bu dinamik modelin özelliğidir.",
+      "Direksiyon açısı modelin temel girdisidir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Model karmaşıklığı arttıkça: unicycle (hız ve açısal hız), kinematik bicycle (hız ve direksiyon açısı, kaymasız), dinamik bicycle (kütle, atalet, lastik kuvvetleri). Pure Pursuit ve Stanley genellikle kinematik modele dayanır.",
+    "tags": [
+      "kinematik bicycle",
+      "araç modeli",
+      "unicycle"
+    ]
+  },
+  {
+    "id": "control-015",
+    "category": "control",
+    "difficulty": "hard",
+    "type": "single",
+    "prompt": "Yüksek hızda keskin virajlarda kinematik bicycle modeli neden yetersiz kalabilir?",
+    "options": [
+      "Lastik kayması (kayma açısı) ve yanal kuvvetler önemli hâle gelir; bunları içeren dinamik model gerekir",
+      "Model yüksek hızda direksiyon açısını kabul etmez",
+      "Kinematik model yalnızca geri vitesi modelleyebildiği için",
+      "Yüksek hızda GNSS çalışmadığı için",
+      "Yüksek hızda TF ağacı bozulduğu için"
+    ],
+    "optionExplanations": [
+      "Doğru: kaymasızlık varsayımı yüksek yanal ivmede geçerliliğini yitirir.",
+      "Direksiyon açısı her hızda modelin girdisidir.",
+      "Kinematik model ileri hareketi de modeller.",
+      "GNSS hızdan bu şekilde etkilenmez; sorun model varsayımıdır.",
+      "TF araç hızından etkilenmez."
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Dinamik model; kütle, eylemsizlik momenti ve lastik kuvvetlerini içerir. Daha doğrudur ama daha fazla parametre ve hesaplama gerektirir.",
+    "tags": [
+      "dinamik model",
+      "kinematik bicycle",
+      "araç modeli"
+    ]
+  },
+  {
+    "id": "control-016",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Diferansiyel sürüşlü (differential drive) bir robot nasıl döner?",
+    "options": [
+      "Dönemez; yalnızca düz gidebilir",
+      "Ön tekerleklerini direksiyonla çevirerek",
+      "Yalnızca geri giderek",
+      "Sol ve sağ tekerleklerini farklı hızlarda döndürerek; yerinde dönebilir",
+      "Arka tekerleklerini kilitleyerek"
+    ],
+    "optionExplanations": [
+      "Hız farkıyla her yöne dönebilir.",
+      "Direksiyonlu dönüş Ackermann geometrisine aittir.",
+      "Dönüş tekerlek hız farkıyla yapılır.",
+      "Doğru: tekerlekler zıt yönde eşit hızla dönerse robot yerinde döner.",
+      "Kilitleme dönüş yöntemi değildir."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Diferansiyel sürüşlü robotlar genellikle unicycle modeliyle (doğrusal hız v ve açısal hız ω) ifade edilir; bu yüzden geometry_msgs/Twist'teki linear.x ve angular.z doğrudan uygulanabilir.",
+    "tags": [
+      "diferansiyel",
+      "unicycle",
+      "sürüş tipi"
+    ]
+  },
+  {
+    "id": "control-017",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Ackermann direksiyon geometrisinin amacı nedir?",
+    "options": [
+      "Aracın yerinde dönebilmesini sağlamak",
+      "Virajda iç ve dış ön tekerleklerin farklı açılarla dönerek aynı dönüş merkezine göre kaymadan dönmesini sağlamak",
+      "Tekerleklerin yanal kaymasıyla dönüş yapmak",
+      "Dört tekerleğin her zaman aynı açıda dönmesini sağlamak",
+      "Aracın yalnızca düz gitmesini sağlamak"
+    ],
+    "optionExplanations": [
+      "Ackermann araçlar yerinde dönemez; asgari bir dönüş yarıçapları vardır.",
+      "Doğru: iç tekerlek daha küçük yarıçaplı yayda gittiği için daha fazla döner.",
+      "Kayarak dönüş skid-steer araçların yöntemidir.",
+      "Aynı açı, tekerleklerden birinin kaymasına neden olur.",
+      "Ackermann geometrisi dönüş içindir."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Otomobillerin çoğu Ackermann direksiyonludur. Bu kısıt (asgari dönüş yarıçapı) planlamada dikkate alınmalıdır; bu yüzden Hybrid A* gibi kinematik kısıtları gözeten planlayıcılar kullanılır.",
+    "tags": [
+      "ackermann",
+      "sürüş tipi",
+      "direksiyon"
+    ]
+  },
+  {
+    "id": "control-018",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Skid-steer (her iki yandaki tekerlekleri sabit, yönsüz) araçların dönüşü için hangisi doğrudur?",
+    "options": [
+      "Dönüşte tekerlekler hiç kaymaz",
+      "Ön tekerlekleri direksiyonla çevirerek döner",
+      "Yalnızca Ackermann geometrisiyle döner",
+      "İki yandaki tekerleklerin hız farkıyla, tekerleklerin zemin üzerinde yanal kaymasıyla döner; bu yüzden odometrisi daha hatalıdır",
+      "Hiç dönemez"
+    ],
+    "optionExplanations": [
+      "Dönüş tam olarak kaymaya dayanır.",
+      "Skid-steer araçlarda direksiyonlu tekerlek yoktur.",
+      "Ackermann direksiyonlu araçlar farklı bir sınıftır.",
+      "Doğru: kayma miktarı zemine bağlı olduğundan tekerlek odometrisi dönüşte belirsizleşir.",
+      "Hız farkıyla döner."
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Paletli araçlar ve dört tekerlekli bazı robotlar skid-steer'dir. Kontrol açısından diferansiyel sürüşe benzer (Twist komutları) ama kayma nedeniyle IMU ile füzyon odometriyi iyileştirir.",
+    "tags": [
+      "skid-steer",
+      "sürüş tipi",
+      "odometri"
+    ]
+  },
+  {
+    "id": "control-019",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Aktüatör nedir?",
+    "options": [
+      "Mesajları kaydeden araç",
+      "Kontrol sinyalini fiziksel harekete veya kuvvete çeviren eleman (örn. motor, fren, direksiyon motoru)",
+      "Haritayı saklayan dosya",
+      "Rota hesaplayan yazılım",
+      "Ortamı ölçen eleman (örn. kamera)"
+    ],
+    "optionExplanations": [
+      "Kayıt rosbag gibi araçların işidir.",
+      "Doğru: aktüatörler kontrol zincirinin son halkasıdır.",
+      "Harita bir veri yapısıdır.",
+      "Rota hesabı planlama yazılımının işidir.",
+      "Ölçüm yapan eleman sensördür."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Sensörler dünyayı ölçer, yazılım karar verir, aktüatörler kararı uygular. Aktüatörlerin gecikmesi ve doyum sınırları kontrolcü tasarımında dikkate alınmalıdır.",
+    "tags": [
+      "aktüatör"
+    ]
+  },
+  {
+    "id": "control-020",
+    "category": "control",
+    "difficulty": "medium",
+    "type": "single",
+    "prompt": "Drive-by-wire ne demektir?",
+    "options": [
+      "Aracın raylı sistemde gitmesi",
+      "Aracın kablosuz şarj edilmesi",
+      "Aracın uzaktan kumandayla Wi‑Fi üzerinden sürülmesi",
+      "Sensörlerin kablolarla bilgisayara bağlanması",
+      "Gaz, fren ve direksiyon komutlarının mekanik bağlantı yerine elektronik sinyallerle (ECU'lar üzerinden) iletilmesi; böylece otonom yazılımın aracı kontrol edebilmesi"
+    ],
+    "optionExplanations": [
+      "Raylı sistemle ilgisi yoktur.",
+      "Şarj yöntemiyle ilgisi yoktur.",
+      "Uzaktan kumanda drive-by-wire'ı kullanabilir ama tanımı değildir.",
+      "Sensör bağlantısı drive-by-wire değildir.",
+      "Doğru: ECU'lar komutu alıp aktüatörleri sürer ve gerçek durumu geri bildirim olarak raporlar."
+    ],
+    "answer": [
+      4
+    ],
+    "explanation": "Otonom bir aracın yazılımla sürülebilmesi için drive-by-wire arayüzü gerekir. Bu arayüz genellikle CAN bus üzerinden hız/direksiyon komutu alır ve tekerlek hızı, direksiyon açısı gibi geri bildirimleri yayınlar.",
+    "tags": [
+      "drive-by-wire",
+      "ecu",
+      "geri bildirim",
+      "aktüatör"
+    ]
+  },
+  {
+    "id": "control-021",
+    "category": "control",
+    "difficulty": "easy",
+    "type": "single",
+    "prompt": "Ackermann direksiyonlu bir araca hız ve direksiyon açısını doğrudan taşıyan standart ROS 2 mesajı hangisidir?",
+    "options": [
+      "sensor_msgs/msg/JointState",
+      "ackermann_msgs/msg/AckermannDriveStamped",
+      "geometry_msgs/msg/Twist",
+      "nav_msgs/msg/Path",
+      "std_msgs/msg/Float64"
+    ],
+    "optionExplanations": [
+      "JointState eklem durumlarını raporlar; sürüş komutu standardı değildir.",
+      "Doğru: speed ve steering_angle alanlarını (zaman damgasıyla) doğrudan taşır.",
+      "Twist doğrusal ve açısal hız taşır; Ackermann araçta direksiyon açısına dönüştürülmesi gerekir.",
+      "Path, izlenecek pozlar listesidir; anlık komut değildir.",
+      "Tek bir sayı hız ve açıyı birlikte taşıyamaz."
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Diferansiyel robotlarda /cmd_vel (Twist) yaygındır. Ackermann araçlarda açısal hız ile direksiyon açısı arasında δ = atan(L·ω / v) gibi bir dönüşüm gerekir; AckermannDriveStamped bunu doğrudan ifade eder.",
+    "tags": [
+      "ackermanndrivestamped",
+      "cmd_vel",
+      "twist",
+      "ackermann"
+    ]
+  },
+  {
+    "id": "control-022",
+    "category": "control",
+    "difficulty": "hard",
+    "type": "multiple",
+    "prompt": "/cmd_vel topic'inde kullanılan geometry_msgs/msg/Twist mesajıyla ilgili hangileri doğrudur? (Birden fazla doğru var)",
+    "options": [
+      "angular.z, Ackermann aracın direksiyon açısını derece cinsinden verir",
+      "linear.x, robotun ileri yöndeki doğrusal hızıdır (m/s)",
+      "Diferansiyel sürüşlü robotlarda hız komutu için yaygın olarak kullanılır",
+      "angular.z, robotun düşey eksen etrafındaki dönme hızıdır (rad/s)",
+      "Mesaj, hedef konumu (x, y koordinatı) taşır"
+    ],
+    "optionExplanations": [
+      "Yanlış: angular.z bir açı değil, açısal hızdır ve birimi rad/s'dir.",
+      "Doğru: REP-103'e göre x ileri yöndür ve birim m/s'dir.",
+      "Doğru: linear.x ve angular.z, diferansiyel sürüşün iki serbestlik derecesine doğrudan karşılık gelir.",
+      "Doğru: z yukarı eksendir; dönme hızı rad/s'dir.",
+      "Yanlış: Twist hız taşır; hedef konum için PoseStamped gibi mesajlar kullanılır."
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Twist, linear ve angular olmak üzere iki 3B vektör içerir. Yer robotlarında genellikle yalnızca linear.x ve angular.z kullanılır; birimler REP-103'e göre m/s ve rad/s'dir.",
+    "tags": [
+      "cmd_vel",
+      "twist",
+      "diferansiyel"
+    ]
+  }
+]
