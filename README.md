@@ -21,16 +21,83 @@ Hedef kitle: bilgisayar/elektrik mühendisliği öğrencileri, TEKNOFEST Robotak
 - Açık/koyu tema (sistemi izler, elle değiştirilebilir), mobil uyumlu, klavyeyle tamamen kullanılabilir
 - Hiçbir dış ağ isteği yok: font, ikon ve veri dahil her şey pakettedir
 
+## Hızlı başlangıç (indir, kur, çöz)
+
+Programlama bilmene gerek yok; aşağıdaki adımları sırayla uygula. İnternet yalnızca kurulum sırasında gerekir; kurduktan sonra uygulama tamamen çevrimdışı çalışır.
+
+### 1. Node.js'i kur (bir kez)
+
+Uygulama [Node.js](https://nodejs.org/) ile çalışır. **24 veya daha yeni** bir sürüm gerekir; önerilen, güncel **LTS** sürümüdür.
+
+- **Windows / macOS:** <https://nodejs.org/> adresinden **LTS** yazan yükleyiciyi indir ve varsayılan ayarlarla kur.
+- **Linux (Ubuntu vb.):** <https://nodejs.org/en/download> sayfasındaki talimatları izle (ör. `nvm` ile). `sudo apt install nodejs` genellikle eski bir sürüm kurar; önerilmez.
+
+Kurulduğunu kontrol et (yeni bir terminal / komut istemi aç):
+
+```bash
+node -v    # v24 veya üstü yazmalı
+npm -v
+```
+
+### 2. Projeyi indir
+
+İki yoldan birini seç:
+
+- **Git ile** (Git kuruluysa):
+
+  ```bash
+  git clone https://github.com/AbdullahTahaUstunsoy/ros2-otonomi-quiz.git
+  cd ros2-otonomi-quiz
+  ```
+
+- **ZIP olarak:** GitHub sayfasında yeşil **Code** düğmesi → **Download ZIP**. ZIP'i bir klasöre çıkar, sonra terminali o klasörde aç
+  (Windows'ta klasörün içinde boş bir yere sağ tıklayıp **Terminalde aç**; macOS'ta klasörü Terminal simgesinin üzerine sürükle) ya da `cd` ile klasöre gir.
+
+### 3. Bağımlılıkları kur (bir kez)
+
+```bash
+npm ci
+```
+
+Sonunda `found 0 vulnerabilities` gibi bir satır görürsün. `install-scripts` ile ilgili uyarılar çıkabilir; bunlar uygulamayı etkilemez.
+
+### 4. Uygulamayı başlat
+
+```bash
+npm run dev
+```
+
+Terminalde `Local: http://localhost:5173/` satırı görünür. Bu adresi tarayıcında aç ve teste başla.
+Durdurmak için terminalde `Ctrl + C`. Sonraki seferlerde yalnızca 2. adımdaki klasöre girip `npm run dev` yazman yeterli.
+
+### Güncelleme
+
+Yeni sorular eklendiyse, Git ile indirdiysen proje klasöründe:
+
+```bash
+git pull
+npm ci
+```
+
+ZIP ile indirdiysen yeni ZIP'i indirip 3. adımdan devam et. Çözdüğün testlerin geçmişi tarayıcıda saklandığı için güncellemede kaybolmaz.
+
+### Sık karşılaşılan sorunlar
+
+| Belirti                                         | Çözüm                                                                                                                  |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `node` / `npm` komutu bulunamadı                | Node.js kurulumundan sonra terminali kapatıp yeniden aç.                                                               |
+| `Unsupported engine` veya sürüm hatası          | `node -v` 24'ten küçükse nodejs.org'dan güncel LTS'yi kur.                                                             |
+| `Port 5173 is already in use`                   | Uygulama başka bir terminalde zaten açık; o terminali bul ve `Ctrl + C` ile kapat ya da doğrudan adresi tarayıcıda aç. |
+| Windows'ta `npm` için "betik çalıştırma" hatası | PowerShell yerine **Komut İstemi (cmd)** kullan.                                                                       |
+
 ## Gereksinimler
 
 - [Node.js](https://nodejs.org/) güncel LTS (`.nvmrc` → 26; `package.json` → `engines: >=24`)
 - veya yalnızca Docker (aşağıya bakın)
 
-## Kurulum ve çalıştırma
+## Geliştirici komutları
 
 ```bash
-git clone <repo-url> && cd ros2-otonomi-quiz
-npm ci
 npm run dev                 # http://localhost:5173 (yalnızca localhost'a bağlanır)
 ```
 
