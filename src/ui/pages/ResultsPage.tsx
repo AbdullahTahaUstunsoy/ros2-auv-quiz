@@ -1,3 +1,4 @@
+import { RichText } from '../components/RichText';
 import { useState } from 'react';
 import { weakestCategories, type QuizResult } from '../../engine/scoring';
 import { getQuestion } from '../bank';
@@ -122,7 +123,7 @@ export function ResultsPage({
                 <QuestionMeta question={q} />
               </div>
               <h3 id={promptId} className="prompt prompt-small">
-                {q.prompt}
+                <RichText text={q.prompt} />
               </h3>
               <OptionList
                 question={q}
@@ -132,7 +133,7 @@ export function ResultsPage({
                 labelledBy={promptId}
               />
               <div className="explanation">
-                <strong>Açıklama:</strong> {q.explanation}
+                <strong>Açıklama:</strong> <RichText text={q.explanation} />
               </div>
             </article>
           );

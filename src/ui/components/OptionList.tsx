@@ -1,3 +1,4 @@
+import { RichText } from './RichText';
 import type { Question } from '../../engine/schema';
 import { OPTION_LETTERS } from '../format';
 
@@ -61,7 +62,7 @@ export function OptionList({
               </span>
               <span className="option-text">
                 {multiple && <span className="visually-hidden">{OPTION_LETTERS[position]}) </span>}
-                {question.options[optionIndex]}
+                <RichText text={question.options[optionIndex] ?? ''} />
               </span>
               {revealed && statusText && (
                 <span className="option-status">
@@ -75,7 +76,11 @@ export function OptionList({
                 </kbd>
               )}
             </button>
-            {revealed && explanation && <p className="option-explanation">{explanation}</p>}
+            {revealed && explanation && (
+              <p className="option-explanation">
+                <RichText text={explanation} />
+              </p>
+            )}
           </div>
         );
       })}

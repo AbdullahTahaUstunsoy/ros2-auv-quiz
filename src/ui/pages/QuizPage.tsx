@@ -1,3 +1,4 @@
+import { RichText } from '../components/RichText';
 import { useEffect, useReducer, useRef } from 'react';
 import { answerStatus } from '../../engine/scoring';
 import { getQuestion } from '../bank';
@@ -167,7 +168,7 @@ export function QuizPage({ initial, onFinish, onAbort }: Props) {
       <article className="card question-card" aria-labelledby={promptId}>
         <QuestionMeta question={question} />
         <h1 id={promptId} className="prompt" tabIndex={-1} ref={headingRef}>
-          {question.prompt}
+          <RichText text={question.prompt} />
         </h1>
         {question.type === 'multiple' && !revealed && (
           <p className="hint">Birden fazla doğru cevap var: doğru olanların hepsini işaretle.</p>
@@ -266,7 +267,9 @@ function Verdict({
       <p className="verdict-title">
         <span aria-hidden="true">{icon}</span> {text}
       </p>
-      <p>{explanation}</p>
+      <p>
+        <RichText text={explanation} />
+      </p>
     </div>
   );
 }
@@ -339,7 +342,7 @@ function ReviewPanel({ session, headingRef, timer, onGoto, onBack, onFinish }: R
         {indices.map((i) => (
           <li key={i}>
             <button type="button" className="link-button" onClick={() => onGoto(i)}>
-              Soru {i + 1}: {getQuestion(session.items[i]!.questionId).prompt}
+              Soru {i + 1}: <RichText text={getQuestion(session.items[i]!.questionId).prompt} />
             </button>
           </li>
         ))}
